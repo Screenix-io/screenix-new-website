@@ -28,7 +28,7 @@ const demoHint: Record<string, string> = {
 ---
 <Base title={`${a.name}: AI app for physical spaces`} description={a.oneLiner}>
   <section class="wrap top">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/apps">Apps</a><span aria-hidden="true">/</span><a href={`/apps?need=${a.need}`}>{need.label}</a></nav>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/apps">Ready-made apps</a><span aria-hidden="true">/</span><a href={`/apps?need=${a.need}`}>{need.label}</a></nav>
     <div class="hero">
       <div class="copy">
         <h1 class="sec-title name" data-split>{a.name}</h1>
@@ -118,10 +118,11 @@ const demoHint: Record<string, string> = {
 
   <section class="wrap">
     <div class="cta">
-      <h2 class="sec-title">Ready to try this in your space?</h2>
+      <h2 class="sec-title">Use it as it is, or build on it.</h2>
+      <p class="lead">Every ready-made app can be the starting point for something built for your customer journey.</p>
       <div class="btn-row">
         <a href={`/contact?reason=demo&app=${a.slug}`} class="btn btn--primary">Book a demo</a>
-        <a href="/contact?reason=visit" class="btn btn--ghost">Visit our demo space in Leuven</a>
+        <a href="/how-it-works" class="btn btn--ghost">How we build</a>
       </div>
     </div>
   </section>
