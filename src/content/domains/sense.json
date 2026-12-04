@@ -45,8 +45,8 @@
     "x": 71,
     "y": 68
   },
-  "image": null,
-  "imageAlt": "",
+  "image": "/images/gen/store-top.webp",
+  "imageAlt": "Top-down view of a store floor as seen by sensors",
   "imagePos": "center",
   "seoTitle": "Sense: spaces that notice and respond",
   "where": "Touchscreens, kiosks, interactive mirrors, spatial and 3D displays, projection, cameras and depth sensors. We work hardware-agnostic, with hardware supplied by partners or by us."

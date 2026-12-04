@@ -41,9 +41,9 @@
     "x": 70,
     "y": 24
   },
-  "image": "/images/zeb.jpg",
-  "imageAlt": "Styled outfit visual generated from ZEB packshots",
-  "imagePos": "center 25%",
+  "image": "/images/gen/room-sage.webp",
+  "imageAlt": "Living room with a sofa visualised in sage velvet",
+  "imagePos": "center",
   "seoTitle": "Simulate: show what isn't on the shelf",
   "where": "Touchscreens, kiosks, interactive mirrors, spatial and 3D displays, projection, cameras and depth sensors. We work hardware-agnostic, with hardware supplied by partners or by us."
 }
