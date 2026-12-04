@@ -1,0 +1,66 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { industries, domains, type Industry } from '../../lib/content';
+
+export function getStaticPaths() {
+  return industries.map((i) => ({ params: { slug: i.slug }, props: { industry: i } }));
+}
+const { industry: i } = Astro.props as { industry: Industry };
+---
+<Base title={i.title} description={i.intro}>
+  <PageHero eyebrow={`Industries · ${i.name}`} title={i.title} intro={i.intro} image={i.image} imageAlt={i.imageAlt} imagePos={i.imagePos}>
+    <div class="btn-row" style="margin-top:8px">
+      <a href="/contact?reason=demo" class="btn btn--primary">Book a demo</a>
+    </div>
+  </PageHero>
+
+  <section class="container section section--tight-top split">
+    <div class="reveal">
+      <p class="eyebrow">Segments</p>
+      <h2 class="display h2" style="margin-top:14px">Where we work</h2>
+    </div>
+    <ul class="segments reveal">{i.segments.map((s) => <li class="chip">{s}</li>)}</ul>
+  </section>
+
+  <section class="container section section--tight-top">
+    <div class="reveal">
+      <p class="eyebrow">Use cases</p>
+      <h2 class="display h2" style="margin-top:14px">What applications do here</h2>
+    </div>
+    <ol class="uses reveal">
+      {i.useCases.map((u, n) => <li><span class="num">{String(n + 1).padStart(2, '0')}</span><span>{u}</span></li>)}
+    </ol>
+    {i.note && (
+      <div class="note reveal"><h3>{i.note.title}</h3><p class="body">{i.note.text}</p></div>
+    )}
+  </section>
+
+  <section class="container section section--tight-top">
+    <div class="section-head reveal"><h2 class="display h2">Applications for {i.name.toLowerCase()}</h2></div>
+    <div class="grid-4">
+      {domains.map((d) => (
+        <a href={`/applications/${d.slug}`} class="card dom reveal">
+          <p class="eyebrow">{d.num} {d.name}</p>
+          <h3 class="display" style="font-size:24px;margin-top:12px;line-height:1.1">{d.tagline}</h3>
+          <p class="body" style="font-size:15px;margin-top:10px">{d.summary}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <CtaBand title="Book a demo" text="Show us your space and your goals. We'll show you what is possible." blueprint={i.slug === 'retail'} />
+</Base>
+
+<style>
+  .segments { display: flex; flex-wrap: wrap; gap: 10px; align-content: flex-start; }
+  .segments .chip { font-size: 16px; padding: 10px 16px; }
+  .uses { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); margin-top: 40px; border-top: 1px solid var(--line); }
+  .uses li { display: flex; gap: 20px; align-items: baseline; padding: 26px 24px 26px 0; border-bottom: 1px solid var(--line); font-family: var(--font-display); font-size: clamp(22px, 2vw, 28px); font-weight: 500; letter-spacing: -0.015em; }
+  .uses .num { font-size: 15px; color: var(--accent); font-family: var(--font-body); }
+  .note { margin-top: 40px; padding: 28px 32px; border-radius: var(--radius); background: linear-gradient(90deg, rgba(245,165,36,.12), rgba(245,165,36,0)); border: 1px solid rgba(245,165,36,.25); max-width: 820px; }
+  .note h3 { font-size: 20px; margin-bottom: 8px; }
+  .dom { transition: background-color .2s; }
+  .dom:hover { background: #1c1b1e; }
+</style>
