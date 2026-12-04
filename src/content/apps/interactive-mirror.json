@@ -1,0 +1,30 @@
+{
+  "slug": "interactive-mirror",
+  "order": 2,
+  "need": "attract",
+  "name": "Interactive mirror",
+  "oneLiner": "A mirror that responds to presence and movement in real time.",
+  "visitor": "Steps in front of it and sees their reflection come alive in the brand's world. No app, no login.",
+  "challenge": "Most screens broadcast. Very few respond.",
+  "potential": "Memorable brand moments and interaction insights.",
+  "youNeed": "A mirror display with camera.",
+  "how": [
+    "Walk up to the mirror",
+    "Move and watch it respond",
+    "Share the moment where supported"
+  ],
+  "learn": "Interactions, dwell time and peak moments per location.",
+  "sectors": [
+    "retail",
+    "corporate"
+  ],
+  "image": "/images/gen/app-mirror.webp",
+  "imageAlt": "A shopper in front of an interactive mirror in a fashion store",
+  "demo": null,
+  "case": null,
+  "related": [
+    "ai-photobooth",
+    "shop-the-look"
+  ],
+  "more": null
+}

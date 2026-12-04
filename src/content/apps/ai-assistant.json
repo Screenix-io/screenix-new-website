@@ -1,0 +1,30 @@
+{
+  "slug": "ai-assistant",
+  "order": 10,
+  "need": "advise",
+  "name": "AI assistant",
+  "oneLiner": "A digital human that answers with your own product and brand knowledge.",
+  "visitor": "Asks a question and gets an answer in seconds, in their own language where supported.",
+  "challenge": "Staff can't answer every question at every moment.",
+  "potential": "Self-service, a consistent brand voice, staff free for real conversations.",
+  "youNeed": "A screen, a short recording, your product sheets and FAQ.",
+  "how": [
+    "Ask a question by voice or touch",
+    "The assistant answers from your knowledge",
+    "Hand over to staff when needed"
+  ],
+  "learn": "Top questions, unanswered questions and peak hours.",
+  "sectors": [
+    "retail",
+    "corporate"
+  ],
+  "image": "/images/gen/avatar.webp",
+  "imageAlt": "A digital store assistant on screen",
+  "demo": "assist",
+  "case": "discorp-digital-human",
+  "related": [
+    "product-finder",
+    "ai-storytelling"
+  ],
+  "more": null
+}

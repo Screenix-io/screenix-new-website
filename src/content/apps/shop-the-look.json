@@ -1,0 +1,29 @@
+{
+  "slug": "shop-the-look",
+  "order": 5,
+  "need": "choose",
+  "name": "Shop the Look",
+  "oneLiner": "Pick a top, trousers and shoes. See the full look on a model.",
+  "visitor": "Builds a complete outfit in seconds and sees it worn.",
+  "challenge": "Single items on a rail rarely sell the whole look.",
+  "potential": "Cross-sell and a higher basket value.",
+  "youNeed": "A touchscreen plus display, or your webshop, and product images.",
+  "how": [
+    "Pick a top",
+    "Add trousers and shoes",
+    "See the look on a model"
+  ],
+  "learn": "Selections and popular combinations, and looks linked to a sale where a POS link exists.",
+  "sectors": [
+    "retail"
+  ],
+  "image": "/images/zeb.jpg",
+  "imageAlt": "Shop the Look: a complete outfit on a model next to its separate items",
+  "demo": null,
+  "case": "zeb-shop-the-look",
+  "related": [
+    "interactive-mirror",
+    "product-finder"
+  ],
+  "more": null
+}

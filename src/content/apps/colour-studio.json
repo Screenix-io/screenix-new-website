@@ -1,0 +1,29 @@
+{
+  "slug": "colour-studio",
+  "order": 6,
+  "need": "choose",
+  "name": "Colour studio",
+  "oneLiner": "Tap a colour, see it in a room, take the result home by QR.",
+  "visitor": "Sees the colour on a real wall before buying, even when staff are busy.",
+  "challenge": "Doubt at the shelf when staff are busy.",
+  "potential": "More confident purchases and preference data.",
+  "youNeed": "A kiosk, optionally an LED-lit colour wall.",
+  "how": [
+    "Tap a colour",
+    "See it in a room, in day or evening light",
+    "Take the result home by QR"
+  ],
+  "learn": "Chosen colours, rooms and short survey answers.",
+  "sectors": [
+    "retail"
+  ],
+  "image": "/images/gen/app-colour.webp",
+  "imageAlt": "A customer choosing a paint colour on a kiosk in a DIY store",
+  "demo": null,
+  "case": null,
+  "related": [
+    "product-configurator",
+    "interaction-dashboard"
+  ],
+  "more": null
+}

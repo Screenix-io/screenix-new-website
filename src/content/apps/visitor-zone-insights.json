@@ -1,0 +1,30 @@
+{
+  "slug": "visitor-zone-insights",
+  "order": 13,
+  "need": "measure",
+  "name": "Visitor and zone insights",
+  "oneLiner": "Content that adapts to presence and movement, plus insight into how people move.",
+  "visitor": "Sees content that fits the moment: a welcome at the entrance, details at the shelf.",
+  "challenge": "Screens don't know who is in front of them.",
+  "potential": "Better timing and placement of content.",
+  "youNeed": "A sensor, set up per site.",
+  "how": [
+    "A sensor registers presence per zone",
+    "Screens switch content to match",
+    "You see how each zone performs over time"
+  ],
+  "learn": "Footfall per zone, dwell time and the content shown.",
+  "sectors": [
+    "retail",
+    "corporate"
+  ],
+  "image": "/images/gen/app-zones.webp",
+  "imageAlt": "Mockup of zone insights on a store floor plan",
+  "demo": "sense",
+  "case": null,
+  "related": [
+    "interaction-dashboard",
+    "ai-assistant"
+  ],
+  "more": null
+}

@@ -1,0 +1,29 @@
+{
+  "slug": "product-finder",
+  "order": 11,
+  "need": "advise",
+  "name": "Product finder",
+  "oneLiner": "A few questions, three matches, and a better-prepared conversation.",
+  "visitor": "Answers a few questions and gets three matches to try or to discuss with an advisor.",
+  "challenge": "Large assortments overwhelm.",
+  "potential": "More relevant recommendations, with the impact measured in a pilot.",
+  "youNeed": "A kiosk or tablet, product data.",
+  "how": [
+    "Answer four questions",
+    "See three matches",
+    "Try them or ask an advisor"
+  ],
+  "learn": "Preferences, matches shown and products tried.",
+  "sectors": [
+    "retail"
+  ],
+  "image": "/images/gen/app-finder.webp",
+  "imageAlt": "A shopper using a product finder kiosk next to a fragrance wall",
+  "demo": null,
+  "case": null,
+  "related": [
+    "ai-assistant",
+    "shop-the-look"
+  ],
+  "more": null
+}
