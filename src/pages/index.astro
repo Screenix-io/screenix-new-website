@@ -2,8 +2,11 @@
 import Base from '../layouts/Base.astro';
 import Hero from '../components/home/Hero.astro';
 import Logos from '../components/Logos.astro';
-import Catalogue from '../components/Catalogue.astro';
-import { cases } from '../lib/content';
+import AppCard from '../components/AppCard.astro';
+import Journey from '../components/Journey.astro';
+import { cases, apps } from '../lib/content';
+const shelf = apps.slice(0, 8);
+const more = apps.slice(8);
 const proof = ['lolaliza-wijnegem', 'kbc-the-wave', 'zeb-shop-the-look', 'discorp-digital-human'].map((s) => cases.find((c) => c.slug === s)!);
 const why = [
   { t: 'Help that feels personal, the moment it\'s needed.', i: 'M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z' },
@@ -12,9 +15,9 @@ const why = [
   { t: 'Insight into what visitors actually do and choose.', i: 'M4 20V10M10 20V4M16 20v-7M22 20H2' },
 ];
 const steps = [
-  ['Pick the opportunity', 'Together we choose one customer journey or challenge worth solving first.'],
-  ['Configure and deploy', 'We adapt the app to your brand, products and space, and install it with you or your integrator.'],
-  ['Measure and roll out', 'We review the interactions, measure the analytics, improve what matters and roll out to more locations.'],
+  ['Map the journey', 'Together we look at your customers, your space and your goals, and choose the moment worth improving first.'],
+  ['Design and build', 'We design the experience in your brand and build it on our engines, with your products and content. Installed with you or your integrator.'],
+  ['Measure and scale', 'We review the interactions, improve what matters and roll out to more locations.'],
 ];
 const takes = [
   ['Screens', 'Many apps run on screens you already have. Some need a touchscreen, a spatial display or a sensor. We work with hardware partners or provide our own solution.'],
@@ -22,6 +25,7 @@ const takes = [
   ['Privacy', 'Always built with privacy in mind.'],
 ];
 const faq = [
+  ['Can you build something specific for us?', 'Yes, that is most of what we do. We design the application around your customer journey and build it on engines that already run in live projects, so you do not start from zero.'],
   ['Do we need new screens?', 'Not always. Many apps run on existing screens; some need touch, a camera or a spatial display. We advise per app.'],
   ['How long until it runs?', 'It depends on the app and your space. We start with a small pilot, which can go live quickly, and scale from there.'],
   ['Can it run in many locations?', 'Yes. Apps are managed centrally, updated remotely and adapted per market and assortment.'],
@@ -43,19 +47,42 @@ const faq = [
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d={w.i} fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>{w.t}</span></li>
       ))}
     </ul>
-    <p class="close">Screenix apps turn screens into touchpoints that attract, advise and learn. <span>A better experience for your customers, better results for you.</span></p>
+    <p class="close">Screenix turns screens into touchpoints that attract, advise and learn. <span>A better experience for your customers, better results for you.</span></p>
+  </section>
+
+  <section id="journey" class="wrap sec" aria-labelledby="journey-t">
+    <div class="built">
+      <div class="sec-head">
+        <p class="kicker">Built for you</p>
+        <h2 id="journey-t" class="sec-title big">Built for your customer journey.</h2>
+        <p class="lead">No two spaces work the same way. We start from the moments that matter in your customer journey and build the application that fits them, on AI-driven engines we already use in live projects. Unique to you, without starting from zero.</p>
+      </div>
+      <Journey />
+      <ol class="steps">
+        {steps.map(([t, d], i) => <li><span class="n">{String(i + 1).padStart(2, '0')}</span><h3>{t}</h3><p>{d}</p></li>)}
+      </ol>
+      <div class="pilot">
+        <h3>From pilot to scalable solution.</h3>
+        <p>Start with a 90-day pilot: one clear opportunity, one application, agreed success criteria and interaction data where available. What works becomes a scalable solution, rolled out location by location. Scope, timing and terms are agreed together.</p>
+      </div>
+      <div class="btn-row">
+        <a href="/contact?reason=demo" class="btn btn--primary">Talk about your journey</a>
+        <a href="/how-it-works" class="link">How we build</a>
+      </div>
+    </div>
   </section>
 
   <section id="apps" class="sec wrap" aria-labelledby="apps-t">
     <div class="sec-head row">
-      <div style="display:grid;gap:12px">
-        <p class="kicker">The apps</p>
-        <h2 id="apps-t" class="sec-title">Start from a need</h2>
+      <div style="display:grid;gap:12px;max-width:620px">
+        <p class="kicker">Ready-made</p>
+        <h2 id="apps-t" class="sec-title">Or start from what we already built.</h2>
+        <p class="lead">Applications that already run in real spaces. Deploy one as it is, or use it as the starting point for your own.</p>
       </div>
-      <a href="/apps" class="link">Open the full catalogue</a>
+      <a href="/apps" class="link">All ready-made apps</a>
     </div>
-    <Catalogue />
-    <p class="engines">Every app runs on the same AI-driven Screenix engines, so it is configured for you, not built from scratch. <a href="/how-it-works" class="link">How it works</a></p>
+    <div class="shelf">{shelf.map((a, i) => <AppCard app={a} i={i} />)}</div>
+    <p class="also"><span class="label">Also ready</span>{more.map((a) => <a href={`/apps/${a.slug}`}>{a.name}</a>)}</p>
   </section>
 
   <section class="sec wrap" aria-labelledby="proof-t">
@@ -75,20 +102,6 @@ const faq = [
           </div>
         </a>
       ))}
-    </div>
-  </section>
-
-  <section class="sec wrap" aria-labelledby="how-t">
-    <div class="sec-head">
-      <p class="kicker">How a project runs</p>
-      <h2 id="how-t" class="sec-title">Start with one app. Scale what works.</h2>
-    </div>
-    <ol class="steps">
-      {steps.map(([t, d], i) => <li><span class="n">{String(i + 1).padStart(2, '0')}</span><h3>{t}</h3><p>{d}</p></li>)}
-    </ol>
-    <div class="pilot">
-      <h3>From pilot to scalable solution.</h3>
-      <p>Start with a 90-day pilot: one clear opportunity, one app, agreed success criteria and interaction data where available. What works becomes a scalable solution, rolled out location by location. Scope, timing and terms are agreed together.</p>
     </div>
   </section>
 
@@ -127,7 +140,17 @@ const faq = [
   .why-grid svg { width: 26px; height: 26px; color: var(--accent); }
   .close { margin-top: 26px; font-family: var(--font-display); font-size: clamp(18px, 1.6vw, 22px); line-height: 1.35; letter-spacing: -0.01em; max-width: 60ch; }
   .close span { color: var(--muted); }
-  .engines { margin-top: 26px; color: var(--muted); font-size: 15px; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+  .built { position: relative; overflow: hidden; isolation: isolate; display: grid; gap: clamp(24px, 3vw, 36px); padding: clamp(28px, 4vw, 56px); border-radius: 26px; border: 1px solid rgba(245,165,36,.28); background: radial-gradient(ellipse 70% 60% at 85% 0%, rgba(245,165,36,.16), transparent 65%), radial-gradient(ellipse 50% 50% at 0% 100%, rgba(245,165,36,.06), transparent 70%), #121113; }
+  .built .sec-head { margin-bottom: 0; max-width: 760px; }
+  .built .big { font-size: clamp(32px, 3.8vw, 56px); }
+  .built .btn-row { align-items: center; gap: 22px; }
+  .shelf { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .also { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-top: 22px; font-size: 14.5px; color: var(--text-3); }
+  .also .label { margin-right: 4px; }
+  .also a { border-bottom: 1px solid var(--line-2); padding-bottom: 1px; transition: color .2s, border-color .2s; }
+  .also a:hover { color: var(--text); border-color: var(--text-3); }
+  @media (max-width: 1100px) { .shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .shelf { grid-template-columns: 1fr; } }
 
   .proof { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
   .case { display: flex; flex-direction: column; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); overflow: hidden; transition: border-color .25s; }
@@ -150,11 +173,11 @@ const faq = [
   cite { display: block; margin-top: 8px; font-style: normal; font-family: var(--font-body); font-size: 13px; color: var(--muted); }
 
   .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-  .steps li { padding: 22px 22px 26px; border-top: 2px solid var(--accent); background: linear-gradient(180deg, rgba(245,165,36,.06), rgba(245,165,36,0) 70%); border-radius: 0 0 var(--radius) var(--radius); }
+  .steps li { padding: 20px 4px 4px; border-top: 1px solid rgba(244,241,236,.14); }
   .steps .n { font-size: 12px; letter-spacing: .14em; color: var(--accent); }
   .steps h3 { margin-top: 10px; font-family: var(--font-display); font-size: 20px; font-weight: 600; letter-spacing: -0.015em; }
   .steps p { margin-top: 8px; font-size: 15px; color: var(--text-3); line-height: 1.55; }
-  .pilot { margin-top: 16px; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); gap: 12px 32px; align-items: center; padding: clamp(22px, 3vw, 34px); border-radius: var(--radius); border: 1px solid rgba(245,165,36,.35); background: rgba(245,165,36,.05); }
+  .pilot { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); gap: 12px 32px; align-items: center; padding: clamp(22px, 3vw, 34px); border-radius: var(--radius); border: 1px solid rgba(245,165,36,.35); background: rgba(245,165,36,.05); }
   .pilot h3 { font-family: var(--font-display); font-size: clamp(20px, 2vw, 26px); font-weight: 600; letter-spacing: -0.02em; }
   .pilot p { color: var(--text-2); font-size: 15.5px; line-height: 1.6; }
 

@@ -5,7 +5,7 @@ import { site } from '../lib/content';
 const initials = (n: string) => n.split(' ').map((p) => p[0]).slice(0, 2).join('');
 const tabs = [
   { id: 'mission', label: 'Mission' },
-  { id: 'founders', label: 'Founders' },
+  { id: 'team', label: 'Team' },
   { id: 'how', label: 'How we work' },
   { id: 'where', label: 'Where' },
 ];
@@ -21,16 +21,16 @@ const mosaic = [
     <section id="p-mission" role="tabpanel" aria-labelledby="t-mission" class="panel">
       <p class="body">We believe the next wave of digital change will extend beyond phones and laptops into the places where people shop, work and meet. We build the applications that make that happen: practical, commercially relevant and built to scale.</p>
     </section>
-    <section id="p-founders" role="tabpanel" aria-labelledby="t-founders" class="panel">
+    <section id="p-team" role="tabpanel" aria-labelledby="t-team" class="panel">
       <ul class="people">
-        {site.founders.map((f) => (
+        {site.team.map((f) => (
           <li><span class="av" aria-hidden="true">{initials(f.name)}</span><span><strong>{f.name}</strong><em>{f.role}</em>{f.bio && <small>{f.bio}</small>}</span></li>
         ))}
       </ul>
     </section>
     <section id="p-how" role="tabpanel" aria-labelledby="t-how" class="panel">
       <ul class="ticks">
-        <li>Reusable technology instead of one-off projects.</li>
+        <li>Built around your customer journey, on reusable technology.</li>
         <li>Applications tied to clear business goals.</li>
         <li>Long-term support after go-live.</li>
         <li>Hardware-agnostic and model-agnostic.</li>
@@ -56,7 +56,7 @@ const mosaic = [
 </Base>
 
 <style>
-  .people { display: grid; gap: 10px; }
+  .people { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
   .people li { display: flex; gap: 14px; align-items: center; padding: 10px; border: 1px solid var(--line); border-radius: 14px; }
   .av { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: rgba(245,165,36,.14); color: var(--accent); font-family: var(--font-display); font-weight: 600; flex: none; }
   .people span:last-child { display: grid; gap: 1px; }

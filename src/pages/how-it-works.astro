@@ -1,10 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import EngineMap from '../components/EngineMap.astro';
+import Journey from '../components/Journey.astro';
 const steps = [
-  ['Pick the opportunity', 'Together we choose one customer journey or challenge worth solving first.'],
-  ['Configure and deploy', 'We adapt the app to your brand, products and space, and install it with you or your integrator.'],
-  ['Measure and roll out', 'We review the interactions, measure the analytics, improve what matters and roll out to more locations.'],
+  ['Map the journey', 'Together we look at your customers, your space and your goals, and choose the moment worth improving first.'],
+  ['Design and build', 'We design the experience in your brand and build it on our engines, with your products and content. Installed with you or your integrator.'],
+  ['Measure and scale', 'We review the interactions, improve what matters and roll out to more locations.'],
 ];
 const blocks = [
   { t: 'Edge, cloud or hybrid', d: 'We choose the architecture per app: local processing for real-time interaction and reliability, cloud for powerful AI models and central management, hybrid when you need both. Not tied to a single AI model provider.' },
@@ -13,27 +14,32 @@ const blocks = [
   { t: 'Privacy', d: 'Always built with privacy in mind.' },
 ];
 ---
-<Base title="How it works" description="From pilot to scalable solution: how Screenix configures, deploys and rolls out AI apps for physical spaces.">
+<Base title="How we build" description="Screenix designs and builds AI applications around your customer journey, from pilot to scalable solution.">
   <section class="wrap sec head">
-    <p class="kicker">How it works</p>
-    <h1 class="sec-title big" data-split>Start with one app. Scale what works.</h1>
-    <p class="lead">Every Screenix app runs on the same AI-driven engines. So we configure it for your brand, products and space instead of building from scratch.</p>
+    <p class="kicker">How we build</p>
+    <h1 class="sec-title big" data-split>Built for your customer journey.</h1>
+    <p class="lead">No two spaces work the same way. We start from the moments that matter to your customers and build the application that fits them, on AI-driven engines we already use in live projects. Unique to you, without starting from zero.</p>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="jr-t">
+    <div class="sec-head"><p class="kicker">The journey</p><h2 id="jr-t" class="sec-title">Every moment is an opportunity.</h2></div>
+    <Journey />
   </section>
 
   <section class="wrap sec" aria-labelledby="proc-t">
-    <div class="sec-head"><p class="kicker">The project</p><h2 id="proc-t" class="sec-title">Three steps, together with you.</h2></div>
+    <div class="sec-head"><p class="kicker">The project</p><h2 id="proc-t" class="sec-title">Start with one moment. Scale what works.</h2></div>
     <ol class="steps">
       {steps.map(([t, d], i) => <li><span class="n">{String(i + 1).padStart(2, '0')}</span><h3>{t}</h3><p>{d}</p></li>)}
     </ol>
     <div class="pilot">
       <h3>From pilot to scalable solution.</h3>
-      <p>Start with a 90-day pilot: one clear opportunity, one app, agreed success criteria and interaction data where available. What works becomes a scalable solution, rolled out location by location. Scope, timing and terms are agreed together.</p>
+      <p>Start with a 90-day pilot: one clear opportunity, one application, agreed success criteria and interaction data where available. What works becomes a scalable solution, rolled out location by location. Scope, timing and terms are agreed together.</p>
     </div>
   </section>
 
   <section class="wrap sec" aria-labelledby="eng-t">
     <div class="sec-head row">
-      <div style="display:grid;gap:12px"><p class="kicker">The engines</p><h2 id="eng-t" class="sec-title">AI-driven engines underneath every app.</h2></div>
+      <div style="display:grid;gap:12px"><p class="kicker">The engines</p><h2 id="eng-t" class="sec-title">AI-driven engines underneath everything we build.</h2></div>
       <p class="hint">Hover a need or an engine to see how they connect.</p>
     </div>
     <div class="mapbox"><EngineMap /></div>
@@ -54,17 +60,17 @@ const blocks = [
 
   <section class="wrap">
     <div class="cta">
-      <h2 class="sec-title">Let's find the first app for your space.</h2>
+      <h2 class="sec-title">Let's map your customer journey.</h2>
       <div class="btn-row">
         <a href="/contact?reason=demo" class="btn btn--primary">Book a demo</a>
-        <a href="/apps" class="btn btn--ghost">Browse the apps</a>
+        <a href="/apps" class="btn btn--ghost">See what we already built</a>
       </div>
     </div>
   </section>
 </Base>
 <style>
   .head { display: grid; gap: 16px; padding-bottom: clamp(48px, 6vw, 80px); }
-  .big { font-size: clamp(36px, 4.4vw, 64px); max-width: 16ch; }
+  .big { font-size: clamp(36px, 4.4vw, 64px); max-width: 14ch; }
   .lead { max-width: 52ch; }
   .hint { color: var(--muted); font-size: 15px; }
   .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
