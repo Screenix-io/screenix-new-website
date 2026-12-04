@@ -1,0 +1,53 @@
+{
+  "slug": "sense",
+  "order": 4,
+  "num": "04",
+  "name": "Sense",
+  "tagline": "Spaces that notice and respond.",
+  "summary": "Presence detection, motion and gesture interaction, product recognition, interaction analytics.",
+  "intro": "Applications that perceive what happens in a space and react in real time.",
+  "whatItIs": "Sense applications use cameras and sensors to understand what is happening in front of a screen or in a zone, so content and interaction can respond to the moment instead of playing on a loop.",
+  "examples": [
+    "Screens that respond to presence",
+    "Motion and gesture interaction",
+    "Product recognition",
+    "Context-aware presentations",
+    "Real-time interaction measurement"
+  ],
+  "chips": [
+    "Presence detection",
+    "Motion and gesture",
+    "Product recognition",
+    "Interaction analytics"
+  ],
+  "buildingBlocks": [
+    "Computer vision",
+    "Depth sensing",
+    "Body and gesture tracking",
+    "Object detection",
+    "Edge AI"
+  ],
+  "note": {
+    "title": "Privacy by design",
+    "text": "We design for privacy from the start: data minimisation, local processing where possible, transparency towards visitors and compliance with GDPR and the EU AI Act."
+  },
+  "outcomes": [
+    "More relevant content at the right moment",
+    "Natural interaction",
+    "Measurable engagement"
+  ],
+  "related": [
+    "assist",
+    "engage"
+  ],
+  "zone": "Shop floor",
+  "plan": {
+    "x": 71,
+    "y": 68
+  },
+  "image": null,
+  "imageAlt": "",
+  "imagePos": "center",
+  "seoTitle": "Sense: spaces that notice and respond",
+  "where": "Touchscreens, kiosks, interactive mirrors, spatial and 3D displays, projection, cameras and depth sensors. We work hardware-agnostic, with hardware supplied by partners or by us."
+}
