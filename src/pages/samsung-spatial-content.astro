@@ -1,132 +1,118 @@
 ---
 import Base from '../layouts/Base.astro';
-import CtaBand from '../components/CtaBand.astro';
-import SpatialDepth from '../components/home/SpatialDepth.astro';
+import Screen from '../components/Screen.astro';
+import SpatialCard from '../components/SpatialCard.astro';
 // YouTube videos load only after a click (privacy-friendly, no tracking before consent).
 const videos = [
-  { id: 'Rcm2F0lqv7w', title: 'Fashion Dress Change', text: 'AI-generated spatial content brings fashion campaigns to life with dynamic dress transformations on Samsung displays.', thumb: '/images/video/fashion-dress-change.jpg' },
-  { id: '6jrpQWnQvRY', title: 'General Teaser Content', text: 'A first look at glasses-free 3D content running on Samsung spatial signage in a retail environment.', thumb: '/images/video/teaser.jpg' },
-  { id: 'frtAHh6nfA8', title: 'Digital Humans', text: 'AI-generated brand ambassadors and digital humans that greet, inform and engage shoppers in real time.', thumb: '/images/video/digital-humans.jpg' },
-  { id: '08IjvF91KvE', title: 'Dynamic Spatial Content', text: 'Real-time adaptive spatial content reacting to audience, time and location context.', thumb: null },
+  { id: 'Rcm2F0lqv7w', title: 'Fashion dress change', thumb: '/images/video/fashion-dress-change.jpg' },
+  { id: '6jrpQWnQvRY', title: 'General teaser', thumb: '/images/video/teaser.jpg' },
+  { id: 'frtAHh6nfA8', title: 'Digital humans', thumb: '/images/video/digital-humans.jpg' },
+  { id: '08IjvF91KvE', title: 'Dynamic spatial content', thumb: '/images/spatial-burger.jpg' },
 ];
 const uses = [
-  ['Fashion retail', 'Draw shoppers into the store with eye-catching 3D visuals on the storefront, from seasonal campaigns to new collection launches.'],
-  ['Shopping centers', 'Turn large-format displays into attention magnets that drive foot traffic and create memorable brand moments.'],
-  ['Brand activations', 'Launch immersive spatial experiences for product drops, events and in-store campaigns that customers want to share.'],
-  ['Retail media', 'Monetize spatial displays by offering brands a premium, high-impact advertising format in-store.'],
-  ['AI avatars', 'Bring your brand ambassador to life on spatial displays with AI-generated avatars that greet, inform and engage shoppers in real time.'],
+  ['Fashion retail', 'Seasonal campaigns and collection launches on the storefront.'],
+  ['Shopping centers', 'Large-format attention magnets that drive foot traffic.'],
+  ['Brand activations', 'Product drops, events and in-store campaigns people share.'],
+  ['Retail media', 'A premium, high-impact advertising format in-store.'],
+  ['AI avatars', 'A brand ambassador that greets and informs shoppers.'],
+];
+const tabs = [
+  { id: 'what', label: 'About' },
+  { id: 'showcase', label: 'Showcase' },
+  { id: 'uses', label: 'Use cases' },
+  { id: 'how', label: 'Process' },
+  { id: 'case', label: 'Case' },
 ];
 ---
 <Base title="AI Spatial Content for Samsung Displays" description="Generative 3D content that turns Samsung spatial signage into immersive brand experiences for retail.">
-  <section class="container hero">
-    <div class="text">
-      <p class="eyebrow">Samsung spatial signage</p>
-      <h1 class="display">Immersive 3D experiences that stop shoppers in their tracks.</h1>
-      <p class="lead">We create generative 3D content that turns Samsung spatial signage into immersive brand experiences for retail.</p>
-      <a href="/contact?reason=demo" class="btn btn--primary">Get in touch</a>
-    </div>
-    <div class="frames" aria-hidden="false">
-      <img src="/images/spatial-dress.jpg" alt="Spatial fashion content with a dress change" fetchpriority="high" />
-      <img src="/images/spatial-burger.jpg" alt="Spatial food content with floating burger layers" />
-      <img src="/images/spatial-human.jpg" alt="Digital human on a spatial display" />
-    </div>
-  </section>
-
-  <section class="light">
-    <div class="container section split">
-      <div class="reveal">
-        <p class="eyebrow">What is Samsung spatial content?</p>
-        <h2 class="display h2" style="margin-top:14px">Glasses-free 3D signage, powered by generative AI.</h2>
-      </div>
-      <div class="reveal" style="display:grid;gap:18px">
-        <p class="lead">Samsung spatial displays are glasses-free 3D LED screens built for high-traffic retail environments. The effect is immediate: products appear to float in space, campaigns break through the visual noise, and passersby stop to look.</p>
-        <p class="lead">Screenix is an expert in generative 3D content for Samsung spatial signage. We combine AI visual production with deep retail context to create content that is not only stunning, but commercially effective.</p>
-      </div>
-    </div>
-  </section>
-
-  <SpatialDepth compact />
-
-  <section class="container section">
-    <div class="section-head reveal"><div><p class="eyebrow">Showcase</p><h2 class="display h2" style="margin-top:14px">See it in action</h2></div></div>
-    <div class="grid-2">
-      {videos.map((v) => (
-        <article class="video reveal">
-          <button class="player media" data-yt={v.id} aria-label={`Play video: ${v.title}`}>
-            {v.thumb ? <img src={v.thumb} alt="" loading="lazy" /> : <span class="nothumb" aria-hidden="true"></span>}
-            <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M8 5v14l11-7z" fill="currentColor" /></svg></span>
+  <Screen eyebrow="Samsung spatial signage" title="Immersive 3D that stops shoppers in their tracks." lead="Generative 3D content that turns Samsung spatial signage into immersive brand experiences for retail." tabs={tabs}>
+    <section id="p-what" role="tabpanel" aria-labelledby="t-what" class="panel">
+      <p class="body">Samsung spatial displays are glasses-free 3D LED screens built for high-traffic retail. Products appear to float in space and campaigns break through the visual noise.</p>
+      <p class="body" style="margin-top:10px">Screenix combines AI visual production with retail context to create spatial content that is stunning and commercially effective.</p>
+    </section>
+    <section id="p-showcase" role="tabpanel" aria-labelledby="t-showcase" class="panel">
+      <div class="vids">
+        {videos.map((v) => (
+          <button class="vid" data-yt={v.id} data-title={v.title} aria-label={`Play video: ${v.title}`}>
+            <img src={v.thumb} alt="" loading="lazy" />
+            <span><i aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></i>{v.title}</span>
           </button>
-          <h3 class="display" style="font-size:24px;margin-top:18px">{v.title}</h3>
-          <p class="body" style="margin-top:6px">{v.text}</p>
-        </article>
-      ))}
-    </div>
-    <p class="muted" style="font-size:14px;margin-top:24px">Videos are hosted on YouTube and load only when you press play.</p>
-  </section>
-
-  <section class="container section section--tight-top">
-    <div class="section-head reveal"><div><p class="eyebrow">Use cases</p><h2 class="display h2" style="margin-top:14px">Where spatial content makes an impact</h2></div></div>
-    <div class="grid-3">
-      {uses.map(([t, d]) => (
-        <div class="card reveal"><h3 class="display" style="font-size:24px">{t}</h3><p class="body" style="margin-top:10px">{d}</p></div>
-      ))}
-    </div>
-  </section>
-
-  <section class="container section section--tight-top">
-    <a href="/work#lolaliza-wijnegem" class="feature reveal">
-      <div class="media fpic"><img src="/images/lolaliza.jpg" alt="Hyperrealistic 3D fashion model on the LolaLiza spatial display" loading="lazy" /></div>
-      <div class="ftext">
-        <p class="eyebrow">Featured case · LolaLiza × Screenix</p>
-        <h2 class="display h2">Fashion inspiration that steps beyond the screen</h2>
-        <p class="body">A spatial display at Wijnegem Shopping turned into a hyperrealistic 3D fashion experience, showing shoppers how a single garment can be styled into different outfits. The first fashion retailer in the Benelux to introduce this spatial display experience in-store.</p>
-        <span class="link-underline">Read the case</span>
+        ))}
       </div>
-    </a>
-  </section>
+      <p class="muted" style="font-size:12.5px;margin-top:10px">Plays on the right. Hosted on YouTube, loads only when you press play.</p>
+    </section>
+    <section id="p-uses" role="tabpanel" aria-labelledby="t-uses" class="panel">
+      <ul class="uses">{uses.map(([t, d]) => <li><strong>{t}</strong><span>{d}</span></li>)}</ul>
+    </section>
+    <section id="p-how" role="tabpanel" aria-labelledby="t-how" class="panel">
+      <ol class="numbered" style="grid-template-columns:1fr">
+        <li><span>01</span>Brief and brand DNA</li>
+        <li><span>02</span>AI content generation, optimised for the display</li>
+        <li><span>03</span>Deploy, then refresh in days, not months</li>
+      </ol>
+    </section>
+    <section id="p-case" role="tabpanel" aria-labelledby="t-case" class="panel">
+      <a href="/work#lolaliza-wijnegem" class="case">
+        <img src="/images/lolaliza.jpg" alt="Hyperrealistic 3D fashion model on the LolaLiza spatial display" loading="lazy" />
+        <span><em>LolaLiza × Screenix</em><strong>Fashion inspiration that steps beyond the screen</strong><small>The first fashion retailer in the Benelux with this spatial display experience in-store.</small></span>
+      </a>
+    </section>
 
-  <section class="container section section--tight-top">
-    <div class="reveal"><p class="eyebrow">How it works</p><h2 class="display h2" style="margin-top:14px">From brief to screen in days, not months</h2></div>
-    <ol class="steps reveal" style="margin-top:48px">
-      <li><p class="num">01</p><h3>Brief and brand DNA</h3><p>Share your campaign goals and brand assets. We extract your visual identity to feed the AI pipeline.</p></li>
-      <li><p class="num">02</p><h3>AI content generation</h3><p>Spatial-optimised 3D content tailored to your brand, your products and the Samsung display format.</p></li>
-      <li><p class="num">03</p><h3>Deploy and iterate</h3><p>Content goes live on your Samsung spatial signage. Update and refresh in days, not months.</p></li>
-    </ol>
-  </section>
+    <Fragment slot="actions">
+      <a href="/contact?reason=demo" class="btn btn--primary">Get in touch</a>
+    </Fragment>
 
-  <CtaBand title="Ready to bring your retail space to life?" text="Let us show you how AI-powered spatial content works on your Samsung displays. A short demo, real applications, no generic pitch." blueprint={false} />
+    <Fragment slot="stage">
+      <video class="bgv" src="/images/gen/spatial-store.mp4" poster="/images/gen/spatial-store-poster.webp" muted loop playsinline autoplay aria-hidden="true" style="view-transition-name: spatial-media"></video>
+      <div class="veil"></div>
+      <div class="center" data-player><SpatialCard /></div>
+      <button class="back" data-back hidden>Back to preview</button>
+    </Fragment>
+  </Screen>
 </Base>
 
 <style>
-  .hero { padding-block: clamp(56px, 8vw, 110px); display: flex; flex-wrap: wrap; gap: clamp(32px, 5vw, 64px); align-items: center; }
-  .text { flex: 1 1 520px; display: grid; gap: 22px; justify-items: start; }
-  .text h1 { font-size: clamp(40px, 5vw, 72px); line-height: 1; }
-  .frames { flex: 1 1 440px; display: flex; gap: 16px; justify-content: center; }
-  .frames img { width: 31%; aspect-ratio: 400 / 720; object-fit: cover; border-radius: 14px; box-shadow: 0 30px 80px rgba(245,165,36,.12); }
-  .frames img:nth-child(2) { margin-top: 56px; }
-  .player { width: 100%; aspect-ratio: 16 / 9; border: 0; padding: 0; position: relative; display: block; }
-  .player img { position: absolute; inset: 0; transition: transform .6s ease; }
-  .player:hover img { transform: scale(1.03); }
-  .player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-  .nothumb { position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, #2a2116, #141314 70%); }
-  .play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 72px; height: 72px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; box-shadow: 0 0 0 10px rgba(245,165,36,.2); transition: transform .2s; }
-  .player:hover .play { transform: translate(-50%, -50%) scale(1.08); }
-  .feature { display: flex; flex-wrap: wrap; gap: clamp(28px, 4vw, 56px); align-items: center; }
-  .fpic { flex: 1 1 360px; height: 560px; }
-  .ftext { flex: 1.2 1 440px; display: grid; gap: 18px; justify-items: start; }
+  .vids { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .vid { position: relative; padding: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #111; aspect-ratio: 16 / 9; text-align: left; }
+  .vid img { width: 100%; height: 100%; object-fit: cover; opacity: .75; transition: opacity .3s, transform .6s var(--ease); }
+  .vid:hover img { opacity: 1; transform: scale(1.04); }
+  .vid span { position: absolute; left: 8px; bottom: 8px; display: flex; gap: 7px; align-items: center; font-size: 12.5px; font-weight: 600; text-shadow: 0 1px 6px rgba(0,0,0,.7); }
+  .vid i { width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: #111; display: grid; place-items: center; }
+  .uses { display: grid; gap: 0; }
+  .uses li { display: grid; gap: 2px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .uses strong { font-family: var(--font-display); font-size: 16px; font-weight: 600; }
+  .uses span { font-size: 13.5px; color: var(--muted); }
+  .case { display: grid; grid-template-columns: 110px 1fr; gap: 14px; align-items: center; padding: 10px; border: 1px solid var(--line); border-radius: 14px; }
+  .case img { width: 110px; height: 150px; object-fit: cover; border-radius: 10px; }
+  .case span { display: grid; gap: 4px; }
+  .case em { font-style: normal; font-size: 12px; color: var(--accent); letter-spacing: .08em; text-transform: uppercase; }
+  .case strong { font-family: var(--font-display); font-size: 19px; font-weight: 600; line-height: 1.15; }
+  .case small { font-size: 13.5px; color: var(--muted); }
+  .bgv { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .veil { position: absolute; inset: 0; background: radial-gradient(ellipse 60% 70% at 50% 50%, rgba(11,11,12,.45), rgba(11,11,12,.85)); }
+  .center { position: relative; z-index: 1; display: grid; place-items: center; padding: 40px 16px; min-height: 100%; }
+  .center :global(iframe) { width: min(100%, 880px); aspect-ratio: 16 / 9; border: 0; border-radius: 14px; box-shadow: 0 40px 100px rgba(0,0,0,.6); }
+  .back { position: absolute; z-index: 2; left: 16px; top: 16px; font-size: 13px; padding: 8px 13px; border-radius: 999px; border: 1px solid rgba(244,241,236,.25); background: rgba(11,11,12,.6); backdrop-filter: blur(6px); }
+  @media (min-width: 1024px) and (min-height: 600px) { .center { position: absolute; inset: 0; padding: 24px; } }
 </style>
 
 <script>
-  document.querySelectorAll<HTMLButtonElement>('[data-yt]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const id = btn.dataset.yt;
-      const f = document.createElement('iframe');
-      f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
-      f.title = btn.getAttribute('aria-label') || 'Video';
-      f.allow = 'autoplay; encrypted-media; picture-in-picture';
-      f.allowFullscreen = true;
-      btn.replaceChildren(f);
-      btn.removeAttribute('aria-label');
-    }, { once: true });
-  });
+  const player = document.querySelector<HTMLElement>('[data-player]');
+  const back = document.querySelector<HTMLButtonElement>('[data-back]');
+  if (player && back) {
+    const preview = [...player.childNodes];
+    document.querySelectorAll<HTMLButtonElement>('[data-yt]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const f = document.createElement('iframe');
+        f.src = `https://www.youtube-nocookie.com/embed/${btn.dataset.yt}?autoplay=1&rel=0`;
+        f.title = btn.dataset.title || 'Video';
+        f.allow = 'autoplay; encrypted-media; picture-in-picture';
+        f.allowFullscreen = true;
+        player.replaceChildren(f);
+        back.hidden = false;
+        if (window.innerWidth < 1024) player.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    });
+    back.addEventListener('click', () => { player.replaceChildren(...preview); back.hidden = true; });
+  }
 </script>

@@ -1,44 +1,92 @@
 ---
+// The hub: everything Screenix does on one screen. Every tile opens a page.
 import Base from '../layouts/Base.astro';
-import HeroReveal from '../components/home/HeroReveal.astro';
-import StatementScrub from '../components/home/StatementScrub.astro';
-import DomainsRail from '../components/home/DomainsRail.astro';
-import SpatialDepth from '../components/home/SpatialDepth.astro';
-import BuildPipeline from '../components/home/BuildPipeline.astro';
-import WorkRail from '../components/home/WorkRail.astro';
-import ClientMarquee from '../components/home/ClientMarquee.astro';
-import IndustrySplit from '../components/home/IndustrySplit.astro';
-import CtaBand from '../components/CtaBand.astro';
+import HubHero from '../components/home/HubHero.astro';
+import AppTile from '../components/home/AppTile.astro';
+import { domains, industries, cases } from '../lib/content';
+const featured = cases.find((c) => c.featured) ?? cases[0];
 ---
-<Base transparentHeader>
-  <HeroReveal />
-  <StatementScrub />
-  <DomainsRail />
-  <SpatialDepth />
-  <BuildPipeline />
-  <WorkRail />
-  <ClientMarquee />
-  <IndustrySplit />
+<Base>
+  <div class="hub-grid">
+    <HubHero />
 
-  <section class="container partner-wrap">
-    <a href="/partners" class="partner" data-cursor="Partner up">
-      <img src="/images/gen/partners.webp" alt="Technicians installing and calibrating a display wall in a store" loading="lazy" data-speed="0.15" />
-      <div class="veil" aria-hidden="true"></div>
-      <div class="txt">
-        <p class="kicker">For integrators</p>
-        <h2 class="display h2">You bring the hardware.<br />We bring the intelligence.</h2>
-        <span class="btn btn--primary">Partner with Screenix</span>
+    <div class="apps">
+      <h2 class="sr">Applications</h2>
+      {domains.map((d, i) => <AppTile d={d} i={i} />)}
+    </div>
+
+    <div class="row">
+      <a href="/work" class="tile work enter" style="--i:5" data-cursor="Our work">
+        <img class="t-img" src={featured.image} alt={featured.imageAlt} loading="lazy" style={`view-transition-name: case-${featured.slug}`} />
+        <div class="t-veil"></div>
+        <div class="t-top"><span class="kicker">Work</span><span class="arrow" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+        <div class="t-body"><span class="t-name">{featured.title}</span><span class="t-text">+ {cases.length - 1} more cases in real spaces</span></div>
+      </a>
+
+      <div class="tile split enter" style="--i:6">
+        {industries.map((ind) => (
+          <a href={`/industries/${ind.slug}`} class="half" data-cursor={ind.name}>
+            <img class="t-img" src={ind.image} alt={ind.imageAlt} loading="lazy" style={`view-transition-name: ind-${ind.slug}`} />
+            <div class="t-veil"></div>
+            <div class="t-body"><span class="label">Industry</span><span class="t-name">{ind.name}</span></div>
+          </a>
+        ))}
       </div>
-    </a>
-  </section>
 
-  <CtaBand />
+      <a href="/samsung-spatial-content" class="tile spatial enter" style="--i:7" data-cursor="Spatial">
+        <video class="t-img" src="/images/gen/spatial-store.mp4" poster="/images/gen/spatial-store-poster.webp" muted loop playsinline autoplay preload="metadata" aria-hidden="true" style="view-transition-name: spatial-media"></video>
+        <div class="t-veil"></div>
+        <div class="t-top"><span class="kicker">Samsung spatial</span><span class="arrow" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+        <div class="t-body"><span class="t-name">Glasses-free 3D content</span></div>
+      </a>
+
+      <a href="/partners" class="tile partner enter" style="--i:8" data-cursor="Partner up">
+        <img class="t-img" src="/images/gen/partners.webp" alt="Technicians installing LED modules on a large LED wall in a store" loading="lazy" style="view-transition-name: partners-media; object-position: 30% center" />
+        <div class="t-veil"></div>
+        <div class="t-top"><span class="kicker">For integrators</span><span class="arrow" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+        <div class="t-body"><span class="t-name">You bring the hardware. We bring the intelligence.</span></div>
+      </a>
+    </div>
+  </div>
 </Base>
 
 <style>
-  .partner-wrap { padding-block: calc(var(--section) * .5); }
-  .partner { position: relative; display: block; border-radius: 20px; overflow: hidden; min-height: 420px; }
-  .partner img { position: absolute; inset: -10% 0; width: 100%; height: 120%; object-fit: cover; }
-  .veil { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,8,9,.92) 0%, rgba(8,8,9,.6) 45%, rgba(8,8,9,.1) 100%); }
-  .txt { position: relative; padding: clamp(32px, 5vw, 64px); display: grid; gap: 20px; justify-items: start; max-width: 560px; }
+  .hub-grid { display: grid; gap: var(--gap); grid-template-columns: 1fr; }
+  .hub-grid :global(.hero) { min-height: 78svh; }
+  .apps { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); }
+  .apps :global(.app) { aspect-ratio: 1 / 1.08; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); }
+  .row > * { aspect-ratio: 1 / 1; }
+  .row .split { grid-column: 1 / -1; aspect-ratio: auto; height: 220px; }
+  .row .work { grid-column: 1 / -1; aspect-ratio: 16 / 10; }
+  @media (max-width: 719px) {
+    .row :global(.t-top .kicker) { font-size: 10px; letter-spacing: .12em; white-space: nowrap; }
+    .partner .t-name { font-size: 16px; }
+  }
+  .work .t-name, .spatial .t-name, .partner .t-name { font-size: clamp(17px, 1.25vw, 21px); max-width: 22ch; }
+  .split { display: flex; padding: 0; background: #000; }
+  .half { position: relative; flex: 1; overflow: hidden; isolation: isolate; transition: flex-grow .6s var(--ease); }
+  .half + .half { border-left: 1px solid rgba(0,0,0,.6); }
+  .half:hover { flex-grow: 1.6; }
+  .half:hover .t-img { transform: scale(1.05); }
+  .half .t-body { gap: 2px; }
+
+  @media (min-width: 720px) and (max-width: 1023px), (min-width: 1024px) and (max-height: 599px) {
+    .apps { grid-template-columns: repeat(4, 1fr); }
+    .apps :global(.app) { aspect-ratio: 1 / 1.3; }
+    .row { grid-template-columns: repeat(3, 1fr); }
+    .row .split { grid-column: 1 / -1; }
+    .row .work { grid-column: auto; aspect-ratio: 1 / 1; }
+    .row .split { order: 4; }
+  }
+
+  /* The hub: one screen, no scrolling */
+  @media (min-width: 1024px) and (min-height: 600px) {
+    .hub-grid { height: 100%; grid-template-columns: 1.65fr 1fr 1fr; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) minmax(0, .68fr); }
+    .hub-grid :global(.hero) { grid-column: 1; grid-row: 1 / 3; min-height: 0; }
+    .apps { grid-column: 2 / 4; grid-row: 1 / 3; grid-template-rows: 1fr 1fr; }
+    .apps :global(.app) { aspect-ratio: auto; }
+    .row { grid-column: 1 / -1; grid-row: 3; grid-template-columns: 1.15fr 1.25fr 1fr 1fr; }
+    .row > *, .row .split, .row .work { aspect-ratio: auto; height: auto; grid-column: auto; min-height: 0; }
+  }
 </style>
