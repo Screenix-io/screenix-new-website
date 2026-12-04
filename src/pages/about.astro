@@ -10,13 +10,13 @@ const tabs = [
   { id: 'where', label: 'Where' },
 ];
 const mosaic = [
-  { src: '/images/kbc-wave.jpg', cap: 'KBC · The Wave' },
   { src: '/images/lolaliza.jpg', cap: 'LolaLiza · Wijnegem' },
+  { src: '/images/kbc-wave.jpg', cap: 'KBC · The Wave' },
   { src: '/images/photobooth.jpg', cap: 'AI photobooth' },
   { src: '/images/zeb.jpg', cap: 'ZEB' },
 ];
 ---
-<Base title="About Screenix" description="Screenix is a Belgian AI technology company. We build applications that bring intelligence into the physical world.">
+<Base title="About Screenix" description="Screenix is a Belgian AI technology company. We build applications that bring intelligence into the physical world." fit>
   <Screen eyebrow="About" title="Bringing intelligence into the physical world" lead="Screenix is a Belgian AI technology company based in Leuven." tabs={tabs}>
     <section id="p-mission" role="tabpanel" aria-labelledby="t-mission" class="panel">
       <p class="body">We believe the next wave of digital change will extend beyond phones and laptops into the places where people shop, work and meet. We build the applications that make that happen: practical, commercially relevant and built to scale.</p>
@@ -63,9 +63,10 @@ const mosaic = [
   .people strong { font-family: var(--font-display); font-size: 17px; font-weight: 600; }
   .people em { font-style: normal; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
   .people small { font-size: 13.5px; color: var(--text-3); }
-  .mosaic { position: absolute; inset: 0; display: grid; grid-template-columns: 1.3fr 1fr; grid-template-rows: 1fr 1fr; gap: 6px; padding: 6px; }
+  .mosaic { position: absolute; inset: 0; display: grid; grid-template-columns: 1.1fr 1fr; grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 6px; }
   .m { position: relative; overflow: hidden; border-radius: 12px; }
-  .m0 { grid-row: 1 / 3; }
+  .m0 { grid-row: 1 / 4; }
+  .m0 img { object-position: center 30%; }
   .m img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
   .m:hover img { transform: scale(1.05); }
   .m figcaption { position: absolute; left: 10px; bottom: 10px; font-size: 12.5px; padding: 6px 10px; border-radius: 999px; background: rgba(11,11,12,.65); backdrop-filter: blur(6px); }

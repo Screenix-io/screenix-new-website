@@ -1,92 +1,185 @@
 ---
-// The hub: everything Screenix does on one screen. Every tile opens a page.
 import Base from '../layouts/Base.astro';
-import HubHero from '../components/home/HubHero.astro';
-import AppTile from '../components/home/AppTile.astro';
-import { domains, industries, cases } from '../lib/content';
-const featured = cases.find((c) => c.featured) ?? cases[0];
+import Hero from '../components/home/Hero.astro';
+import Logos from '../components/Logos.astro';
+import Catalogue from '../components/Catalogue.astro';
+import { cases } from '../lib/content';
+const proof = ['lolaliza-wijnegem', 'kbc-the-wave', 'zeb-shop-the-look', 'discorp-digital-human'].map((s) => cases.find((c) => c.slug === s)!);
+const why = [
+  { t: 'Help that feels personal, the moment it\'s needed.', i: 'M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z' },
+  { t: 'Advice and answers, even when staff are busy.', i: 'M4 5h16v10H9l-5 4z' },
+  { t: 'Screens that respond to who is in front of them.', i: 'M3 5h18v11H3zM8 20h8M12 16v4' },
+  { t: 'Insight into what visitors actually do and choose.', i: 'M4 20V10M10 20V4M16 20v-7M22 20H2' },
+];
+const steps = [
+  ['Pick the opportunity', 'Together we choose one customer journey or challenge worth solving first.'],
+  ['Configure and deploy', 'We adapt the app to your brand, products and space, and install it with you or your integrator.'],
+  ['Measure and roll out', 'We review the interactions, measure the analytics, improve what matters and roll out to more locations.'],
+];
+const takes = [
+  ['Screens', 'Many apps run on screens you already have. Some need a touchscreen, a spatial display or a sensor. We work with hardware partners or provide our own solution.'],
+  ['Content', 'Your product images, brand guidelines and product knowledge. Monthly content updates keep every app fresh.'],
+  ['Privacy', 'Always built with privacy in mind.'],
+];
+const faq = [
+  ['Do we need new screens?', 'Not always. Many apps run on existing screens; some need touch, a camera or a spatial display. We advise per app.'],
+  ['How long until it runs?', 'It depends on the app and your space. We start with a small pilot, which can go live quickly, and scale from there.'],
+  ['Can it run in many locations?', 'Yes. Apps are managed centrally, updated remotely and adapted per market and assortment.'],
+  ['Who installs it?', 'We do, or your own integrator, with our support.'],
+  ['What about privacy?', 'Every app is built with privacy in mind, from the first sketch to the roll-out.'],
+];
 ---
 <Base>
-  <div class="hub-grid">
-    <HubHero />
+  <Hero />
+  <div class="wrap logos-row"><Logos /></div>
 
-    <div class="apps">
-      <h2 class="sr">Applications</h2>
-      {domains.map((d, i) => <AppTile d={d} i={i} />)}
+  <section class="sec wrap why" aria-labelledby="why-t">
+    <div class="sec-head">
+      <h2 id="why-t" class="sec-title">A better customer experience, in every physical space.</h2>
+      <p class="lead">Visitors expect personal, intuitive help. Most screens only broadcast.</p>
     </div>
+    <ul class="why-grid">
+      {why.map((w) => (
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d={w.i} fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>{w.t}</span></li>
+      ))}
+    </ul>
+    <p class="close">Screenix apps turn screens into touchpoints that attract, advise and learn. <span>A better experience for your customers, better results for you.</span></p>
+  </section>
 
-    <div class="row">
-      <a href="/work" class="tile work enter" style="--i:5" data-cursor="Our work">
-        <img class="t-img" src={featured.image} alt={featured.imageAlt} loading="lazy" style={`view-transition-name: case-${featured.slug}`} />
-        <div class="t-veil"></div>
-        <div class="t-top"><span class="kicker">Work</span><span class="arrow" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-        <div class="t-body"><span class="t-name">{featured.title}</span><span class="t-text">+ {cases.length - 1} more cases in real spaces</span></div>
-      </a>
-
-      <div class="tile split enter" style="--i:6">
-        {industries.map((ind) => (
-          <a href={`/industries/${ind.slug}`} class="half" data-cursor={ind.name}>
-            <img class="t-img" src={ind.image} alt={ind.imageAlt} loading="lazy" style={`view-transition-name: ind-${ind.slug}`} />
-            <div class="t-veil"></div>
-            <div class="t-body"><span class="label">Industry</span><span class="t-name">{ind.name}</span></div>
-          </a>
-        ))}
+  <section id="apps" class="sec wrap" aria-labelledby="apps-t">
+    <div class="sec-head row">
+      <div style="display:grid;gap:12px">
+        <p class="kicker">The apps</p>
+        <h2 id="apps-t" class="sec-title">Start from a need</h2>
       </div>
-
-      <a href="/samsung-spatial-content" class="tile spatial enter" style="--i:7" data-cursor="Spatial">
-        <video class="t-img" src="/images/gen/spatial-store.mp4" poster="/images/gen/spatial-store-poster.webp" muted loop playsinline autoplay preload="metadata" aria-hidden="true" style="view-transition-name: spatial-media"></video>
-        <div class="t-veil"></div>
-        <div class="t-top"><span class="kicker">Samsung spatial</span><span class="arrow" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-        <div class="t-body"><span class="t-name">Glasses-free 3D content</span></div>
-      </a>
-
-      <a href="/partners" class="tile partner enter" style="--i:8" data-cursor="Partner up">
-        <img class="t-img" src="/images/gen/partners.webp" alt="Technicians installing LED modules on a large LED wall in a store" loading="lazy" style="view-transition-name: partners-media; object-position: 30% center" />
-        <div class="t-veil"></div>
-        <div class="t-top"><span class="kicker">For integrators</span><span class="arrow" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-        <div class="t-body"><span class="t-name">You bring the hardware. We bring the intelligence.</span></div>
-      </a>
+      <a href="/apps" class="link">Open the full catalogue</a>
     </div>
-  </div>
+    <Catalogue />
+    <p class="engines">Every app runs on the same AI-driven Screenix engines, so it is configured for you, not built from scratch. <a href="/how-it-works" class="link">How it works</a></p>
+  </section>
+
+  <section class="sec wrap" aria-labelledby="proof-t">
+    <div class="sec-head row">
+      <h2 id="proof-t" class="sec-title">Running in real spaces</h2>
+      <a href="/work" class="link">All work</a>
+    </div>
+    <div class="proof">
+      {proof.map((c, i) => (
+        <a href={`/work#${c.slug}`} class:list={['case', { wide: i === 0 }]}>
+          {c.image ? <div class="cpic"><img src={c.image} alt={c.imageAlt} loading="lazy" style={`view-transition-name: case-${c.slug}`} /></div> : <div class="cpic none" aria-hidden="true"><span>{c.client}</span></div>}
+          <div class="ctxt">
+            <span class="label">{c.sector}</span>
+            <h3>{c.title}</h3>
+            <p>{c.summary}</p>
+            {c.quote && <blockquote>“{c.quote.text}”<cite>{c.quote.by}</cite></blockquote>}
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="sec wrap" aria-labelledby="how-t">
+    <div class="sec-head">
+      <p class="kicker">How a project runs</p>
+      <h2 id="how-t" class="sec-title">Start with one app. Scale what works.</h2>
+    </div>
+    <ol class="steps">
+      {steps.map(([t, d], i) => <li><span class="n">{String(i + 1).padStart(2, '0')}</span><h3>{t}</h3><p>{d}</p></li>)}
+    </ol>
+    <div class="pilot">
+      <h3>From pilot to scalable solution.</h3>
+      <p>Start with a 90-day pilot: one clear opportunity, one app, agreed success criteria and interaction data where available. What works becomes a scalable solution, rolled out location by location. Scope, timing and terms are agreed together.</p>
+    </div>
+  </section>
+
+  <section class="sec wrap" aria-labelledby="takes-t">
+    <div class="sec-head"><h2 id="takes-t" class="sec-title">What it takes</h2></div>
+    <div class="takes">
+      {takes.map(([t, d]) => <div class="card"><h3>{t}</h3><p>{d}</p></div>)}
+    </div>
+  </section>
+
+  <section class="sec wrap faq-wrap" aria-labelledby="faq-t">
+    <h2 id="faq-t" class="sec-title">Questions buyers ask</h2>
+    <div class="faq">
+      {faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="cta">
+      <img src="/images/gen/hero-store.webp" alt="" loading="lazy" />
+      <div class="cta-in">
+        <h2 class="sec-title">Let's find the first app for your space.</h2>
+        <div class="btn-row">
+          <a href="/contact?reason=demo" class="btn btn--primary">Book a demo</a>
+          <a href="/contact?reason=visit" class="btn btn--ghost">Visit our demo space in Leuven</a>
+        </div>
+      </div>
+    </div>
+  </section>
 </Base>
 
 <style>
-  .hub-grid { display: grid; gap: var(--gap); grid-template-columns: 1fr; }
-  .hub-grid :global(.hero) { min-height: 78svh; }
-  .apps { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); }
-  .apps :global(.app) { aspect-ratio: 1 / 1.08; }
-  .row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); }
-  .row > * { aspect-ratio: 1 / 1; }
-  .row .split { grid-column: 1 / -1; aspect-ratio: auto; height: 220px; }
-  .row .work { grid-column: 1 / -1; aspect-ratio: 16 / 10; }
-  @media (max-width: 719px) {
-    .row :global(.t-top .kicker) { font-size: 10px; letter-spacing: .12em; white-space: nowrap; }
-    .partner .t-name { font-size: 16px; }
-  }
-  .work .t-name, .spatial .t-name, .partner .t-name { font-size: clamp(17px, 1.25vw, 21px); max-width: 22ch; }
-  .split { display: flex; padding: 0; background: #000; }
-  .half { position: relative; flex: 1; overflow: hidden; isolation: isolate; transition: flex-grow .6s var(--ease); }
-  .half + .half { border-left: 1px solid rgba(0,0,0,.6); }
-  .half:hover { flex-grow: 1.6; }
-  .half:hover .t-img { transform: scale(1.05); }
-  .half .t-body { gap: 2px; }
+  .logos-row { padding-top: 8px; padding-bottom: 8px; }
+  .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+  .why-grid li { display: grid; gap: 14px; align-content: start; padding: 22px; border-radius: var(--radius); border: 1px solid var(--line); background: linear-gradient(180deg, rgba(244,241,236,.03), rgba(244,241,236,0)); font-size: 16px; line-height: 1.45; color: var(--text-2); }
+  .why-grid svg { width: 26px; height: 26px; color: var(--accent); }
+  .close { margin-top: 26px; font-family: var(--font-display); font-size: clamp(18px, 1.6vw, 22px); line-height: 1.35; letter-spacing: -0.01em; max-width: 60ch; }
+  .close span { color: var(--muted); }
+  .engines { margin-top: 26px; color: var(--muted); font-size: 15px; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
 
-  @media (min-width: 720px) and (max-width: 1023px), (min-width: 1024px) and (max-height: 599px) {
-    .apps { grid-template-columns: repeat(4, 1fr); }
-    .apps :global(.app) { aspect-ratio: 1 / 1.3; }
-    .row { grid-template-columns: repeat(3, 1fr); }
-    .row .split { grid-column: 1 / -1; }
-    .row .work { grid-column: auto; aspect-ratio: 1 / 1; }
-    .row .split { order: 4; }
-  }
+  .proof { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .case { display: flex; flex-direction: column; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); overflow: hidden; transition: border-color .25s; }
+  .case:hover { border-color: #3d3a36; }
+  .case.wide { grid-column: span 3; flex-direction: row; }
+  .cpic { aspect-ratio: 16 / 10; overflow: hidden; background: #0e0e10; }
+  .case.wide .cpic { aspect-ratio: auto; flex: 0 0 50%; position: relative; min-height: 420px; }
+  .case.wide .cpic img { position: absolute; inset: 0; object-position: center 30%; }
+  .cpic img { width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--ease); }
+  .case:hover .cpic img { transform: scale(1.04); }
+  .cpic.none { display: grid; place-items: center; background: radial-gradient(circle at 30% 30%, rgba(245,165,36,.18), transparent 60%), #121113; }
+  .cpic.none span { font-family: var(--font-display); font-size: 34px; font-weight: 600; letter-spacing: -0.03em; color: var(--text-2); }
+  .ctxt { display: grid; gap: 8px; padding: 20px 22px 24px; align-content: start; }
+  .case.wide .ctxt { padding: clamp(24px, 3vw, 40px); align-content: center; gap: 12px; }
+  .ctxt .label { color: var(--accent); }
+  .ctxt h3 { font-family: var(--font-display); font-weight: 600; font-size: 20px; letter-spacing: -0.015em; }
+  .case.wide h3 { font-size: clamp(22px, 2vw, 30px); }
+  .ctxt p { font-size: 14.5px; color: var(--text-3); line-height: 1.55; }
+  blockquote { margin: 8px 0 0; font-family: var(--font-display); font-size: 19px; line-height: 1.35; color: var(--text); }
+  cite { display: block; margin-top: 8px; font-style: normal; font-family: var(--font-body); font-size: 13px; color: var(--muted); }
 
-  /* The hub: one screen, no scrolling */
-  @media (min-width: 1024px) and (min-height: 600px) {
-    .hub-grid { height: 100%; grid-template-columns: 1.65fr 1fr 1fr; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) minmax(0, .68fr); }
-    .hub-grid :global(.hero) { grid-column: 1; grid-row: 1 / 3; min-height: 0; }
-    .apps { grid-column: 2 / 4; grid-row: 1 / 3; grid-template-rows: 1fr 1fr; }
-    .apps :global(.app) { aspect-ratio: auto; }
-    .row { grid-column: 1 / -1; grid-row: 3; grid-template-columns: 1.15fr 1.25fr 1fr 1fr; }
-    .row > *, .row .split, .row .work { aspect-ratio: auto; height: auto; grid-column: auto; min-height: 0; }
+  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .steps li { padding: 22px 22px 26px; border-top: 2px solid var(--accent); background: linear-gradient(180deg, rgba(245,165,36,.06), rgba(245,165,36,0) 70%); border-radius: 0 0 var(--radius) var(--radius); }
+  .steps .n { font-size: 12px; letter-spacing: .14em; color: var(--accent); }
+  .steps h3 { margin-top: 10px; font-family: var(--font-display); font-size: 20px; font-weight: 600; letter-spacing: -0.015em; }
+  .steps p { margin-top: 8px; font-size: 15px; color: var(--text-3); line-height: 1.55; }
+  .pilot { margin-top: 16px; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); gap: 12px 32px; align-items: center; padding: clamp(22px, 3vw, 34px); border-radius: var(--radius); border: 1px solid rgba(245,165,36,.35); background: rgba(245,165,36,.05); }
+  .pilot h3 { font-family: var(--font-display); font-size: clamp(20px, 2vw, 26px); font-weight: 600; letter-spacing: -0.02em; }
+  .pilot p { color: var(--text-2); font-size: 15.5px; line-height: 1.6; }
+
+  .takes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .takes h3 { font-family: var(--font-display); font-size: 19px; font-weight: 600; }
+  .takes p { margin-top: 8px; color: var(--text-3); font-size: 15px; line-height: 1.55; }
+
+  .faq-wrap { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: 24px 48px; align-items: start; }
+  .faq details { border-bottom: 1px solid var(--line); }
+  .faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 18px 0; font-family: var(--font-display); font-size: 18px; font-weight: 500; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: '+'; font-size: 22px; color: var(--accent); transition: transform .3s; }
+  .faq details[open] summary::after { transform: rotate(45deg); }
+  .faq p { padding: 0 0 18px; color: var(--text-3); font-size: 15.5px; line-height: 1.6; max-width: 60ch; }
+
+  .cta { position: relative; overflow: hidden; border-radius: 22px; border: 1px solid var(--line); isolation: isolate; }
+  .cta img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; opacity: .5; }
+  .cta::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(11,11,12,.95) 0%, rgba(11,11,12,.75) 50%, rgba(11,11,12,.35) 100%); }
+  .cta-in { padding: clamp(36px, 6vw, 80px); display: grid; gap: 24px; justify-items: start; max-width: 720px; }
+
+  @media (max-width: 900px) {
+    .proof, .steps, .takes { grid-template-columns: 1fr; }
+    .case.wide { grid-column: auto; flex-direction: column; }
+    .case.wide .cpic { flex: none; min-height: 0; aspect-ratio: 16 / 10; }
+    .case.wide .cpic img { position: static; }
+    .pilot, .faq-wrap { grid-template-columns: 1fr; }
   }
 </style>
