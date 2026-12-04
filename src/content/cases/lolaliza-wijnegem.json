@@ -1,0 +1,19 @@
+{
+  "slug": "lolaliza-wijnegem",
+  "order": 2,
+  "client": "LolaLiza",
+  "title": "LolaLiza Wijnegem",
+  "sector": "Fashion retail",
+  "domains": [
+    "engage",
+    "simulate"
+  ],
+  "summary": "An AI-powered spatial display installation in fashion retail, built with a hardware provider and an integration partner.",
+  "application": "AI-powered spatial display installation with an AI fashion avatar.",
+  "technology": "Spatial display, delivered with a hardware provider and an integration partner",
+  "status": "Opened September 2026",
+  "image": "/images/lolaliza.jpg",
+  "imageAlt": "Hyperrealistic 3D fashion model on the LolaLiza spatial display",
+  "gallery": [],
+  "featured": true
+}

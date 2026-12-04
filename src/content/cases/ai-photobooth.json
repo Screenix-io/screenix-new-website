@@ -1,0 +1,18 @@
+{
+  "slug": "ai-photobooth",
+  "order": 3,
+  "client": "Events",
+  "title": "AI photobooth",
+  "sector": "Events and activations",
+  "domains": [
+    "engage"
+  ],
+  "summary": "A live AI photobooth that transforms visitors in real time into themed visuals.",
+  "application": "A live AI photobooth that transforms visitors in real time into themed visuals, with queues, shares and measurable engagement.",
+  "technology": null,
+  "status": "Available for events and activations",
+  "image": "/images/photobooth.jpg",
+  "imageAlt": "Visitor taking a selfie at a Screenix AI photobooth",
+  "gallery": [],
+  "featured": false
+}
