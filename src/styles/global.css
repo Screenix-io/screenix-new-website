@@ -55,7 +55,19 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* ---------- App shell ---------- */
-.app-main { padding: 0 var(--pad) var(--pad); }
+.app-main { padding: 0; }
+body.hub .app-main { padding: 0 var(--pad) var(--pad); }
+@media (max-width: 1023px), (max-height: 599px) { body.hub .app-main { padding: 0 var(--gutter); } }
+
+/* ---------- Scrolling pages ---------- */
+.wrap { max-width: 1280px; margin: 0 auto; padding-inline: var(--gutter); }
+.sec { padding-block: clamp(64px, 8vw, 112px); }
+.sec + .sec { padding-top: 0; }
+.sec-head { display: grid; gap: 12px; max-width: 640px; margin-bottom: clamp(28px, 4vw, 44px); }
+.sec-head.row { max-width: none; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 32px; }
+.sec-title { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.025em; line-height: 1.05; font-size: clamp(28px, 3vw, 44px); }
+.sec-title .dim { color: var(--muted); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(20px, 2.4vw, 30px); }
 @media (min-width: 1024px) and (min-height: 600px) {
   body.hub { height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; overflow: hidden; }
   body.hub .app-main { min-height: 0; overflow: hidden; }
