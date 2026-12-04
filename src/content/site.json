@@ -1,0 +1,29 @@
+{
+  "email": "info@screenix.io",
+  "linkedin": "https://www.linkedin.com/company/screenix",
+  "demoSpace": "Leuven",
+  "clients": [
+    "ZEB",
+    "JBC",
+    "KBC",
+    "ABB",
+    "LolaLiza"
+  ],
+  "founders": [
+    {
+      "name": "Yorick Vingerhoets",
+      "role": "CEO",
+      "bio": ""
+    },
+    {
+      "name": "Robin Michiels",
+      "role": "COO",
+      "bio": ""
+    },
+    {
+      "name": "Dimitri De Jonghe",
+      "role": "CTO",
+      "bio": ""
+    }
+  ]
+}
