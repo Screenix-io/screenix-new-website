@@ -15,6 +15,31 @@
   to = "/work"
   status = 301
 
+[[redirects]]
+  from = "/applications/engage"
+  to = "/apps?need=attract"
+  status = 301
+[[redirects]]
+  from = "/applications/simulate"
+  to = "/apps?need=choose"
+  status = 301
+[[redirects]]
+  from = "/applications/assist"
+  to = "/apps?need=advise"
+  status = 301
+[[redirects]]
+  from = "/applications/sense"
+  to = "/apps?need=measure"
+  status = 301
+[[redirects]]
+  from = "/applications/*"
+  to = "/apps"
+  status = 301
+[[redirects]]
+  from = "/technology"
+  to = "/how-it-works"
+  status = 301
+
 [[headers]]
   for = "/*"
   [headers.values]
