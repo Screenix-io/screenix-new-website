@@ -51,12 +51,12 @@ const isActive = (p: string) => path === p || path.startsWith(p + '/');
   .site-header { position: sticky; top: 0; z-index: 50; background: rgba(11,11,12,.88); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid transparent; transition: background-color .3s, border-color .3s; }
   .site-header.is-transparent { position: fixed; left: 0; right: 0; background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
   .site-header.is-scrolled { background: rgba(11,11,12,.9); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom-color: var(--line); }
-  .bar { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 84px; }
-  .brand img { height: 22px; width: auto; }
-  .nav { display: flex; align-items: center; gap: 26px; font-size: 15px; }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 72px; }
+  .brand img { height: 19px; width: auto; }
+  .nav { display: flex; align-items: center; gap: 24px; font-size: 14px; }
   .nav > a:not(.btn), .has-sub > a { color: var(--text-2); padding-block: 8px; }
   .nav a:hover, .nav a.active { color: var(--text); }
-  .nav-cta { padding: 12px 20px; font-size: 15px; }
+  .nav-cta { padding: 10px 18px; font-size: 14px; }
   .has-sub { position: relative; }
   .sub { position: absolute; top: 100%; left: -16px; min-width: 300px; padding: 10px; background: #141315; border: 1px solid var(--line); border-radius: 16px; display: grid; gap: 2px; opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity .2s, transform .2s, visibility .2s; box-shadow: 0 24px 60px rgba(0,0,0,.45); }
   .has-sub:hover .sub, .has-sub:focus-within .sub { opacity: 1; visibility: visible; transform: none; }
@@ -72,7 +72,7 @@ const isActive = (p: string) => path === p || path.startsWith(p + '/');
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   @media (max-width: 1080px) {
     .menu-toggle { display: inline-flex; }
-    .nav { position: fixed; inset: 84px 0 0 0; background: var(--bg); flex-direction: column; align-items: stretch; gap: 0; padding: 12px var(--gutter) 40px; overflow-y: auto; display: none; }
+    .nav { position: fixed; inset: 72px 0 0 0; background: var(--bg); flex-direction: column; align-items: stretch; gap: 0; padding: 12px var(--gutter) 40px; overflow-y: auto; display: none; }
     .nav.is-open { display: flex; }
     .nav > a:not(.btn), .has-sub > a { font-size: 22px; font-family: var(--font-display); color: var(--text); padding: 16px 0; border-bottom: 1px solid var(--line); display: block; }
     .sub { position: static; opacity: 1; visibility: visible; transform: none; background: none; border: 0; box-shadow: none; padding: 0 0 8px; min-width: 0; }
