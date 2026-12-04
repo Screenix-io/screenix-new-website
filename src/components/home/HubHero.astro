@@ -1,0 +1,126 @@
+---
+// Hero tile of the hub: a real-looking store. Wherever the visitor points, an
+// "AI perception layer" is revealed through a soft spotlight.
+import { site } from '../../lib/content';
+---
+<section class="tile hero enter" style="--i:0" data-hero data-cursor="Look around" aria-labelledby="hero-title">
+  <div class="stage" data-stage>
+    <img class="layer" src="/images/gen/hero-store.webp" alt="A bright fashion store with a campaign screen and a woman at an interactive mirror" fetchpriority="high" width="2560" height="1429" />
+    <div class="ai" data-ai aria-hidden="true">
+      <img class="layer" src="/images/gen/hero-store.webp" alt="" width="2560" height="1429" />
+      <div class="det" style="left:74.3%;top:38.4%;width:11.4%;height:57%"><span>Visitor · at smart mirror · 14s</span></div>
+      <div class="det" style="left:66.6%;top:45%;width:9%;height:32.5%"><span>2 visitors · browsing</span></div>
+      <div class="det obj" style="left:39.6%;top:20.9%;width:7%;height:40.8%"><span>Campaign screen · adapts</span></div>
+      <div class="det obj" style="left:81.8%;top:26.9%;width:13.1%;height:67.2%"><span>Shop the Look · 4 items</span></div>
+      <div class="det obj" style="left:48%;top:44%;width:14.1%;height:35%"><span>Rail · new collection</span></div>
+      <div class="det obj" style="left:13%;top:38%;width:14%;height:56%"><span>Entrance · footfall</span></div>
+    </div>
+    <div class="scan" aria-hidden="true" data-scan></div>
+  </div>
+  <div class="shade" aria-hidden="true"></div>
+
+  <div class="content">
+    <p class="kicker">AI applications for physical spaces</p>
+    <h1 id="hero-title" class="display headline" data-split>Bringing intelligence into the physical world.</h1>
+    <p class="lead">Applications that make stores, offices and experience centers engaging, intelligent and interactive.</p>
+    <div class="btn-row">
+      <a href="/contact?reason=demo" class="btn btn--primary">Book a demo</a>
+      <a href="/work" class="btn btn--ghost">See our work</a>
+    </div>
+    <p class="clients"><span class="label">Trusted by</span>{site.clients.map((c) => <b>{c}</b>)}</p>
+  </div>
+
+  <div class="hint" aria-hidden="true" data-hint><span class="pulse"></span>Move to switch on the AI layer</div>
+</section>
+
+<style>
+  .hero { background: #050505; min-height: 0; }
+  .stage { position: absolute; right: -3%; top: 50%; width: 106%; aspect-ratio: 2560 / 1429; translate: 0 -50%; }
+  .layer { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .ai { position: absolute; inset: 0; --x: 70%; --y: 45%; --r: 0px;
+    -webkit-mask-image: radial-gradient(circle var(--r) at var(--x) var(--y), #000 0%, #000 68%, transparent 100%);
+            mask-image: radial-gradient(circle var(--r) at var(--x) var(--y), #000 0%, #000 68%, transparent 100%); }
+  .ai .layer { filter: saturate(1.15) contrast(1.1) brightness(1.08) sepia(.25); }
+  .ai::after { content: ''; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen;
+    background: repeating-linear-gradient(0deg, rgba(245,165,36,.10) 0 1px, transparent 1px 4px), linear-gradient(0deg, rgba(245,165,36,.14), rgba(245,165,36,.04)); }
+  .det { position: absolute; border: 2px solid #f5a524; border-radius: 6px; box-shadow: 0 0 18px rgba(245,165,36,.35), inset 0 0 18px rgba(245,165,36,.12); }
+  .det.obj { border-style: dashed; border-color: rgba(255,255,255,.75); box-shadow: none; }
+  .det span { position: absolute; left: -1px; bottom: calc(100% + 5px); white-space: nowrap; font-size: 11px; font-weight: 600; color: #111; background: var(--accent); padding: 3px 7px; border-radius: 5px; }
+  .det.obj span { background: rgba(255,255,255,.92); }
+  .scan { position: absolute; left: var(--sx, 70%); top: var(--sy, 45%); width: calc(var(--sr, 0px) * 2); height: calc(var(--sr, 0px) * 2); transform: translate(-50%, -50%); border-radius: 50%; border: 1px solid rgba(245,165,36,.55); box-shadow: 0 0 60px rgba(245,165,36,.25), inset 0 0 40px rgba(245,165,36,.15); pointer-events: none; }
+  .scan::before, .scan::after { content: ''; position: absolute; left: 50%; top: 50%; background: rgba(245,165,36,.7); }
+  .scan::before { width: 16px; height: 1px; transform: translate(-50%, -50%); }
+  .scan::after { width: 1px; height: 16px; transform: translate(-50%, -50%); }
+  .shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(8,8,9,.88) 0%, rgba(8,8,9,.6) 38%, rgba(8,8,9,.08) 70%, rgba(8,8,9,0) 100%), linear-gradient(180deg, rgba(8,8,9,.35) 0%, rgba(8,8,9,0) 25%, rgba(8,8,9,0) 60%, rgba(8,8,9,.75) 100%); }
+  .content { position: absolute; left: 0; bottom: 0; right: 0; padding: clamp(18px, 2.4vw, 40px); display: grid; gap: clamp(10px, 1.8vh, 18px); justify-items: start; pointer-events: none; }
+  .content a { pointer-events: auto; }
+  .headline { font-size: clamp(30px, min(3.5vw, 6.2vh), 60px); line-height: .98; letter-spacing: -0.035em; max-width: 12ch; }
+  .lead { max-width: 40ch; }
+  .clients { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin-top: clamp(2px, 1vh, 10px); font-family: var(--font-display); font-size: 15px; color: rgba(244,241,236,.6); }
+  .clients b { font-weight: 600; letter-spacing: -0.01em; }
+  .hint { position: absolute; right: 14px; top: 14px; display: flex; align-items: center; gap: 9px; font-size: 12.5px; color: var(--text-2); background: rgba(11,11,12,.55); border: 1px solid rgba(244,241,236,.18); padding: 8px 13px; border-radius: 999px; backdrop-filter: blur(8px); transition: opacity .6s; }
+  .pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 0 rgba(245,165,36,.6); animation: pulse 1.8s infinite; }
+  @keyframes pulse { 70% { box-shadow: 0 0 0 10px rgba(245,165,36,0); } 100% { box-shadow: 0 0 0 0 rgba(245,165,36,0); } }
+  @media (max-width: 720px) { .hint { display: none; } .det span { font-size: 9px; } }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
+  if (hero) {
+    const ai = hero.querySelector<HTMLElement>('[data-ai]')!;
+    const scan = hero.querySelector<HTMLElement>('[data-scan]')!;
+    const stage = hero.querySelector<HTMLElement>('[data-stage]')!;
+    const hint = hero.querySelector<HTMLElement>('[data-hint]')!;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const sizeStage = () => {
+      const hr = hero.getBoundingClientRect();
+      stage.style.width = Math.max(hr.width, hr.height * (2560 / 1429)) * 1.06 + 'px';
+    };
+    sizeStage(); new ResizeObserver(sizeStage).observe(hero);
+    const state = { x: 0.8, y: 0.55, r: 0 };
+    const target = { x: 0.8, y: 0.55, r: 0 };
+    let touched = false;
+    const baseR = () => Math.max(150, hero.getBoundingClientRect().width * 0.26);
+
+    const render = () => {
+      const rect = stage.getBoundingClientRect();
+      const hx = hero.getBoundingClientRect();
+      const px = (hx.left + state.x * hx.width - rect.left) / rect.width * 100;
+      const py = (hx.top + state.y * hx.height - rect.top) / rect.height * 100;
+      ai.style.setProperty('--x', px + '%');
+      ai.style.setProperty('--y', py + '%');
+      ai.style.setProperty('--r', state.r + 'px');
+      scan.style.setProperty('--sx', px + '%');
+      scan.style.setProperty('--sy', py + '%');
+      scan.style.setProperty('--sr', state.r * 0.72 + 'px');
+    };
+    gsap.ticker.add(() => {
+      state.x += (target.x - state.x) * 0.12;
+      state.y += (target.y - state.y) * 0.12;
+      state.r += (target.r - state.r) * 0.08;
+      render();
+    });
+    hero.addEventListener('pointermove', (e) => {
+      const r = hero.getBoundingClientRect();
+      target.x = (e.clientX - r.left) / r.width;
+      target.y = (e.clientY - r.top) / r.height;
+      target.r = baseR();
+      if (!touched) { touched = true; hint.style.opacity = '0'; }
+      if (!reduce) gsap.to(stage, { x: (target.x - 0.5) * -14, y: (target.y - 0.5) * -12, duration: 1.2, ease: 'power3.out' });
+    });
+    hero.addEventListener('pointerleave', () => { target.r = 0; });
+
+    // Without a pointer the spotlight wanders on its own.
+    const path = [[0.8, 0.5], [0.66, 0.55], [0.88, 0.42], [0.72, 0.62], [0.84, 0.6]];
+    let i = 0;
+    const wander = () => {
+      if (touched && matchMedia('(hover: hover)').matches) return;
+      const [x, y] = path[i++ % path.length];
+      target.x = x; target.y = y; target.r = baseR() * 0.85;
+    };
+    setTimeout(wander, 900);
+    setInterval(wander, 2600);
+    if (!reduce) gsap.fromTo(stage, { scale: 1.1 }, { scale: 1, duration: 2.2, ease: 'expo.out' });
+  }
+</script>
