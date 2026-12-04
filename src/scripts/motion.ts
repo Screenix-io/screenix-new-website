@@ -1,74 +1,54 @@
-// Site-wide motion: smooth scrolling, scroll reveals, split headlines,
-// magnetic buttons and a custom cursor. Everything is skipped when the
-// visitor prefers reduced motion.
-import Lenis from 'lenis';
+// Site-wide behaviour: tabs, split headlines, magnetic buttons and a custom
+// cursor. Motion is skipped when the visitor prefers reduced motion.
 import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-gsap.registerPlugin(ScrollTrigger);
 
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-declare global { interface Window { __lenis?: Lenis } }
-
-// Smooth scroll, driven by GSAP's ticker so ScrollTrigger stays in sync.
-if (!reduce) {
-  const lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
-  window.__lenis = lenis;
-  lenis.on('scroll', ScrollTrigger.update);
-  gsap.ticker.add((t) => lenis.raf(t * 1000));
-  gsap.ticker.lagSmoothing(0);
-  document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((a) => {
-    a.addEventListener('click', (e) => {
-      const id = a.getAttribute('href')!;
-      if (id.length < 2) return;
-      const el = document.querySelector(id);
-      if (el) { e.preventDefault(); lenis.scrollTo(el as HTMLElement, { offset: -80 }); }
+// Tabs: [data-tabs] holds [role=tab] buttons that control [role=tabpanel] panels.
+document.querySelectorAll<HTMLElement>('[data-tabs]').forEach((root) => {
+  const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+  const panelOf = (t: HTMLButtonElement) => document.getElementById(t.getAttribute('aria-controls')!);
+  const select = (tab: HTMLButtonElement, focus = false) => {
+    tabs.forEach((t) => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      const p = panelOf(t);
+      if (!p) return;
+      p.hidden = !on;
+      if (on) { p.classList.remove('is-in'); void p.offsetWidth; p.classList.add('is-in'); }
+    });
+    if (focus) tab.focus();
+    root.dispatchEvent(new CustomEvent('tabchange', { detail: tab.dataset.tab }));
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => select(t));
+    t.addEventListener('keydown', (e) => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (d) { e.preventDefault(); select(tabs[(i + d + tabs.length) % tabs.length], true); }
     });
   });
-}
-
-// Split headlines into lines of words that rise into view.
-function split(el: HTMLElement) {
-  const words = el.textContent!.trim().split(/\s+/);
-  el.setAttribute('aria-label', el.textContent!.trim());
-  el.innerHTML = words.map((w) => `<span class="w" aria-hidden="true"><span class="wi">${w}</span></span>`).join(' ');
-  return el.querySelectorAll<HTMLElement>('.wi');
-}
-
-document.querySelectorAll<HTMLElement>('[data-split]').forEach((el) => {
-  const keepHTML = el.querySelector('.dim');
-  if (keepHTML) return; // headlines with styled spans animate as a whole
-  const parts = split(el);
-  if (reduce) return;
-  gsap.set(parts, { yPercent: 110 });
-  const immediate = el.hasAttribute('data-split-now');
-  gsap.to(parts, {
-    yPercent: 0, duration: 1.1, ease: 'expo.out', stagger: 0.06, delay: immediate ? 0.15 : 0,
-    scrollTrigger: immediate ? undefined : { trigger: el, start: 'top 88%' },
-  });
+  const wanted = new URLSearchParams(location.search).get('tab');
+  select(tabs.find((t) => t.dataset.tab === wanted) || tabs[0]);
 });
 
-// Generic reveal.
-const reveals = document.querySelectorAll<HTMLElement>('.reveal');
-if (reduce) reveals.forEach((el) => el.classList.add('is-in'));
-else reveals.forEach((el) => ScrollTrigger.create({ trigger: el, start: 'top 90%', once: true, onEnter: () => el.classList.add('is-in') }));
-
-// Parallax on [data-speed] elements.
-if (!reduce) {
-  document.querySelectorAll<HTMLElement>('[data-speed]').forEach((el) => {
-    const s = parseFloat(el.dataset.speed || '0.2');
-    gsap.fromTo(el, { yPercent: -s * 50 }, { yPercent: s * 50, ease: 'none', scrollTrigger: { trigger: el.parentElement || el, start: 'top bottom', end: 'bottom top', scrub: true } });
-  });
-}
+// Split headlines into words that rise into view on load.
+document.querySelectorAll<HTMLElement>('[data-split]').forEach((el) => {
+  const text = el.textContent!.trim();
+  el.setAttribute('aria-label', text);
+  el.innerHTML = text.split(/\s+/).map((w) => `<span class="w" aria-hidden="true"><span class="wi">${w}</span></span>`).join(' ');
+  if (reduce) return;
+  const parts = el.querySelectorAll('.wi');
+  gsap.fromTo(parts, { yPercent: 110 }, { yPercent: 0, duration: 1, ease: 'expo.out', stagger: 0.05, delay: 0.12 });
+});
 
 // Magnetic buttons.
 if (finePointer && !reduce) {
   document.querySelectorAll<HTMLElement>('.btn, [data-magnetic]').forEach((b) => {
     b.addEventListener('pointermove', (e) => {
       const r = b.getBoundingClientRect();
-      gsap.to(b, { x: (e.clientX - r.left - r.width / 2) * 0.25, y: (e.clientY - r.top - r.height / 2) * 0.35, duration: 0.4, ease: 'power3.out' });
+      gsap.to(b, { x: (e.clientX - r.left - r.width / 2) * 0.22, y: (e.clientY - r.top - r.height / 2) * 0.3, duration: 0.4, ease: 'power3.out' });
     });
     b.addEventListener('pointerleave', () => gsap.to(b, { x: 0, y: 0, duration: 0.6, ease: 'elastic.out(1, 0.4)' }));
   });
@@ -84,7 +64,7 @@ if (finePointer && !reduce) {
   document.documentElement.classList.add('has-cursor');
   const xd = gsap.quickTo(dot, 'x', { duration: 0.08 }), yd = gsap.quickTo(dot, 'y', { duration: 0.08 });
   const xr = gsap.quickTo(ring, 'x', { duration: 0.45, ease: 'power3' }), yr = gsap.quickTo(ring, 'y', { duration: 0.45, ease: 'power3' });
-  window.addEventListener('pointermove', (e) => { xd(e.clientX); yd(e.clientY); xr(e.clientX); yr(e.clientY); });
+  window.addEventListener('pointermove', (e) => { xd(e.clientX); yd(e.clientY); xr(e.clientX); yr(e.clientY); document.documentElement.classList.add('cursor-on'); });
   document.addEventListener('pointerover', (e) => {
     const t = e.target as HTMLElement;
     const label = t.closest<HTMLElement>('[data-cursor]')?.dataset.cursor;
@@ -92,8 +72,5 @@ if (finePointer && !reduce) {
     ring.classList.toggle('is-label', !!label);
     ring.classList.toggle('is-hover', !!t.closest('a, button, [role="tab"], [data-cursor]'));
   });
-  document.addEventListener('pointerleave', () => { dot.style.opacity = '0'; ring.style.opacity = '0'; });
-  document.addEventListener('pointerenter', () => { dot.style.opacity = '1'; ring.style.opacity = '1'; });
+  document.documentElement.addEventListener('pointerleave', () => document.documentElement.classList.remove('cursor-on'));
 }
-
-window.addEventListener('load', () => ScrollTrigger.refresh());
