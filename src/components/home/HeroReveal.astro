@@ -1,0 +1,145 @@
+---
+// Hero: a cinematic store. Wherever the visitor points, an "AI perception layer"
+// is revealed through a soft spotlight, so the visitor experiences Sense directly.
+---
+<section class="hero" data-hero data-cursor="Look around">
+  <div class="stage" data-stage>
+    <img class="layer base" src="/images/gen/hero-base.webp" alt="A premium store with a spatial display, an interactive mirror and an LED wall" fetchpriority="high" width="2400" height="1357" />
+    <div class="ai" data-ai aria-hidden="true">
+      <img class="layer" src="/images/gen/hero-ai.webp" alt="" width="2400" height="1357" />
+      <div class="det" style="left:75.5%;top:34%;width:9.5%;height:60%"><span>Visitor · at smart mirror · 14s</span></div>
+      <div class="det" style="left:68.3%;top:48.5%;width:4.4%;height:20%"><span>New visitor</span></div>
+      <div class="det" style="left:26.8%;top:47.5%;width:4.8%;height:22.5%"><span>Browsing · new collection</span></div>
+      <div class="det" style="left:36.3%;top:47.5%;width:4.4%;height:22.5%"><span>Looking at spatial display</span></div>
+      <div class="det" style="left:0.5%;top:33%;width:9.5%;height:47%"><span>Staff · available</span></div>
+      <div class="det obj" style="left:44%;top:21%;width:17%;height:44%"><span>Spatial display · content adapts</span></div>
+      <div class="det obj" style="left:84.2%;top:21%;width:11.3%;height:58%"><span>Shop the Look · 4 items</span></div>
+      <div class="det obj" style="left:12%;top:8%;width:23%;height:42%"><span>LED wall · campaign B</span></div>
+    </div>
+    <div class="scan" aria-hidden="true" data-scan></div>
+  </div>
+  <div class="shade" aria-hidden="true"></div>
+
+  <div class="container content">
+    <p class="kicker" data-hero-in>AI applications for commercial physical spaces</p>
+    <h1 class="mega" data-split data-split-now>Bringing intelligence into the physical world.</h1>
+    <div class="row" data-hero-in>
+      <p class="lead">Screenix builds applications that make stores, offices and experience centers engaging, intelligent and interactive. Reusable technology, deployed on site, supported for the long run.</p>
+      <div class="btn-row">
+        <a href="/contact?reason=demo" class="btn btn--primary">Book a demo</a>
+        <a href="#domains" class="btn btn--ghost">Explore the space</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="hint" aria-hidden="true" data-hint>
+    <span class="pulse"></span>
+    <span class="hint-text">Move to switch on the AI layer</span>
+  </div>
+</section>
+
+<style>
+  .hero { position: relative; height: max(100svh, 720px); overflow: hidden; display: flex; align-items: flex-end; background: #050505; }
+  .stage { position: absolute; left: 50%; top: 50%; width: 106%; aspect-ratio: 2400 / 1357; will-change: transform; }
+  .layer { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .ai { position: absolute; inset: 0; --x: 70%; --y: 45%; --r: 0px;
+    -webkit-mask-image: radial-gradient(circle var(--r) at var(--x) var(--y), #000 0%, #000 68%, transparent 100%);
+            mask-image: radial-gradient(circle var(--r) at var(--x) var(--y), #000 0%, #000 68%, transparent 100%);
+    }
+  .ai .layer { filter: saturate(1.3) contrast(1.12) brightness(1.15); }
+  .ai::after { content: ''; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen;
+    background: repeating-linear-gradient(0deg, rgba(245,165,36,.10) 0 1px, transparent 1px 4px), linear-gradient(0deg, rgba(245,165,36,.14), rgba(245,165,36,.04)); }
+  .det { position: absolute; border: 2px solid #f5a524; border-radius: 6px; box-shadow: 0 0 18px rgba(245,165,36,.35), inset 0 0 18px rgba(245,165,36,.12); }
+  .det.obj { border-style: dashed; border-color: rgba(255,255,255,.75); box-shadow: none; }
+  .det span { position: absolute; left: -1px; bottom: calc(100% + 6px); white-space: nowrap; font-size: clamp(10px, .75vw, 13px); font-weight: 600; letter-spacing: .02em; color: #111; background: var(--accent); padding: 4px 8px; border-radius: 6px; }
+  .det.obj span { background: rgba(255,255,255,.92); }
+  .scan { position: absolute; left: var(--sx, 70%); top: var(--sy, 45%); width: calc(var(--sr, 0px) * 2); height: calc(var(--sr, 0px) * 2); transform: translate(-50%, -50%); border-radius: 50%; border: 1px solid rgba(245,165,36,.55); box-shadow: 0 0 60px rgba(245,165,36,.25), inset 0 0 40px rgba(245,165,36,.15); pointer-events: none; }
+  .scan::before, .scan::after { content: ''; position: absolute; left: 50%; top: 50%; background: rgba(245,165,36,.7); }
+  .scan::before { width: 18px; height: 1px; transform: translate(-50%, -50%); }
+  .scan::after { width: 1px; height: 18px; transform: translate(-50%, -50%); }
+  .shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(5,5,5,.78) 0%, rgba(5,5,5,.2) 55%, rgba(5,5,5,0) 100%), linear-gradient(180deg, rgba(5,5,5,.55) 0%, rgba(5,5,5,0) 30%, rgba(5,5,5,.25) 60%, rgba(11,11,12,1) 100%); }
+  .content { position: relative; z-index: 2; width: 100%; padding-bottom: clamp(48px, 8vh, 96px); display: grid; gap: 28px; pointer-events: none; }
+  .content a, .content .btn { pointer-events: auto; }
+  .mega { max-width: 14ch; font-size: clamp(52px, 8.4vw, 132px); }
+  .row { display: flex; flex-wrap: wrap; gap: 28px 48px; align-items: flex-end; justify-content: space-between; }
+  .row .lead { max-width: 560px; }
+  .hint { position: absolute; z-index: 3; right: var(--gutter); top: 120px; display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--text-2); background: rgba(11,11,12,.55); border: 1px solid rgba(244,241,236,.18); padding: 10px 16px; border-radius: 999px; backdrop-filter: blur(8px); transition: opacity .6s; }
+  .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 0 rgba(245,165,36,.6); animation: pulse 1.8s infinite; }
+  @keyframes pulse { 70% { box-shadow: 0 0 0 12px rgba(245,165,36,0); } 100% { box-shadow: 0 0 0 0 rgba(245,165,36,0); } }
+  @media (max-width: 720px) { .hint { top: 96px; right: 50%; transform: translateX(50%); white-space: nowrap; } }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
+  if (hero) {
+    const ai = hero.querySelector<HTMLElement>('[data-ai]')!;
+    const scan = hero.querySelector<HTMLElement>('[data-scan]')!;
+    const stage = hero.querySelector<HTMLElement>('[data-stage]')!;
+    const hint = hero.querySelector<HTMLElement>('[data-hint]')!;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const sizeStage = () => {
+      const hr = hero.getBoundingClientRect();
+      const ar = 2400 / 1357;
+      const w = Math.max(hr.width, hr.height * ar) * 1.06;
+      stage.style.width = w + 'px';
+    };
+    sizeStage(); window.addEventListener('resize', sizeStage);
+    gsap.set(stage, { xPercent: -50, yPercent: -50 });
+    const state = { x: 0.7, y: 0.45, r: 0 };
+    const target = { x: 0.7, y: 0.45, r: 0 };
+    let touched = false;
+    const baseR = () => Math.max(200, Math.min(window.innerWidth, 1800) * 0.22);
+
+    const render = () => {
+      // map viewport coords to the stage (which is 6% larger than the hero)
+      const rect = stage.getBoundingClientRect();
+      const hx = hero.getBoundingClientRect();
+      const px = (hx.left + state.x * hx.width - rect.left) / rect.width * 100;
+      const py = (hx.top + state.y * hx.height - rect.top) / rect.height * 100;
+      ai.style.setProperty('--x', px + '%');
+      ai.style.setProperty('--y', py + '%');
+      ai.style.setProperty('--r', state.r + 'px');
+      scan.style.setProperty('--sx', px + '%');
+      scan.style.setProperty('--sy', py + '%');
+      scan.style.setProperty('--sr', state.r * 0.72 + 'px');
+    };
+
+    gsap.ticker.add(() => {
+      state.x += (target.x - state.x) * 0.12;
+      state.y += (target.y - state.y) * 0.12;
+      state.r += (target.r - state.r) * 0.08;
+      render();
+    });
+
+    hero.addEventListener('pointermove', (e) => {
+      const r = hero.getBoundingClientRect();
+      target.x = (e.clientX - r.left) / r.width;
+      target.y = (e.clientY - r.top) / r.height;
+      target.r = baseR();
+      if (!touched) { touched = true; hint.style.opacity = '0'; }
+      if (!reduce) gsap.to(stage, { x: (target.x - 0.5) * -24, y: (target.y - 0.5) * -16, duration: 1.2, ease: 'power3.out' });
+    });
+    hero.addEventListener('pointerleave', () => { target.r = 0; });
+
+    // Without a pointer (touch, or nobody moving yet): the spotlight wanders on its own.
+    const path = [[0.73, 0.42], [0.6, 0.5], [0.86, 0.38], [0.66, 0.36], [0.78, 0.55]];
+    let i = 0;
+    const wander = () => {
+      if (touched && matchMedia('(hover: hover)').matches) return;
+      const [x, y] = path[i++ % path.length];
+      target.x = x; target.y = y; target.r = baseR() * 0.85;
+    };
+    setTimeout(wander, 900);
+    setInterval(wander, 2600);
+
+    if (!reduce) {
+      gsap.from(hero.querySelectorAll('[data-hero-in]'), { opacity: 0, y: 30, duration: 1.2, ease: 'expo.out', stagger: 0.12, delay: 0.5 });
+      gsap.fromTo(stage, { scale: 1.12 }, { scale: 1, duration: 2.4, ease: 'expo.out' });
+      gsap.to(hero.querySelector('.content'), { yPercent: -18, opacity: 0.2, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
+    }
+  }
+</script>

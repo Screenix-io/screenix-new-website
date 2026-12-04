@@ -1,0 +1,72 @@
+---
+// Selected work as a draggable horizontal rail.
+import { cases, domainBySlug } from '../../lib/content';
+---
+<section id="work" class="work" data-work>
+  <div class="container head">
+    <div>
+      <p class="kicker">Selected work</p>
+      <h2 class="display h2" data-split>Running in real spaces.</h2>
+    </div>
+    <div class="nav">
+      <button aria-label="Previous case" data-prev>&larr;</button>
+      <button aria-label="Next case" data-next>&rarr;</button>
+      <a href="/work" class="link-underline">All work</a>
+    </div>
+  </div>
+  <div class="scroller" data-scroller data-cursor="Drag" tabindex="0" aria-label="Cases, scroll sideways">
+    {cases.map((c) => (
+      <a href={`/work#${c.slug}`} class="wcard" draggable="false">
+        <div class="pic"><img src={c.image} alt={c.imageAlt} loading="lazy" draggable="false" /></div>
+        <div class="meta">
+          <p class="sector">{c.sector}</p>
+          <h3 class="display">{c.title}</h3>
+          <p class="tags">{c.domains.map((d) => domainBySlug(d).name).join(' · ')}</p>
+        </div>
+      </a>
+    ))}
+    <a href="/contact?reason=demo" class="wcard next-card" draggable="false">
+      <div class="pic placeholder"><span class="display">Your space<br />next?</span></div>
+      <div class="meta"><p class="sector">Start a project</p><h3 class="display">Book a demo</h3></div>
+    </a>
+  </div>
+</section>
+
+<style>
+  .work { padding-block: var(--section) calc(var(--section) * .6); overflow: hidden; }
+  .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 40px; }
+  .head > div:first-child { display: grid; gap: 18px; }
+  .nav { display: flex; gap: 10px; align-items: center; }
+  .nav button { width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--line-2); background: transparent; font-size: 20px; transition: all .2s; }
+  .nav button:hover { border-color: var(--accent); color: var(--accent); }
+  .nav a { margin-left: 12px; }
+  .scroller { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 max(var(--gutter), calc((100vw - var(--container)) / 2 + var(--gutter))) 20px; scrollbar-width: none; cursor: grab; }
+  .scroller::-webkit-scrollbar { display: none; }
+  .scroller.dragging { cursor: grabbing; scroll-snap-type: none; }
+  .scroller.dragging .wcard { pointer-events: none; }
+  .wcard { flex: 0 0 min(78vw, 620px); scroll-snap-align: start; display: grid; gap: 18px; user-select: none; }
+  .pic { position: relative; aspect-ratio: 4 / 3; border-radius: 20px; overflow: hidden; background: var(--surface); }
+  .pic img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s cubic-bezier(.2,.7,.2,1); }
+  .wcard:hover .pic img { transform: scale(1.06); }
+  .placeholder { display: grid; place-items: center; background: radial-gradient(circle at 50% 60%, rgba(245,165,36,.35), transparent 60%), var(--surface); border: 1px dashed rgba(245,165,36,.5); }
+  .placeholder span { font-size: clamp(36px, 4vw, 56px); text-align: center; line-height: 1; }
+  .sector { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .meta h3 { font-size: clamp(26px, 2.6vw, 36px); letter-spacing: -0.02em; margin-top: 6px; }
+  .tags { color: var(--accent); font-size: 14px; margin-top: 6px; }
+  .next-card .pic { aspect-ratio: 4 / 3; }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-work]').forEach((root) => {
+    const s = root.querySelector<HTMLElement>('[data-scroller]')!;
+    let down = false, startX = 0, startLeft = 0, moved = 0;
+    s.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') return; down = true; moved = 0; startX = e.clientX; startLeft = s.scrollLeft; });
+    window.addEventListener('pointermove', (e) => { if (!down) return; const dx = e.clientX - startX; moved = Math.abs(dx); if (moved > 5) s.classList.add('dragging'); s.scrollLeft = startLeft - dx; });
+    window.addEventListener('pointerup', () => { if (!down) return; down = false; setTimeout(() => s.classList.remove('dragging'), 0); });
+    s.addEventListener('click', (e) => { if (moved > 5) e.preventDefault(); }, true);
+    const step = () => (s.querySelector('.wcard') as HTMLElement).offsetWidth + 20;
+    root.querySelector('[data-prev]')!.addEventListener('click', () => s.scrollBy({ left: -step(), behavior: 'smooth' }));
+    root.querySelector('[data-next]')!.addEventListener('click', () => s.scrollBy({ left: step(), behavior: 'smooth' }));
+    s.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') s.scrollBy({ left: step(), behavior: 'smooth' }); if (e.key === 'ArrowLeft') s.scrollBy({ left: -step(), behavior: 'smooth' }); });
+  });
+</script>

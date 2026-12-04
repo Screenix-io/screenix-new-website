@@ -1,0 +1,38 @@
+---
+// Big statement whose words light up as you scroll.
+const text = 'Websites got smart. Every visit is personalised, measured and improved. Physical spaces mostly didn\'t. In a store, a branch or a reception area, most screens still play the same loop for everyone.';
+const words = text.split(' ');
+const hotWords = new Set(['smart.', "didn't.", 'same', 'loop']);
+---
+<section class="statement container" data-statement>
+  <p class="kicker">The gap</p>
+  <p class="text" aria-label={text}>
+    {words.map((w) => <span class:list={['wd', { hot: hotWords.has(w) }]} aria-hidden="true">{w} </span>)}
+  </p>
+  <p class="answer reveal">Screenix builds applications that respond to the people in the room: they <em>engage</em> visitors, help them <em>decide</em>, <em>answer</em> their questions and <em>sense</em> what is happening around them.</p>
+</section>
+
+<style>
+  .statement { padding-block: clamp(120px, 18vw, 240px) clamp(80px, 10vw, 140px); display: grid; gap: 40px; }
+  .text { font-family: var(--font-display); font-weight: 500; font-size: clamp(34px, 5.2vw, 80px); line-height: 1.04; letter-spacing: -0.035em; max-width: 20ch; }
+  .wd { color: #3a3835; transition: color .2s; }
+  .wd.lit { color: var(--text); }
+  .wd.hot.lit { color: var(--accent); }
+  .answer { font-size: clamp(18px, 1.6vw, 22px); line-height: 1.55; color: var(--text-2); max-width: 680px; margin-left: auto; }
+  .answer em { font-style: normal; color: var(--text); border-bottom: 1px solid var(--accent); }
+  @media (prefers-reduced-motion: reduce) { .wd { color: var(--text); } .wd.hot { color: var(--accent); } }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+  const root = document.querySelector<HTMLElement>('[data-statement]');
+  if (root && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const words = [...root.querySelectorAll<HTMLElement>('.wd')];
+    ScrollTrigger.create({
+      trigger: root.querySelector('.text'), start: 'top 80%', end: 'bottom 40%', scrub: true,
+      onUpdate: (st) => { const n = Math.round(st.progress * words.length); words.forEach((w, i) => w.classList.toggle('lit', i < n)); },
+    });
+  }
+</script>

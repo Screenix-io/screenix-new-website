@@ -1,0 +1,72 @@
+---
+// Spatial signage: a layered "glasses-free 3D" card that tilts with the pointer
+// (or the phone), next to footage of spatial content in a store.
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+---
+<section class:list={['spatial', { compact }]} data-spatial>
+  <div class="container grid">
+    <div class="intro">
+      <p class="kicker">Samsung spatial signage</p>
+      <h2 class="display h2" data-split>Content that steps out of the screen.</h2>
+      <p class="lead">Expert in generative 3D content for Samsung spatial signage. Glasses-free depth that stops people in their tracks, from fashion campaigns to digital humans.</p>
+      {!compact && <a href="/samsung-spatial-content" class="link-underline">See spatial content</a>}
+    </div>
+
+    <div class="depth-wrap" data-cursor="Tilt me">
+      <div class="depth" data-depth>
+        <img class="d bg" src="/images/gen/spatial-bg.webp" alt="" aria-hidden="true" loading="lazy" style="--z: -60px" />
+        <img class="d model" src="/images/gen/spatial-model.webp" alt="Fashion model appearing in 3D on a spatial display" loading="lazy" style="--z: 70px" />
+        <img class="d fx" src="/images/gen/spatial-fx.webp" alt="" aria-hidden="true" loading="lazy" style="--z: 140px" />
+        <div class="glare" aria-hidden="true" data-glare></div>
+        <div class="bezel" aria-hidden="true"></div>
+      </div>
+      <p class="caption">Interactive preview · move your pointer or tilt your phone</p>
+    </div>
+
+    <figure class="video">
+      <video src="/images/gen/spatial-store.mp4" poster="/images/gen/spatial-store-poster.webp" autoplay muted loop playsinline preload="none" aria-label="Spatial display in a fashion store, the model appears to step out of the screen" data-lazy-video></video>
+      <figcaption>Spatial content in store · visualisation</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .spatial { position: relative; padding-block: var(--section); overflow: hidden; background: radial-gradient(ellipse 60% 50% at 70% 40%, rgba(245,165,36,.12), transparent 70%), var(--bg); }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: 'intro depth' 'video depth'; gap: clamp(32px, 5vw, 72px); align-items: center; }
+  .intro { grid-area: intro; display: grid; gap: 22px; justify-items: start; align-self: end; }
+  .depth-wrap { grid-area: depth; display: grid; gap: 14px; justify-items: center; perspective: 1200px; }
+  .depth { position: relative; width: min(100%, 460px); aspect-ratio: 2 / 3; transform-style: preserve-3d; border-radius: 16px; will-change: transform; }
+  .d { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: translateZ(var(--z)); border-radius: 16px; }
+  .model { object-fit: contain; object-position: center bottom; inset: 6% 8% 0; width: 84%; height: 94%; filter: drop-shadow(0 30px 40px rgba(0,0,0,.45)); border-radius: 0; }
+  .fx { object-fit: cover; border-radius: 0; pointer-events: none; }
+  .glare { position: absolute; inset: 0; border-radius: 16px; transform: translateZ(160px); background: radial-gradient(circle at var(--gx, 30%) var(--gy, 20%), rgba(255,255,255,.22), transparent 45%); pointer-events: none; mix-blend-mode: soft-light; }
+  .bezel { position: absolute; inset: -14px; border-radius: 24px; border: 14px solid #0d0d0f; box-shadow: 0 60px 120px rgba(0,0,0,.7), 0 0 0 1px rgba(244,241,236,.1), 0 0 80px rgba(245,165,36,.18); transform: translateZ(0); pointer-events: none; }
+  .caption { font-size: 13px; color: var(--muted); }
+  .video { grid-area: video; position: relative; border-radius: 20px; overflow: hidden; aspect-ratio: 16 / 9; background: #111; box-shadow: 0 40px 90px rgba(0,0,0,.5); }
+  .video video { width: 100%; height: 100%; object-fit: cover; }
+  .video figcaption { position: absolute; left: 14px; bottom: 12px; font-size: 12px; background: rgba(0,0,0,.55); padding: 6px 10px; border-radius: 999px; }
+  .compact .grid { grid-template-areas: 'intro depth' 'video depth'; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; grid-template-areas: 'intro' 'depth' 'video'; } }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  document.querySelectorAll<HTMLElement>('[data-spatial]').forEach((root) => {
+    const card = root.querySelector<HTMLElement>('[data-depth]')!;
+    const glare = root.querySelector<HTMLElement>('[data-glare]')!;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) return;
+    const rx = gsap.quickTo(card, 'rotationX', { duration: 0.8, ease: 'power3' });
+    const ry = gsap.quickTo(card, 'rotationY', { duration: 0.8, ease: 'power3' });
+    const tilt = (nx: number, ny: number) => { ry(nx * 22); rx(-ny * 16); glare.style.setProperty('--gx', 50 + nx * 50 + '%'); glare.style.setProperty('--gy', 50 + ny * 50 + '%'); };
+    root.addEventListener('pointermove', (e) => { const r = card.getBoundingClientRect(); tilt((e.clientX - (r.left + r.width / 2)) / r.width, (e.clientY - (r.top + r.height / 2)) / r.height); });
+    root.addEventListener('pointerleave', () => tilt(0, 0));
+    window.addEventListener('deviceorientation', (e) => { if (e.gamma == null || e.beta == null) return; tilt(Math.max(-1, Math.min(1, e.gamma / 30)), Math.max(-1, Math.min(1, (e.beta - 45) / 30))); });
+    // idle sway so it looks alive before anyone touches it
+    gsap.to(card, { rotationY: 8, duration: 3, yoyo: true, repeat: 1, ease: 'sine.inOut', scrollTrigger: undefined });
+    // lazy start the video
+    const v = root.querySelector<HTMLVideoElement>('[data-lazy-video]');
+    if (v) new IntersectionObserver((es, io) => es.forEach((en) => { if (en.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); io.disconnect(); } }), { rootMargin: '200px' }).observe(v);
+  });
+</script>
