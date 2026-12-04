@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../lib/content';
+// NOTE: placeholder structure. Have this text reviewed before launch.
+---
+<Base title="Privacy policy" description="How Screenix handles personal data on this website.">
+  <article class="container legal">
+    <p class="eyebrow">Legal</p>
+    <h1 class="display">Privacy policy</h1>
+    <p class="lead">This page explains which personal data this website collects and why.</p>
+
+    <h2>Who we are</h2>
+    <p>Screenix, Belgium. Contact: <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+
+    <h2>Contact and blueprint forms</h2>
+    <p>When you submit a form, we receive the details you enter (such as your name, company, email address and message). We use them only to respond to your request and to follow up on it. Form submissions are processed by our hosting provider, Netlify.</p>
+
+    <h2>Analytics and advertising</h2>
+    <p>This website uses the LinkedIn Insight Tag to measure the effectiveness of our LinkedIn campaigns.</p>
+
+    <h2>Embedded videos</h2>
+    <p>Videos on this site are hosted on YouTube and only load after you press play, using YouTube's privacy-enhanced mode.</p>
+
+    <h2>Your rights</h2>
+    <p>You can ask us at any time to access, correct or delete your personal data by emailing <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+  </article>
+</Base>
+
+<style>
+  .legal { max-width: 780px; padding-block: clamp(56px, 8vw, 110px) var(--section); display: grid; gap: 16px; }
+  h1 { font-size: clamp(40px, 5vw, 64px); line-height: 1; margin-bottom: 8px; }
+  h2 { font-family: var(--font-display); font-size: 24px; margin-top: 28px; }
+  p { color: var(--text-3); font-size: 17px; line-height: 1.65; }
+  a { color: var(--accent); }
+</style>

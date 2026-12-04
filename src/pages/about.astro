@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site } from '../lib/content';
+const initials = (n: string) => n.split(' ').map((p) => p[0]).slice(0, 2).join('');
+---
+<Base title="About Screenix" description="Screenix is a Belgian AI technology company. We build applications that bring intelligence into the physical world.">
+  <PageHero eyebrow="About" title="Bringing intelligence into the physical world" intro="Screenix is a Belgian AI technology company based in Leuven. We believe the next wave of digital change will extend beyond phones and laptops into the places where people shop, work and meet. We build the applications that make that happen: practical, commercially relevant and built to scale." />
+
+  <section class="container section section--tight-top">
+    <div class="section-head reveal"><div><p class="eyebrow">Founders</p><h2 class="display h2" style="margin-top:14px">The team behind Screenix</h2></div></div>
+    <div class="grid-3">
+      {site.founders.map((f) => (
+        <div class="card person reveal">
+          <div class="avatar" aria-hidden="true">{initials(f.name)}</div>
+          <h3 class="display" style="font-size:24px">{f.name}</h3>
+          <p class="eyebrow">{f.role}</p>
+          {f.bio && <p class="body">{f.bio}</p>}
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="container section section--tight-top grid-2">
+    <div class="card reveal">
+      <h2 class="display h3">How we work</h2>
+      <ul class="tick-list" style="margin-top:22px">
+        <li>Reusable technology instead of one-off projects.</li>
+        <li>Applications tied to clear business goals.</li>
+        <li>Long-term support after go-live.</li>
+        <li>Hardware-agnostic and model-agnostic.</li>
+      </ul>
+    </div>
+    <div class="card reveal">
+      <h2 class="display h3">Where we work</h2>
+      <p class="lead" style="margin-top:22px">Belgium and the Netherlands, and projects across Europe.</p>
+    </div>
+  </section>
+
+  <CtaBand title="Visit us" text="Try our applications in person at our demo space in Leuven." blueprint={false} />
+</Base>
+
+<style>
+  .person { display: grid; gap: 10px; justify-items: start; }
+  .avatar { width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; font-family: var(--font-display); font-size: 24px; font-weight: 600; color: var(--accent-ink); background: var(--accent); margin-bottom: 10px; }
+</style>

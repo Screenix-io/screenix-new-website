@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+const engines = ['Avatar', 'Conversational AI', 'Computer vision', 'Generative imagery', '2D to 3D', 'Spatial and room visualisation', 'Tracking', 'Analytics'];
+---
+<Base title="Technology" description="Reusable engines, the right architecture per application, and support that lasts after go-live.">
+  <PageHero eyebrow="Technology" title="Technology built for the physical world" intro="Reusable engines, the right architecture per application, and support that lasts after go-live." />
+
+  <section class="container section section--tight-top">
+    <div class="stack reveal">
+      <div class="layer">
+        <p class="eyebrow">Engines</p>
+        <p class="body">Reusable technology components.</p>
+        <ul class="chips">{engines.map((e) => <li class="chip">{e}</li>)}</ul>
+      </div>
+      <div class="layer">
+        <p class="eyebrow">Applications</p>
+        <p class="body">Combine engines with a specific experience and business goal.</p>
+        <ul class="chips"><li class="chip">Engage</li><li class="chip">Simulate</li><li class="chip">Assist</li><li class="chip">Sense</li></ul>
+      </div>
+      <div class="layer">
+        <p class="eyebrow">Implementations</p>
+        <p class="body">Bring an application to a specific location, then roll it out to many.</p>
+      </div>
+    </div>
+    <p class="lead reveal" style="margin-top:32px;max-width:720px">The more engines we build, the less each new project needs to be developed from scratch.</p>
+  </section>
+
+  <section class="container section section--tight-top grid-2">
+    <div class="card reveal">
+      <h2 class="display h3">Edge, cloud or hybrid</h2>
+      <p class="body" style="margin-top:14px">We choose the architecture per application. Local processing for real-time interaction and offline reliability, cloud for powerful AI models and central management, hybrid when you need both.</p>
+    </div>
+    <div class="card reveal">
+      <h2 class="display h3">Hardware-agnostic</h2>
+      <p class="body" style="margin-top:14px">We work with touchscreens, kiosks, spatial displays, projectors, cameras and depth sensors from leading manufacturers. We have specific expertise in generative 3D content for spatial signage.</p>
+      <a href="/samsung-spatial-content" class="link-underline" style="display:inline-block;margin-top:20px">Spatial content</a>
+    </div>
+    <div class="card reveal">
+      <h2 class="display h3">Reliable in daily use</h2>
+      <ul class="tick-list" style="margin-top:20px"><li>Monitoring</li><li>Remote updates</li><li>Content and theme updates</li><li>Service agreements</li></ul>
+    </div>
+    <div class="card reveal">
+      <h2 class="display h3">Responsible AI</h2>
+      <ul class="tick-list" style="margin-top:20px"><li>Privacy by design</li><li>GDPR</li><li>EU AI Act transparency</li><li>No dependency on a single AI model provider</li></ul>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  .stack { display: grid; gap: 12px; }
+  .layer { border: 1px solid var(--line); border-radius: var(--radius); padding: 28px 32px; display: grid; grid-template-columns: 200px 1fr; gap: 12px 32px; align-items: baseline; }
+  .layer:first-child { border-color: rgba(245,165,36,.4); background: linear-gradient(90deg, rgba(245,165,36,.1), rgba(245,165,36,0)); }
+  .layer .chips { grid-column: 2; display: flex; flex-wrap: wrap; gap: 8px; }
+  @media (max-width: 720px) { .layer { grid-template-columns: 1fr; } .layer .chips { grid-column: 1; } }
+</style>

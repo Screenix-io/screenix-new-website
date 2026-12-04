@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+const who = ['AV integrators', 'Digital signage integrators', 'Corporate IT and workplace technology partners', 'Retail technology integrators', 'Experience and store design agencies', 'Hardware manufacturers'];
+const get = ['A catalogue of ready-to-deploy applications', 'Demos and sales support', 'Technical documentation and training', 'Specialist support on complex projects', 'Recurring revenue on software and services'];
+---
+<Base title="Partner with Screenix" description="Screenix works with integrators and technology partners across Europe.">
+  <PageHero eyebrow="Partners" title="Partner with Screenix" intro="Screenix works with integrators and technology partners across Europe. You bring the hardware, the installation and the local client relationship. We bring AI applications, reusable engines and specialist technical support.">
+    <a href="/contact?reason=partnership" class="btn btn--primary" style="margin-top:8px">Become a partner</a>
+  </PageHero>
+
+  <section class="container section section--tight-top">
+    <div class="model reveal">
+      <div class="side">
+        <p class="eyebrow">You bring</p>
+        <ul class="tick-list"><li>Hardware</li><li>Installation</li><li>The local client relationship</li></ul>
+      </div>
+      <div class="plus" aria-hidden="true">+</div>
+      <div class="side">
+        <p class="eyebrow">We bring</p>
+        <ul class="tick-list"><li>AI applications</li><li>Reusable engines</li><li>Specialist technical support</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="container section section--tight-top grid-2">
+    <div class="card reveal">
+      <h2 class="display h3">Who we work with</h2>
+      <ul class="tick-list" style="margin-top:22px">{who.map((w) => <li>{w}</li>)}</ul>
+    </div>
+    <div class="card reveal">
+      <h2 class="display h3">What partners get</h2>
+      <ul class="tick-list" style="margin-top:22px">{get.map((g) => <li>{g}</li>)}</ul>
+    </div>
+  </section>
+
+  <CtaBand title="Our partner programme is being expanded." text="Get in touch to discuss collaboration." blueprint={false} />
+</Base>
+
+<style>
+  .model { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; }
+  .side { flex: 1 1 320px; border: 1px solid var(--line); border-radius: var(--radius); padding: 36px; display: grid; gap: 20px; }
+  .side:last-child { border-color: rgba(245,165,36,.4); background: linear-gradient(135deg, rgba(245,165,36,.12), rgba(245,165,36,0)); }
+  .plus { font-family: var(--font-display); font-size: 56px; color: var(--accent); flex: 0 0 auto; }
+</style>
