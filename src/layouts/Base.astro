@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import Header from '../components/Header.astro';
-import StatusBar from '../components/StatusBar.astro';
+import Footer from '../components/Footer.astro';
 
 interface Props {
   title?: string;
@@ -9,12 +9,15 @@ interface Props {
   image?: string;
   /** Let the main area scroll inside the screen (long text pages). */
   scroll?: boolean;
+  /** One-screen layout on desktop (pages built with the Screen template). */
+  fit?: boolean;
 }
 const {
   title,
   description = 'Screenix builds AI-powered applications that make stores, offices and experience centers more engaging, intelligent and interactive.',
   image = '/og-image.jpg',
   scroll = false,
+  fit = false,
 } = Astro.props;
 const fullTitle = title ? `${title} | Screenix` : 'Screenix | AI applications for commercial physical spaces';
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -58,13 +61,13 @@ const ogImage = new URL(image, Astro.site);
       s.parentNode.insertBefore(b,s); })(window.lintrk);
   </script>
 </head>
-<body class="hub">
+<body class:list={{ hub: fit }}>
   <a class="skip-link" href="#main">Skip to content</a>
   <Header />
   <main id="main" class:list={['app-main', { scrolls: scroll }]}>
     <slot />
   </main>
-  <StatusBar />
+  <Footer compact={fit} />
   <script>
     import '../scripts/motion.ts';
   </script>
