@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import CtaBand from '../components/CtaBand.astro';
+import SpatialDepth from '../components/home/SpatialDepth.astro';
 // YouTube videos load only after a click (privacy-friendly, no tracking before consent).
 const videos = [
   { id: 'Rcm2F0lqv7w', title: 'Fashion Dress Change', text: 'AI-generated spatial content brings fashion campaigns to life with dynamic dress transformations on Samsung displays.', thumb: '/images/video/fashion-dress-change.jpg' },
@@ -43,6 +44,8 @@ const uses = [
       </div>
     </div>
   </section>
+
+  <SpatialDepth compact />
 
   <section class="container section">
     <div class="section-head reveal"><div><p class="eyebrow">Showcase</p><h2 class="display h2" style="margin-top:14px">See it in action</h2></div></div>

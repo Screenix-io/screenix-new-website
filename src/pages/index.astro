@@ -1,92 +1,39 @@
 ---
 import Base from '../layouts/Base.astro';
-import SpaceExplorer from '../components/SpaceExplorer.astro';
-import IndustryToggle from '../components/IndustryToggle.astro';
+import HeroReveal from '../components/home/HeroReveal.astro';
+import StatementScrub from '../components/home/StatementScrub.astro';
+import DomainsRail from '../components/home/DomainsRail.astro';
+import SpatialDepth from '../components/home/SpatialDepth.astro';
+import BuildPipeline from '../components/home/BuildPipeline.astro';
+import WorkRail from '../components/home/WorkRail.astro';
+import ClientMarquee from '../components/home/ClientMarquee.astro';
+import IndustrySplit from '../components/home/IndustrySplit.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { cases, site } from '../lib/content';
-const featured = cases.filter((c) => c.featured).slice(0, 2);
 ---
 <Base transparentHeader>
-  <!-- Hero: swap the image for a video loop of real installations when available -->
-  <section class="hero">
-    <img class="hero-media" src="/images/kbc-wave.jpg" alt="Interactive AI installation in the KBC experience space The Wave" fetchpriority="high" />
-    <div class="hero-shade" aria-hidden="true"></div>
-    <div class="container hero-inner">
-      <div class="hero-copy">
-        <p class="eyebrow">Bringing intelligence into the physical world</p>
-        <h1 class="display h1">AI applications for commercial physical spaces.</h1>
-        <p class="lead">Screenix builds AI-powered applications that make stores, offices and experience centers more engaging, intelligent and interactive. Built on reusable technology, deployed on site, supported for the long run.</p>
-        <div class="btn-row">
-          <a href="/contact?reason=demo" class="btn btn--primary">Book a demo</a>
-          <a href="#applications" class="btn btn--ghost">Explore applications</a>
-        </div>
+  <HeroReveal />
+  <StatementScrub />
+  <DomainsRail />
+  <SpatialDepth />
+  <BuildPipeline />
+  <WorkRail />
+  <ClientMarquee />
+  <IndustrySplit />
+
+  <section class="container partner-wrap">
+    <a href="/partners" class="partner" data-cursor="Partner up">
+      <img src="/images/gen/partners.webp" alt="Technicians installing and calibrating a display wall in a store" loading="lazy" data-speed="0.15" />
+      <div class="veil" aria-hidden="true"></div>
+      <div class="txt">
+        <p class="kicker">For integrators</p>
+        <h2 class="display h2">You bring the hardware.<br />We bring the intelligence.</h2>
+        <p class="lead">You bring the hardware, installation and client relationship. We bring the AI applications and specialist support.</p>
+        <span class="btn btn--primary">Partner with Screenix</span>
       </div>
-      <a href="/work" class="now">
-        <span class="live" aria-hidden="true"></span>
-        <span>Now running: KBC, The Wave</span>
-      </a>
-    </div>
+    </a>
   </section>
 
-  <section class="container section statement">
-    <h2 class="display h2 reveal">Websites got smart. <span class="dim">Physical spaces mostly didn't.</span></h2>
-    <p class="body reveal">Online, every visit is personalised, measured and improved. In a store, a bank branch or a reception area, most screens still play the same loop for everyone. Screenix builds applications that respond to the people in the room: they engage visitors, help them decide, answer their questions and sense what is happening around them.</p>
-  </section>
-
-  <SpaceExplorer />
-
-  <section class="light">
-    <div class="container section split spatial">
-      <div class="reveal">
-        <p class="eyebrow">Samsung spatial signage</p>
-        <h2 class="display h2" style="margin-top:16px">Content that steps out of the screen.</h2>
-        <p class="lead" style="margin-top:20px;max-width:460px">Expert in generative 3D content for Samsung spatial signage. Glasses-free 3D that stops shoppers, from fashion campaigns to digital humans.</p>
-        <a href="/samsung-spatial-content" class="link-underline" style="display:inline-block;margin-top:28px">See spatial content</a>
-      </div>
-      <div class="frames reveal">
-        <img src="/images/spatial-dress.jpg" alt="Spatial fashion content with a dress change" loading="lazy" />
-        <img src="/images/spatial-burger.jpg" alt="Spatial food content with floating burger layers" loading="lazy" />
-        <img src="/images/spatial-human.jpg" alt="Digital human on a spatial display" loading="lazy" />
-      </div>
-    </div>
-  </section>
-
-  <section id="build" class="container section">
-    <div class="reveal">
-      <p class="eyebrow">How we build</p>
-      <h2 class="display h2" style="margin-top:16px;max-width:820px">Reusable engines. Applications that fit your space.</h2>
-      <p class="body" style="margin-top:24px;max-width:760px">We don't start from zero for every client. Our engines for avatars, conversational AI, computer vision, generative imagery and 3D visualisation power a growing set of applications. Your application is configured, branded and integrated, not reinvented. That means faster delivery, predictable costs and technology that keeps improving.</p>
-    </div>
-    <ol class="steps reveal" style="margin-top:64px">
-      <li><p class="num">01</p><h3>Engines</h3><p>Avatars, conversational AI, vision, generative imagery, 3D.</p></li>
-      <li><p class="num">02</p><h3>Applications</h3><p>Configured, branded and integrated. Not reinvented.</p></li>
-      <li><p class="num">03</p><h3>Deployment</h3><p>Installed on site, on your hardware or ours.</p></li>
-      <li><p class="num">04</p><h3>Ongoing service</h3><p>Monitoring, remote updates, new campaigns.</p></li>
-    </ol>
-    <a href="/technology" class="link-underline" style="display:inline-block;margin-top:40px">How our technology works</a>
-  </section>
-
-  <section id="work" class="container section section--tight-top">
-    <div class="section-head reveal">
-      <h2 class="display h2">Running in real spaces</h2>
-      <a href="/work" class="link-underline">All work</a>
-    </div>
-    <div class="work">
-      {featured.map((c, i) => (
-        <a href={`/work#${c.slug}`} class:list={['work-item', 'reveal', { wide: i === 0 }]}>
-          <div class="media work-media"><img src={c.image} alt={c.imageAlt} loading="lazy" /></div>
-          <p class="eyebrow muted-eyebrow">{c.sector}</p>
-          <h3 class="display">{c.title}</h3>
-          <p class="body">{c.summary}</p>
-        </a>
-      ))}
-    </div>
-    <div class="clients reveal" aria-label="Clients">
-      {site.clients.map((c) => <span>{c}</span>)}
-    </div>
-  </section>
-
-  <section class="container section section--tight-top grid-2 duo">
+  <section class="container scale grid-2">
     <div class="card reveal">
       <p class="eyebrow">Scale</p>
       <h3 class="display h3" style="margin-top:14px">Start in one location. Scale to many.</h3>
@@ -99,52 +46,14 @@ const featured = cases.filter((c) => c.featured).slice(0, 2);
     </div>
   </section>
 
-  <IndustryToggle />
-
-  <section id="partners" class="container section section--tight-top">
-    <div class="card card--outline partner reveal">
-      <div>
-        <h3 class="display" style="font-size:30px">Built to work with integrators</h3>
-        <p class="body" style="margin-top:10px">You bring the hardware, installation and client relationship. We bring the AI applications and specialist support.</p>
-      </div>
-      <a href="/partners" class="btn btn--ghost partner-btn">Partner with Screenix</a>
-    </div>
-  </section>
-
   <CtaBand />
 </Base>
 
 <style>
-  .hero { position: relative; min-height: max(720px, 100svh); display: flex; align-items: flex-end; overflow: hidden; }
-  .hero-media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.04); animation: drift 18s ease-in-out infinite alternate; }
-  @keyframes drift { to { transform: scale(1.12) translateY(-1.5%); } }
-  @media (prefers-reduced-motion: reduce) { .hero-media { animation: none; } }
-  .hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11,11,12,.7) 0%, rgba(11,11,12,0) 60%), linear-gradient(180deg, rgba(11,11,12,.6) 0%, rgba(11,11,12,.15) 35%, rgba(11,11,12,.93) 88%); }
-  .hero-inner { position: relative; width: 100%; padding-block: 160px 72px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 40px; }
-  .hero-copy { flex: 1 1 620px; max-width: 880px; display: grid; gap: 24px; }
-  .hero-copy .lead { max-width: 620px; }
-  .hero-copy .btn-row { margin-top: 12px; }
-  .now { flex: 0 1 280px; display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--text-2); border-top: 1px solid rgba(244,241,236,.25); padding-top: 14px; }
-  .now:hover { color: var(--text); }
-  .live { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); animation: blink 2s ease-in-out infinite; }
-  @keyframes blink { 50% { opacity: .35; } }
-  .statement { display: flex; flex-wrap: wrap; gap: 60px; align-items: flex-end; }
-  .statement h2 { flex: 1 1 560px; font-size: clamp(40px, 5vw, 72px); }
-  .statement p { flex: 1 1 380px; }
-  .spatial { align-items: center; }
-  .frames { display: flex; gap: 16px; justify-content: center; }
-  .frames img { width: 31%; aspect-ratio: 400 / 720; object-fit: cover; border-radius: 14px; box-shadow: 0 30px 60px rgba(0,0,0,.18); }
-  .frames img:nth-child(2) { margin-top: 48px; }
-  .work { display: flex; flex-wrap: wrap; gap: 20px; }
-  .work-item { flex: 1 1 340px; display: grid; gap: 8px; align-content: start; }
-  .work-item.wide { flex: 2 1 600px; }
-  .work-media { height: 460px; margin-bottom: 12px; }
-  .work-media img { transition: transform .8s ease; }
-  .work-item:hover .work-media img { transform: scale(1.04); }
-  .work-item h3 { font-size: 28px; }
-  .muted-eyebrow { color: var(--muted); letter-spacing: .12em; }
-  .clients { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; margin-top: 80px; padding-top: 40px; border-top: 1px solid var(--line); font-family: var(--font-display); font-size: 30px; font-weight: 600; letter-spacing: .06em; color: #6e6a64; text-transform: uppercase; }
-  .partner { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; }
-  .partner > div { flex: 1 1 520px; }
-  .partner-btn { border-color: var(--accent); color: var(--accent); }
+  .partner-wrap { padding-block: calc(var(--section) * .5); }
+  .partner { position: relative; display: block; border-radius: 24px; overflow: hidden; min-height: 560px; }
+  .partner img { position: absolute; inset: -10% 0; width: 100%; height: 120%; object-fit: cover; }
+  .veil { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,8,9,.92) 0%, rgba(8,8,9,.6) 45%, rgba(8,8,9,.1) 100%); }
+  .txt { position: relative; padding: clamp(32px, 6vw, 80px); display: grid; gap: 22px; justify-items: start; max-width: 680px; }
+  .scale { padding-bottom: var(--section); }
 </style>
