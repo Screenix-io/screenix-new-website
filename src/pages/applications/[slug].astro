@@ -3,6 +3,10 @@ import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import DeliverySteps from '../../components/DeliverySteps.astro';
 import CtaBand from '../../components/CtaBand.astro';
+import EngageBooth from '../../components/demos/EngageBooth.astro';
+import SimulateConfigurator from '../../components/demos/SimulateConfigurator.astro';
+import AssistChat from '../../components/demos/AssistChat.astro';
+import SenseHeatmap from '../../components/demos/SenseHeatmap.astro';
 import { domains, domainBySlug, cases, type Domain } from '../../lib/content';
 
 export function getStaticPaths() {
@@ -26,6 +30,22 @@ const work = cases.filter((c) => c.domains.includes(d.slug));
       <h2 class="display h2" style="margin-top:14px">{d.name} applications</h2>
     </div>
     <p class="lead reveal">{d.whatItIs}</p>
+  </section>
+
+  <section class="try">
+    <div class="container try-grid">
+      <div class="reveal">
+        <p class="kicker">Try it</p>
+        <h2 class="display h2" style="margin-top:16px">{d.name}, in your browser.</h2>
+        <p class="body" style="margin-top:16px;max-width:420px">A small taste of what a {d.name} application does on site. The real thing runs on your screens, with your products, brand and data.</p>
+      </div>
+      <div class="try-demo">
+        {d.slug === 'engage' && <EngageBooth />}
+        {d.slug === 'simulate' && <SimulateConfigurator />}
+        {d.slug === 'assist' && <AssistChat />}
+        {d.slug === 'sense' && <SenseHeatmap />}
+      </div>
+    </div>
   </section>
 
   <section id="what-we-build" class="container section section--tight-top">
@@ -100,6 +120,10 @@ const work = cases.filter((c) => c.domains.includes(d.slug));
 </Base>
 
 <style>
+  .try { padding-block: var(--section); background: radial-gradient(ellipse 60% 60% at 75% 50%, rgba(245,165,36,.1), transparent 70%); }
+  .try-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+  .try-demo { display: grid; place-items: center; }
+  @media (max-width: 900px) { .try-grid { grid-template-columns: 1fr; } }
   .build { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); border-top: 1px solid var(--line); }
   .build li { display: flex; gap: 18px; align-items: baseline; padding: 22px 20px 22px 0; border-bottom: 1px solid var(--line); font-family: var(--font-display); font-size: 22px; font-weight: 500; letter-spacing: -0.01em; }
   .build .n { font-size: 13px; color: var(--accent); font-family: var(--font-body); letter-spacing: .1em; }
