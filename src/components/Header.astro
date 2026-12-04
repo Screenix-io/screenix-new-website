@@ -12,8 +12,9 @@ const isActive = (p: string) => path === p || path.startsWith(p + '/');
     <span aria-hidden="true" class="burger"><span></span><span></span></span>
   </button>
   <nav id="site-nav" class="nav" aria-label="Main" data-nav>
+    <a href="/how-it-works" class:list={{ active: isActive('/how-it-works') }}>How we build</a>
     <div class="has-sub">
-      <a href="/apps" class:list={{ active: isActive('/apps') || isActive('/industries') }} aria-haspopup="true">Apps</a>
+      <a href="/apps" class:list={{ active: isActive('/apps') || isActive('/industries') }} aria-haspopup="true">Ready-made apps</a>
       <div class="sub">
         <div class="col">
           <p class="label">By need</p>
@@ -26,12 +27,12 @@ const isActive = (p: string) => path === p || path.startsWith(p + '/');
           {industries.map((i) => (
             <a href={`/industries/${i.slug}`}><strong>{i.name}</strong><em>{i.homeTitle}</em></a>
           ))}
-          <a href="/apps" class="all">All {apps.length} apps</a>
+          <a href="/apps" class="all">All {apps.length} ready-made apps</a>
+          <a href="/how-it-works" class="custom"><strong>Need something else?</strong><em>We build for your customer journey.</em></a>
         </div>
       </div>
     </div>
     <a href="/work" class:list={{ active: isActive('/work') }}>Work</a>
-    <a href="/how-it-works" class:list={{ active: isActive('/how-it-works') }}>How it works</a>
     <a href="/about" class:list={{ active: isActive('/about') }}>About</a>
     <a href="/contact?reason=demo" class="btn btn--primary nav-cta">Book a demo</a>
   </nav>
@@ -59,6 +60,7 @@ const isActive = (p: string) => path === p || path.startsWith(p + '/');
   .sub strong { font-weight: 600; color: var(--text); font-size: 14px; }
   .sub em { font-style: normal; font-size: 12.5px; color: var(--muted); line-height: 1.35; }
   .sub .all { margin-top: 6px; font-weight: 600; color: var(--accent); font-size: 14px; }
+  .sub .custom { margin-top: 4px; border: 1px solid rgba(245,165,36,.3); background: rgba(245,165,36,.06); }
   .menu-toggle { display: none; background: none; border: 1px solid var(--line-2); border-radius: 12px; width: 44px; height: 44px; align-items: center; justify-content: center; }
   .burger { display: grid; gap: 6px; width: 18px; }
   .burger span { height: 2px; background: var(--text); border-radius: 2px; transition: transform .2s; }

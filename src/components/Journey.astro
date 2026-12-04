@@ -1,0 +1,43 @@
+---
+// The customer journey as a path: each moment, what the visitor wants there,
+// and what we have built for that moment before.
+import { appBySlug } from '../lib/content';
+const stages = [
+  { n: 'Arrive', want: 'Notice the space and step in', build: 'Content that reacts to who walks by.', apps: ['spatial-3d-content', 'ai-storytelling'] },
+  { n: 'Explore', want: 'Discover products and their story', build: 'Products shown in 3D, in context, in complete looks.', apps: ['3d-product-showcase', 'shop-the-look'] },
+  { n: 'Choose', want: 'Compare, combine and configure', build: 'Builders and configurators that make options tangible.', apps: ['modular-product-builder', 'product-configurator'] },
+  { n: 'Ask', want: 'Get advice, even when staff are busy', build: 'An avatar that answers with your own knowledge.', apps: ['ai-assistant', 'product-finder'] },
+  { n: 'Learn', want: 'You see what works, and improve it', build: 'Insight into interactions, choices and movement.', apps: ['interaction-dashboard', 'visitor-zone-insights'] },
+];
+---
+<ol class="journey">
+  {stages.map((s, i) => (
+    <li style={`--i:${i}`}>
+      <span class="dot" aria-hidden="true"></span>
+      <span class="n">{String(i + 1).padStart(2, '0')} · {s.n}</span>
+      <strong>{s.want}</strong>
+      <p>{s.build}</p>
+      <span class="ex">
+        {s.apps.map((a) => <a href={`/apps/${a}`}>{appBySlug(a).name}</a>)}
+      </span>
+    </li>
+  ))}
+</ol>
+<style>
+  .journey { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; padding-top: 26px; }
+  .journey::before { content: ''; position: absolute; left: 8px; right: 8px; top: 6px; height: 2px; background: linear-gradient(90deg, var(--accent), rgba(245,165,36,.25)); border-radius: 2px; }
+  li { position: relative; display: grid; gap: 10px; align-content: start; padding: 18px 18px 20px; border-radius: var(--radius); background: rgba(11,11,12,.55); border: 1px solid var(--line); backdrop-filter: blur(6px); }
+  .dot { position: absolute; top: -26px; left: 18px; width: 14px; height: 14px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
+  li:first-child .dot { background: var(--accent); }
+  .n { font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+  strong { font-family: var(--font-display); font-weight: 600; font-size: 18px; line-height: 1.25; letter-spacing: -0.01em; }
+  p { font-size: 14px; color: var(--text-3); line-height: 1.5; }
+  .ex { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+  .ex a { font-size: 12px; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--text-2); transition: border-color .2s, color .2s; }
+  .ex a:hover { border-color: var(--accent); color: var(--text); }
+  @media (max-width: 1100px) {
+    .journey { grid-template-columns: 1fr; padding-top: 0; padding-left: 30px; }
+    .journey::before { left: 6px; right: auto; top: 8px; bottom: 8px; width: 2px; height: auto; background: linear-gradient(180deg, var(--accent), rgba(245,165,36,.25)); }
+    .dot { top: 22px; left: -31px; }
+  }
+</style>

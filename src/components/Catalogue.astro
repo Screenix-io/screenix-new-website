@@ -20,10 +20,10 @@ const { list = apps, sectors = false } = Astro.props;
   <p class="need-text" data-need-text aria-live="polite"></p>
   <div class="grid">
     {list.map((a, i) => <AppCard app={a} i={i} />)}
-    <a href="/contact?reason=demo" class="fill" data-fill>
-      <span class="label">Not sure where to start?</span>
-      <strong>Tell us about your space and we'll suggest the first app.</strong>
-      <span class="btn btn--primary">Book a demo</span>
+    <a href="/how-it-works" class="fill" data-fill>
+      <span class="label">Need something else?</span>
+      <strong>We design and build for your customer journey.</strong>
+      <span class="btn btn--primary">How we build</span>
     </a>
   </div>
   <script type="application/json" data-needs set:html={JSON.stringify(Object.fromEntries(needs.map((n) => [n.slug, n.text])))} />
@@ -66,7 +66,7 @@ const { list = apps, sectors = false } = Astro.props;
         c.hidden = !ok;
       });
       span();
-      out.textContent = need === 'all' ? `${cards.length} apps on the same AI-driven engines. Pick a need to narrow it down.` : texts[need];
+      out.textContent = need === 'all' ? `${cards.length} applications that already run in real spaces. Pick a need to narrow it down.` : texts[need];
       if (push) {
         const u = new URL(location.href);
         need === 'all' ? u.searchParams.delete('need') : u.searchParams.set('need', need);
