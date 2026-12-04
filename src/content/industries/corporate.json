@@ -1,0 +1,37 @@
+{
+  "slug": "corporate",
+  "order": 2,
+  "name": "Corporate",
+  "title": "AI applications for corporate spaces",
+  "homeTitle": "Welcome visitors and explain complex products.",
+  "homeText": "Bring your brand to life in headquarters, branches and experience centers.",
+  "intro": "Headquarters, branches and experience centers are where people meet your organisation in person. Make that moment informative, personal and memorable.",
+  "segments": [
+    "Banks and insurers",
+    "Headquarters and reception areas",
+    "Customer experience and innovation centers",
+    "Showrooms",
+    "Training and employee experience",
+    "Corporate events"
+  ],
+  "useCases": [
+    "Digital reception and visitor guidance",
+    "Explaining complex products and services",
+    "Interactive brand and employer branding experiences",
+    "Product demonstrations",
+    "Employee onboarding and knowledge assistants"
+  ],
+  "homeExamples": [
+    "AI reception",
+    "Conversational avatars",
+    "Generative brand activations",
+    "Multilingual guides"
+  ],
+  "note": {
+    "title": "Beyond offices",
+    "text": "We also work with sports venues, museums and event locations when an application fits."
+  },
+  "image": "/images/kbc-wave.jpg",
+  "imageAlt": "Interactive AI installation in the KBC experience space The Wave",
+  "imagePos": "center"
+}
