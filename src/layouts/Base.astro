@@ -1,0 +1,80 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  transparentHeader?: boolean;
+}
+const {
+  title,
+  description = 'Screenix builds AI-powered applications that make stores, offices and experience centers more engaging, intelligent and interactive.',
+  image = '/og-image.jpg',
+  transparentHeader = false,
+} = Astro.props;
+const fullTitle = title ? `${title} | Screenix` : 'Screenix | AI applications for commercial physical spaces';
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL(image, Astro.site);
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta name="theme-color" content="#0b0b0c" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Screenix" />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogImage} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'Screenix',
+    url: 'https://screenix.io',
+    logo: 'https://screenix.io/icon-512.png',
+    email: 'info@screenix.io',
+    sameAs: ['https://www.linkedin.com/company/screenix'],
+  })} />
+  <!-- LinkedIn Insight Tag (kept from the previous site) -->
+  <script is:inline>
+    window._linkedin_partner_id = "8833674";
+    window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
+    window._linkedin_data_partner_ids.push(window._linkedin_partner_id);
+    (function(l){ if(!l){ window.lintrk=function(a,b){ window.lintrk.q.push([a,b]) }; window.lintrk.q=[] }
+      var s=document.getElementsByTagName("script")[0]; var b=document.createElement("script");
+      b.type="text/javascript"; b.async=true; b.src="https://snap.licdn.com/li.lms-analytics/insight.min.js";
+      s.parentNode.insertBefore(b,s); })(window.lintrk);
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <Header transparent={transparentHeader} />
+  <main id="main">
+    <slot />
+  </main>
+  <Footer />
+  <script>
+    // Fade sections in as they scroll into view.
+    const els = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+      }, { rootMargin: '0px 0px -10% 0px' });
+      els.forEach((el) => io.observe(el));
+    } else {
+      els.forEach((el) => el.classList.add('is-in'));
+    }
+  </script>
+</body>
+</html>
