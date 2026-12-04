@@ -9,7 +9,7 @@
     "ABB",
     "LolaLiza"
   ],
-  "founders": [
+  "team": [
     {
       "name": "Yorick Vingerhoets",
       "role": "CEO",
@@ -23,6 +23,11 @@
     {
       "name": "Dimitri De Jonghe",
       "role": "CTO",
+      "bio": ""
+    },
+    {
+      "name": "Felix Poot",
+      "role": "Content creator",
       "bio": ""
     }
   ]
