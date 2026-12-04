@@ -1,0 +1,108 @@
+---
+// A mockup of the Screenix analytics, with illustrative numbers.
+// variant "dashboard": interactions across screens; "zones": footfall per zone.
+interface Props { variant?: 'dashboard' | 'zones' }
+const { variant = 'dashboard' } = Astro.props;
+const days = [32, 36, 30, 41, 48, 62, 58, 39, 42, 37, 46, 52, 71, 66, 44, 47, 43, 51, 57, 78, 74, 49, 52, 48, 56, 63, 84, 80, 55, 60];
+const max = Math.max(...days);
+const pts = days.map((v, i) => `${(i / (days.length - 1)) * 100},${40 - (v / max) * 36}`).join(' ');
+const combos = [['Navy overshirt + chino', 86], ['Knit + wide jeans', 71], ['Striped shirt + sneaker', 58], ['Trench + loafers', 44]];
+const hours = [12, 18, 30, 46, 58, 64, 72, 88, 76, 52];
+const zones = [['Entrance', 92, '12s'], ['New collection', 74, '41s'], ['Display table', 63, '28s'], ['Fitting rooms', 38, '2m 05s']];
+---
+<div class:list={['mock', variant]}>
+  <div class="bar">
+    <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <strong>Screenix analytics</strong>
+    <span class="sel">All stores · Last 30 days</span>
+  </div>
+  {variant === 'dashboard' ? (
+    <div class="body">
+      <div class="kpis">
+        <div><small>Interactions</small><b>48,210</b><em>+18%</em></div>
+        <div><small>Avg. engagement</small><b>2m 31s</b><em>+9%</em></div>
+        <div><small>QR scans</small><b>3,412</b><em>+24%</em></div>
+        <div><small>Top screen</small><b class="t">Entrance mirror</b></div>
+      </div>
+      <div class="row">
+        <div class="panel chart">
+          <small>Interactions per day</small>
+          <svg viewBox="0 0 100 42" preserveAspectRatio="none" aria-hidden="true">
+            <polyline points={`0,42 ${pts} 100,42`} class="area" />
+            <polyline points={pts} class="line" />
+          </svg>
+        </div>
+        <div class="panel list">
+          <small>Most combined looks</small>
+          <ul>{combos.map(([n, v]) => <li><span>{n}</span><i style={`--w:${v}%`}></i></li>)}</ul>
+          <div class="hours">
+            <small>Busiest hours</small>
+            <div class="cols">{hours.map((h, k) => <span style={`--h:${h}%`} class:list={{ peak: h === Math.max(...hours) }}><em>{k + 10}h</em></span>)}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  ) : (
+    <div class="body zbody">
+      <div class="plan">
+        <img src="/images/gen/store-top.webp" alt="" />
+        <span class="blob" style="left:13%;top:52%;--s:1.5"></span>
+        <span class="blob" style="left:36%;top:24%;--s:1.3"></span>
+        <span class="blob" style="left:58%;top:50%;--s:1.2"></span>
+        <span class="blob" style="left:91%;top:48%;--s:.8"></span>
+      </div>
+      <div class="panel list">
+        <small>Footfall and dwell time per zone</small>
+        <ul>{zones.map(([n, v, d]) => <li><span>{n}<em>{d}</em></span><i style={`--w:${v}%`}></i></li>)}</ul>
+        <div class="mini">
+          <div><small>Visitors</small><b>12,480</b></div>
+          <div><small>Avg. visit</small><b>6m 40s</b></div>
+          <div><small>Busiest hour</small><b>17:00</b></div>
+        </div>
+      </div>
+    </div>
+  )}
+  <p class="note">Illustrative data</p>
+</div>
+
+<style>
+  .mock { width: 100%; height: 100%; display: flex; flex-direction: column; background: #f4f2ee; color: #1b1a19; border-radius: 14px; overflow: hidden; font-family: var(--font-body); }
+  .bar { display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: #fff; border-bottom: 1px solid #e6e2db; font-size: 13px; }
+  .dots { display: flex; gap: 5px; } .dots i { width: 9px; height: 9px; border-radius: 50%; background: #dcd7cf; }
+  .bar strong { font-weight: 600; }
+  .sel { margin-left: auto; font-size: 12px; color: #6b665f; border: 1px solid #e0dbd3; border-radius: 999px; padding: 4px 10px; }
+  .body { flex: 1; min-height: 0; display: grid; grid-template-rows: auto 1fr; gap: 12px; padding: 14px; }
+  .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .kpis div { background: #fff; border: 1px solid #e6e2db; border-radius: 12px; padding: 10px 12px; display: grid; gap: 2px; }
+  small { font-size: 11px; color: #7a746c; letter-spacing: .02em; }
+  .kpis b, .mini b { color: #1b1a19; font-family: var(--font-display); font-size: clamp(16px, 2.2cqw, 24px); font-weight: 600; letter-spacing: -0.02em; }
+  .kpis b.t { font-size: clamp(13px, 1.6cqw, 17px); }
+  .kpis em { font-style: normal; font-size: 11px; color: #2f8a4c; font-weight: 600; }
+  .row { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 12px; min-height: 0; }
+  .panel { background: #fff; border: 1px solid #e6e2db; border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+  .chart svg { flex: 1; width: 100%; min-height: 90px; }
+  .area { fill: rgba(245,165,36,.18); stroke: none; }
+  .line { fill: none; stroke: #e2900f; stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+  .list ul { display: grid; gap: 10px; }
+  .list li { display: grid; gap: 5px; font-size: 12.5px; color: #1b1a19; }
+  .list ul { flex: 1; align-content: start; }
+  .hours { display: grid; gap: 8px; }
+  .hours .cols { display: flex; align-items: flex-end; gap: 6px; height: clamp(60px, 18cqh, 130px); }
+  .hours .cols span { flex: 1; height: var(--h); background: #f3dcb2; border-radius: 4px 4px 0 0; position: relative; }
+  .hours .cols span.peak { background: #f5a524; }
+  .hours em { position: absolute; bottom: -16px; left: 50%; transform: translateX(-50%); font-style: normal; font-size: 9.5px; color: #8b857c; }
+  .hours { padding-bottom: 14px; }
+  .zbody .list ul { gap: clamp(10px, 4cqh, 28px); padding-top: 4px; }
+  .mini { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .mini div { display: grid; gap: 2px; padding: 10px; border-radius: 10px; background: #f7f5f1; border: 1px solid #ece8e1; }
+  .mini b { font-size: clamp(14px, 1.8cqw, 20px); font-weight: 600; letter-spacing: -0.02em; }
+  .list li span { display: flex; justify-content: space-between; gap: 8px; }
+  .list li em { font-style: normal; color: #7a746c; }
+  .list i { height: 7px; border-radius: 4px; background: linear-gradient(90deg, #f5a524 var(--w), #efebe4 var(--w)); }
+  .zbody { grid-template-rows: none; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+  .plan { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid #e6e2db; }
+  .plan img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.5) brightness(1.05); }
+  .blob { position: absolute; width: calc(16cqw * var(--s)); height: calc(16cqw * var(--s)); transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle, rgba(255,100,20,.9), rgba(255,150,30,.5) 40%, rgba(255,170,40,0) 70%); mix-blend-mode: multiply; }
+  .note { padding: 6px 14px 9px; font-size: 10.5px; color: #8b857c; text-align: right; }
+  @media (max-width: 640px) { .kpis { grid-template-columns: 1fr 1fr; } .row, .zbody { grid-template-columns: 1fr; } }
+</style>

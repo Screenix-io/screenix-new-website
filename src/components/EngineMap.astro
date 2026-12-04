@@ -2,18 +2,20 @@
 // Engines feed applications. Hover (or tap) an application or an engine to
 // see which building blocks it uses.
 const engines = ['Avatar', 'Conversational AI', 'Computer vision', 'Generative imagery', '2D to 3D', 'Spatial visualisation', 'Tracking', 'Analytics'];
-const apps = [
-  { name: 'Engage', slug: 'engage', uses: ['Generative imagery', 'Computer vision', 'Tracking', '2D to 3D'] },
-  { name: 'Simulate', slug: 'simulate', uses: ['Spatial visualisation', 'Generative imagery', '2D to 3D'] },
-  { name: 'Assist', slug: 'assist', uses: ['Avatar', 'Conversational AI', 'Analytics'] },
-  { name: 'Sense', slug: 'sense', uses: ['Computer vision', 'Tracking', 'Analytics'] },
+import { apps as allApps } from '../lib/content';
+const groups = [
+  { name: 'Attract', slug: 'attract', uses: ['Generative imagery', 'Computer vision', 'Tracking', '2D to 3D', 'Spatial visualisation'] },
+  { name: 'Choose', slug: 'choose', uses: ['Generative imagery', 'Spatial visualisation', '2D to 3D'] },
+  { name: 'Advise', slug: 'advise', uses: ['Avatar', 'Conversational AI', 'Analytics'] },
+  { name: 'Measure', slug: 'measure', uses: ['Computer vision', 'Tracking', 'Analytics'] },
 ];
+const apps = groups.map((g) => ({ ...g, count: allApps.filter((a) => a.need === g.slug).length }));
 const ey = (i: number) => 6 + i * (88 / (engines.length - 1));
 const ay = (i: number) => 14 + i * (72 / (apps.length - 1));
 const links = apps.flatMap((a) => a.uses.map((u) => ({ app: a.slug, engine: u })));
 ---
 <div class="map" data-map>
-  <div class="colhead"><span class="label">Engines</span><span class="label">Applications</span></div>
+  <div class="colhead"><span class="label">Engines</span><span class="label">Apps by need</span></div>
   <div class="field">
     <svg aria-hidden="true" data-svg>
       {links.map((l) => <path d="" data-app={l.app} data-engine={l.engine} />)}
@@ -22,10 +24,10 @@ const links = apps.flatMap((a) => a.uses.map((u) => ({ app: a.slug, engine: u })
       {engines.map((e, i) => <li style={`top:${ey(i)}%`}><button data-engine={e}>{e}</button></li>)}
     </ul>
     <ul class="apps">
-      {apps.map((a, i) => <li style={`top:${ay(i)}%`}><a href={`/applications/${a.slug}`} data-app={a.slug}>{a.name}</a></li>)}
+      {apps.map((a, i) => <li style={`top:${ay(i)}%`}><a href={`/apps?need=${a.slug}`} data-app={a.slug}>{a.name}<small>{a.count} apps</small></a></li>)}
     </ul>
   </div>
-  <p class="foot"><b>Implementations</b> bring an application to one location, then roll it out to many.</p>
+  <p class="foot"><b>Every app</b> combines engines with an experience and a goal. New apps reuse what is already built.</p>
   <script type="application/json" data-uses set:html={JSON.stringify(Object.fromEntries(apps.map((a) => [a.slug, a.uses])))} />
 </div>
 
@@ -46,6 +48,7 @@ const links = apps.flatMap((a) => a.uses.map((u) => ({ app: a.slug, engine: u })
   .apps li { left: 0; }
   .engines button { white-space: nowrap; background: var(--surface-2); border: 1px solid var(--line-2); border-radius: 999px; padding: 7px 12px; font-size: 13px; color: var(--text-2); transition: all .25s; }
   .apps a { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 600; font-size: clamp(18px, 1.6vw, 26px); letter-spacing: -0.02em; padding: 8px 16px 8px 8px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--surface-2); transition: all .25s; }
+  .apps a small { font-family: var(--font-body); font-weight: 400; font-size: 12px; letter-spacing: 0; color: var(--muted); }
   .apps a::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--line-2); margin-left: 6px; transition: background-color .25s; }
   .engines button.on { border-color: var(--accent); color: var(--text); background: rgba(245,165,36,.1); }
   .apps a.on { border-color: var(--accent); }

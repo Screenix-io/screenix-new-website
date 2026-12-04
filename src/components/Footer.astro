@@ -1,0 +1,82 @@
+---
+// Full footer on scrolling pages; a slim bar on one-screen pages.
+import { needs, industries, site } from '../lib/content';
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+const year = new Date().getFullYear();
+---
+{compact ? (
+  <footer class="bar">
+    <a href="/contact?reason=visit" class="live"><i aria-hidden="true"></i>Demo space in {site.demoSpace} · Plan a visit</a>
+    <nav class="links" aria-label="Footer">
+      <a href="/partners">For integrators</a>
+      <a href="/privacy">Privacy</a>
+      <a href={`mailto:${site.email}`}>{site.email}</a>
+      <span>© {year} Screenix</span>
+    </nav>
+  </footer>
+) : (
+  <footer class="full">
+    <div class="top">
+      <div class="intro">
+        <img src="/images/logo-white.png" alt="Screenix" width="102" height="22" />
+        <p>AI-powered applications for commercial physical spaces.</p>
+        <a href="/contact?reason=demo" class="btn btn--primary">Book a demo</a>
+      </div>
+      <nav class="cols" aria-label="Footer">
+        <div>
+          <h2>Apps</h2>
+          {needs.map((n) => <a href={`/apps?need=${n.slug}`}>{n.label}</a>)}
+          <a href="/apps">All apps</a>
+        </div>
+        <div>
+          <h2>Sectors</h2>
+          {industries.map((i) => <a href={`/industries/${i.slug}`}>{i.name}</a>)}
+          <a href="/samsung-spatial-content">Samsung spatial content</a>
+        </div>
+        <div>
+          <h2>Company</h2>
+          <a href="/work">Work</a>
+          <a href="/how-it-works">How it works</a>
+          <a href="/about">About</a>
+          <a href="/partners">For integrators</a>
+          <a href="/blueprint">AI Blueprint</a>
+        </div>
+        <div>
+          <h2>Contact</h2>
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+          <a href="/contact?reason=visit">Demo space in {site.demoSpace}</a>
+          <a href={site.linkedin} rel="noopener" target="_blank">LinkedIn</a>
+        </div>
+      </nav>
+    </div>
+    <div class="bottom">
+      <span>© {year} Screenix</span>
+      <a href="/privacy">Privacy</a>
+    </div>
+  </footer>
+)}
+
+<style>
+  .bar { view-transition-name: statusbar; display: flex; justify-content: space-between; align-items: center; gap: 12px 24px; flex-wrap: wrap; padding: 0 calc(var(--pad) + 6px); min-height: 38px; font-size: 12.5px; color: var(--muted); }
+  .live { display: inline-flex; align-items: center; gap: 8px; }
+  .bar a:hover { color: var(--text); }
+  .live i { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; }
+  .links { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+  @media (max-width: 1023px), (max-height: 599px) { .bar { padding: 24px var(--gutter) 32px; border-top: 1px solid var(--line); margin-top: 24px; font-size: 14px; } }
+
+  .full { margin-top: clamp(56px, 8vw, 110px); border-top: 1px solid var(--line); padding: clamp(40px, 6vw, 72px) 0 28px; }
+  .top, .bottom { max-width: 1280px; margin-inline: auto; padding-inline: var(--gutter); }
+  .top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px 60px; }
+  .intro { display: grid; gap: 16px; justify-items: start; max-width: 300px; }
+  .intro img { height: 18px; width: auto; }
+  .intro p { color: var(--muted); font-size: 14.5px; line-height: 1.55; }
+  .cols { display: grid; grid-template-columns: repeat(4, minmax(140px, auto)); gap: 32px 48px; }
+  .cols h2 { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 500; margin-bottom: 14px; }
+  .cols div { display: grid; gap: 10px; align-content: start; }
+  .cols a { font-size: 14.5px; color: var(--text-2); }
+  .cols a:hover { color: var(--text); }
+  .bottom { margin-top: 48px; padding-top: 20px; background: linear-gradient(var(--line), var(--line)) no-repeat center top / calc(100% - 2 * var(--gutter)) 1px; display: flex; gap: 24px; font-size: 13px; color: var(--muted); }
+  .bottom a:hover { color: var(--text); }
+  @media (max-width: 760px) { .cols { grid-template-columns: 1fr 1fr; } }
+</style>
