@@ -1,16 +1,15 @@
 {
   "slug": "kbc-the-wave",
-  "order": 1,
+  "order": 2,
   "client": "KBC",
   "title": "KBC, The Wave",
   "sector": "Corporate experience space",
-  "domains": [
-    "engage"
-  ],
-  "summary": "Interactive AI installations in a corporate experience space, delivered as applications, installations and an ongoing service agreement.",
+  "apps": [],
+  "summary": "Interactive AI installations in a corporate experience space, live with an ongoing service agreement.",
   "application": "Interactive AI installations, delivered as applications, installations and an ongoing service agreement with updates.",
   "technology": null,
-  "status": "Live, with ongoing service agreement",
+  "quote": null,
+  "link": null,
   "image": "/images/kbc-wave.jpg",
   "imageAlt": "Interactive AI installation in the KBC experience space The Wave",
   "gallery": [

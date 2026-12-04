@@ -1,0 +1,19 @@
+{
+  "slug": "zeb-shop-the-look",
+  "order": 3,
+  "client": "ZEB",
+  "title": "ZEB, Shop the Look",
+  "sector": "Fashion retail",
+  "apps": [
+    "shop-the-look"
+  ],
+  "summary": "In the ZEB webshop, shoppers see products combined into complete looks on screen.",
+  "application": "Shop the Look: products combined into complete looks, shown on a model next to the separate items.",
+  "technology": null,
+  "quote": null,
+  "link": null,
+  "image": "/images/zeb.jpg",
+  "imageAlt": "ZEB Shop the Look: an outfit on a model next to its separate items",
+  "gallery": [],
+  "featured": true
+}

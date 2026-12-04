@@ -1,19 +1,25 @@
 {
   "slug": "lolaliza-wijnegem",
-  "order": 2,
+  "order": 1,
   "client": "LolaLiza",
-  "title": "LolaLiza Wijnegem",
+  "title": "LolaLiza × Samsung Spatial Display",
   "sector": "Fashion retail",
-  "domains": [
-    "engage",
-    "simulate"
+  "apps": [
+    "spatial-3d-content"
   ],
-  "summary": "An AI-powered spatial display installation in fashion retail, built with a hardware provider and an integration partner.",
-  "application": "AI-powered spatial display installation with an AI fashion avatar.",
-  "technology": "Spatial display, delivered with a hardware provider and an integration partner",
-  "status": "Opened September 2026",
+  "summary": "According to Samsung Newsroom Benelux, LolaLiza Wijnegem is the first fashion store in the Benelux with a Samsung Spatial Display. 3D content by Screenix, integration by DOBIT.",
+  "application": "A hyper-realistic 3D model styles one piece into several outfits on a Samsung Spatial Display, with 360° rotation.",
+  "technology": "Samsung Spatial Display, integration by DOBIT",
+  "quote": {
+    "text": "Our stores are about fashion, of course, but also about experience.",
+    "by": "Griet Sauvenay, LolaLiza (translated from Dutch)"
+  },
+  "link": {
+    "label": "Read the Samsung article",
+    "href": "https://news.samsung.com/be/benelux-retail-primeur-lolaliza-wijnegem-pakt-uit-met-samsung-spatial-display"
+  },
   "image": "/images/lolaliza.jpg",
-  "imageAlt": "Hyperrealistic 3D fashion model on the LolaLiza spatial display",
+  "imageAlt": "Hyper-realistic 3D fashion model on the LolaLiza spatial display",
   "gallery": [],
   "featured": true
 }

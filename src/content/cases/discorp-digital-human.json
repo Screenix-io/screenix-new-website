@@ -1,0 +1,19 @@
+{
+  "slug": "discorp-digital-human",
+  "order": 4,
+  "client": "Discorp",
+  "title": "Discorp, digital human",
+  "sector": "Digital human",
+  "apps": [
+    "ai-assistant"
+  ],
+  "summary": "A live digital human that answers with the company's own knowledge.",
+  "application": "A digital human, recorded once and powered by the company's product and brand knowledge.",
+  "technology": null,
+  "quote": null,
+  "link": null,
+  "image": null,
+  "imageAlt": "",
+  "gallery": [],
+  "featured": true
+}
