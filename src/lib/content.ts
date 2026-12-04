@@ -23,7 +23,7 @@ export type Case = {
   slug: string; order: number; client: string; title: string; sector: string; apps: string[];
   summary: string; application: string; technology: string | null;
   quote: { text: string; by: string } | null; link: { label: string; href: string } | null;
-  image: string | null; imageAlt: string; gallery: string[]; featured: boolean;
+  image: string | null; imageAlt: string; imageNote?: string; gallery: string[]; featured: boolean;
 };
 
 const byOrder = <T extends { order: number }>(a: T, b: T) => a.order - b.order;
