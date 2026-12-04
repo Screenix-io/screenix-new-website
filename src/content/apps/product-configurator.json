@@ -1,6 +1,6 @@
 {
   "slug": "product-configurator",
-  "order": 7,
+  "order": 6,
   "need": "choose",
   "name": "Product configurator",
   "oneLiner": "Explore a product from every angle, configure it and request a quote.",
@@ -24,7 +24,7 @@
   "case": null,
   "related": [
     "modular-product-builder",
-    "colour-studio"
+    "3d-product-showcase"
   ],
   "more": null
 }

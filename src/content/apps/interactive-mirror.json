@@ -1,6 +1,6 @@
 {
   "slug": "interactive-mirror",
-  "order": 2,
+  "order": 12,
   "need": "attract",
   "name": "Interactive mirror",
   "oneLiner": "A mirror that responds to presence and movement in real time.",

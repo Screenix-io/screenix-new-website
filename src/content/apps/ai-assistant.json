@@ -1,6 +1,6 @@
 {
   "slug": "ai-assistant",
-  "order": 10,
+  "order": 1,
   "need": "advise",
   "name": "AI assistant",
   "oneLiner": "A digital human that answers with your own product and brand knowledge.",

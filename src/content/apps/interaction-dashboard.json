@@ -1,6 +1,6 @@
 {
   "slug": "interaction-dashboard",
-  "order": 12,
+  "order": 3,
   "need": "measure",
   "name": "Interaction dashboard",
   "oneLiner": "See what people tap, choose and combine, per screen and per store.",
