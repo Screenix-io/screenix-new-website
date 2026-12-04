@@ -12,8 +12,9 @@
   "technology": null,
   "quote": null,
   "link": null,
-  "image": null,
-  "imageAlt": "",
+  "image": "/images/gen/case-digital-human.webp",
+  "imageAlt": "Illustration of a visitor talking to a life-size digital human on a screen",
   "gallery": [],
-  "featured": true
+  "featured": true,
+  "imageNote": "Illustration"
 }
