@@ -93,7 +93,7 @@ const faq = [
     <div class="proof">
       {proof.map((c, i) => (
         <a href={`/work#${c.slug}`} class:list={['case', { wide: i === 0 }]}>
-          {c.image ? <div class="cpic"><img src={c.image} alt={c.imageAlt} loading="lazy" style={`view-transition-name: case-${c.slug}`} /></div> : <div class="cpic none" aria-hidden="true"><span>{c.client}</span></div>}
+          {c.image ? <div class="cpic"><img src={c.image} alt={c.imageAlt} loading="lazy" style={`view-transition-name: case-${c.slug}`} />{c.imageNote && <span class="imgnote">{c.imageNote}</span>}</div> : <div class="cpic none" aria-hidden="true"><span>{c.client}</span></div>}
           <div class="ctxt">
             <span class="label">{c.sector}</span>
             <h3>{c.title}</h3>
@@ -156,7 +156,7 @@ const faq = [
   .case { display: flex; flex-direction: column; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); overflow: hidden; transition: border-color .25s; }
   .case:hover { border-color: #3d3a36; }
   .case.wide { grid-column: span 3; flex-direction: row; }
-  .cpic { aspect-ratio: 16 / 10; overflow: hidden; background: #0e0e10; }
+  .cpic { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #0e0e10; }
   .case.wide .cpic { aspect-ratio: auto; flex: 0 0 50%; position: relative; min-height: 420px; }
   .case.wide .cpic img { position: absolute; inset: 0; object-position: center 30%; }
   .cpic img { width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--ease); }

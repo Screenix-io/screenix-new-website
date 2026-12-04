@@ -19,6 +19,7 @@ import { cases, appBySlug } from '../lib/content';
           {c.image
             ? <img src={c.image} alt={c.imageAlt} loading={i === 0 ? 'eager' : 'lazy'} style={`view-transition-name: case-${c.slug}`} />
             : <div class="none" aria-hidden="true"><span>{c.client}</span></div>}
+          {c.imageNote && <span class="imgnote">{c.imageNote}</span>}
           {c.gallery.length > 0 && <div class="gal">{c.gallery.map((g) => <img src={g} alt="" loading="lazy" />)}</div>}
         </div>
         <div class="txt">
@@ -61,7 +62,7 @@ import { cases, appBySlug } from '../lib/content';
   .case { scroll-margin-top: 90px; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(22px, 3.4vw, 52px); align-items: center; padding: clamp(14px, 1.6vw, 20px); border-radius: 24px; border: 1px solid var(--line); background: var(--surface); }
   .case:target { border-color: rgba(245,165,36,.5); }
   .case.flip .media { order: 2; }
-  .media { display: grid; gap: 10px; }
+  .media { position: relative; display: grid; gap: 10px; }
   .media > img, .none { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px; background: #0e0e10; }
   .none { display: grid; place-items: center; background: radial-gradient(circle at 30% 30%, rgba(245,165,36,.2), transparent 60%), #121113; }
   .none span { font-family: var(--font-display); font-size: clamp(36px, 4vw, 56px); font-weight: 600; letter-spacing: -0.03em; color: var(--text-2); }
