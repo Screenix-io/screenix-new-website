@@ -2,10 +2,10 @@
 // Sense demo: the visitor's own pointer is the "shopper". A heatmap builds up
 // where they linger, zones light up and live counters react.
 const zones = [
-  { id: 'entrance', label: 'Entrance', x: 2, y: 30, w: 22, h: 44 },
-  { id: 'table', label: 'Display table', x: 33, y: 30, w: 28, h: 36 },
-  { id: 'racks', label: 'New collection', x: 63, y: 4, w: 30, h: 30 },
-  { id: 'fitting', label: 'Fitting rooms', x: 76, y: 38, w: 22, h: 52 },
+  { id: 'entrance', label: 'Entrance', x: 1, y: 33, w: 23, h: 36 },
+  { id: 'table', label: 'Display table', x: 36, y: 39, w: 28, h: 27 },
+  { id: 'racks', label: 'New collection', x: 16, y: 8, w: 53, h: 20 },
+  { id: 'fitting', label: 'Fitting rooms', x: 79, y: 16, w: 20, h: 72 },
 ];
 ---
 <div class="sense" data-sense data-cursor="Walk here">
@@ -25,7 +25,7 @@ const zones = [
 </div>
 
 <style>
-  .sense { position: relative; width: min(100%, 660px, calc((100vh - 300px) * 1.7778)); aspect-ratio: 16 / 9; border-radius: 22px; overflow: hidden; background: #ccc; box-shadow: 0 40px 100px rgba(0,0,0,.5); touch-action: none; }
+  .sense { position: relative; width: min(100%, 940px, calc((100cqh - 90px) * 1.7778)); aspect-ratio: 16 / 9; border-radius: 22px; overflow: hidden; background: #ccc; box-shadow: 0 40px 100px rgba(0,0,0,.5); touch-action: none; }
   .sense img, .sense canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
   .sense img { object-fit: cover; filter: saturate(.6) brightness(.85); }
   .sense canvas { mix-blend-mode: screen; }

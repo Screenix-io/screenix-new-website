@@ -30,7 +30,7 @@ const styles = [
 
 <style>
   .booth { display: grid; gap: 18px; justify-items: center; width: 100%; }
-  .frame { position: relative; width: min(100%, 320px, calc((100vh - 340px) * 0.75)); aspect-ratio: 3 / 4; border-radius: 22px; overflow: hidden; background: #111; box-shadow: 0 40px 100px rgba(0,0,0,.5), 0 0 0 1px rgba(244,241,236,.12); }
+  .frame { position: relative; width: min(100%, 390px, calc((100cqh - 190px) * 0.75)); aspect-ratio: 3 / 4; border-radius: 22px; overflow: hidden; background: #111; box-shadow: 0 40px 100px rgba(0,0,0,.5), 0 0 0 1px rgba(244,241,236,.12); }
   .shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.04); transition: opacity .7s ease, transform 1.2s ease; }
   .shot.is-on { opacity: 1; transform: scale(1); }
   .count { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--font-display); font-size: 120px; font-weight: 600; color: #fff; text-shadow: 0 10px 40px rgba(0,0,0,.5); pointer-events: none; }

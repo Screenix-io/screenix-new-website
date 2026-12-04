@@ -25,8 +25,8 @@ const qa = [
 </div>
 
 <style>
-  .assist { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 14px; width: min(100%, 640px); align-items: stretch; }
-  .avatar { position: relative; border-radius: 22px; overflow: hidden; min-height: min(360px, calc(100vh - 340px)); background: #111; box-shadow: 0 40px 100px rgba(0,0,0,.5); }
+  .assist { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 14px; width: min(100%, 780px); align-items: stretch; }
+  .avatar { position: relative; border-radius: 22px; overflow: hidden; min-height: min(480px, calc(100cqh - 110px)); background: #111; box-shadow: 0 40px 100px rgba(0,0,0,.5); }
   .avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
   .live { position: absolute; left: 12px; top: 12px; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; background: rgba(0,0,0,.6); padding: 6px 10px; border-radius: 999px; display: flex; gap: 6px; align-items: center; }
   .live i { width: 6px; height: 6px; border-radius: 50%; background: #4ade80; }
@@ -36,7 +36,7 @@ const qa = [
   .wave i:nth-child(2) { animation-delay: .1s } .wave i:nth-child(3) { animation-delay: .2s } .wave i:nth-child(4) { animation-delay: .3s } .wave i:nth-child(5) { animation-delay: .4s }
   @keyframes bar { 50% { height: 26px; } }
   .chat { display: flex; flex-direction: column; gap: 12px; background: rgba(244,241,236,.04); border: 1px solid var(--line); border-radius: 22px; padding: 18px; }
-  .log { flex: 1; display: flex; flex-direction: column; gap: 10px; min-height: 180px; max-height: 260px; overflow-y: auto; }
+  .log { flex: 1; display: flex; flex-direction: column; gap: 10px; min-height: 140px; max-height: max(150px, calc(100cqh - 330px)); overflow-y: auto; }
   .msg { max-width: 92%; padding: 10px 13px; border-radius: 14px; font-size: 14px; line-height: 1.45; }
   .bot { background: rgba(244,241,236,.08); border-bottom-left-radius: 4px; }
   .user { align-self: flex-end; background: var(--accent); color: #111; border-bottom-right-radius: 4px; }
