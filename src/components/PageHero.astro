@@ -1,0 +1,29 @@
+---
+// Shared hero for inner pages: text left, optional image right.
+interface Props { eyebrow?: string; title: string; intro?: string; image?: string | null; imageAlt?: string; imagePos?: string; sense?: boolean }
+import SenseGraphic from './SenseGraphic.astro';
+const { eyebrow, title, intro, image, imageAlt = '', imagePos = 'center', sense = false } = Astro.props;
+const hasVisual = !!image || sense;
+---
+<section class:list={['page-hero container', { 'has-visual': hasVisual }]}>
+  <div class="text">
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <h1 class="display">{title}</h1>
+    {intro && <p class="lead">{intro}</p>}
+    <slot />
+  </div>
+  {hasVisual && (
+    <div class="visual media shade">
+      {image ? <img src={image} alt={imageAlt} style={`object-position:${imagePos}`} fetchpriority="high" /> : <SenseGraphic />}
+    </div>
+  )}
+</section>
+
+<style>
+  .page-hero { padding-block: clamp(56px, 8vw, 110px) clamp(64px, 9vw, 120px); display: flex; flex-wrap: wrap; gap: clamp(32px, 5vw, 64px); align-items: center; }
+  .text { flex: 1 1 560px; display: grid; gap: 22px; justify-items: start; max-width: 860px; }
+  h1 { font-size: clamp(42px, 6vw, 84px); line-height: 1; }
+  .visual { flex: 1 1 380px; min-height: 520px; }
+  .has-visual .text { flex-basis: 520px; }
+  .has-visual h1 { font-size: clamp(40px, 5vw, 72px); }
+</style>

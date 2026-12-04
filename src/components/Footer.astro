@@ -1,0 +1,56 @@
+---
+import { domains, industries, site } from '../lib/content';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container">
+    <div class="top">
+      <div class="intro">
+        <img src="/images/logo-white.png" alt="Screenix" width="102" height="22" />
+        <p class="muted">AI applications for commercial physical spaces. Bringing intelligence into the physical world.</p>
+      </div>
+      <nav class="cols" aria-label="Footer">
+        <div>
+          <h2>Applications</h2>
+          {domains.map((d) => <a href={`/applications/${d.slug}`}>{d.name}</a>)}
+        </div>
+        <div>
+          <h2>Industries</h2>
+          {industries.map((i) => <a href={`/industries/${i.slug}`}>{i.name}</a>)}
+          <a href="/samsung-spatial-content">Samsung spatial</a>
+        </div>
+        <div>
+          <h2>Company</h2>
+          <a href="/technology">Technology</a>
+          <a href="/work">Work</a>
+          <a href="/partners">Partners</a>
+          <a href="/about">About</a>
+        </div>
+        <div>
+          <h2>Contact</h2>
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+          <a href="/contact?reason=visit">Demo space in {site.demoSpace}</a>
+          <a href={site.linkedin} rel="noopener" target="_blank">LinkedIn</a>
+        </div>
+      </nav>
+    </div>
+    <div class="bottom">
+      <span>© {year} Screenix</span>
+      <a href="/privacy">Privacy</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer { border-top: 1px solid var(--line); padding-block: 64px 32px; font-size: 15px; }
+  .top { display: flex; flex-wrap: wrap; gap: 48px; justify-content: space-between; }
+  .intro { flex: 1 1 260px; max-width: 340px; display: grid; gap: 18px; align-content: start; }
+  .intro img { height: 20px; width: auto; }
+  .cols { flex: 2 1 560px; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 32px; }
+  .cols div { display: grid; gap: 10px; align-content: start; }
+  .cols h2 { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 500; margin-bottom: 4px; }
+  .cols a { color: var(--text-2); }
+  .cols a:hover { color: var(--accent); }
+  .bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+  .bottom a:hover { color: var(--text); }
+</style>
