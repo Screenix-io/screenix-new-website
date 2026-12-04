@@ -1,0 +1,83 @@
+---
+// Engage demo: an AI photobooth. Pick a theme, press the shutter, get transformed.
+const styles = [
+  { id: 'neon', label: 'Neon city', src: '/images/gen/style-neon.webp' },
+  { id: 'renaissance', label: 'Renaissance', src: '/images/gen/style-renaissance.webp' },
+  { id: 'astronaut', label: 'Astronaut', src: '/images/gen/style-astronaut.webp' },
+];
+---
+<div class="booth" data-booth>
+  <div class="frame">
+    <img src="/images/gen/portrait.webp" alt="Visitor at the photobooth before the transformation" class="shot is-on" data-shot="original" loading="lazy" />
+    {styles.map((s) => <img src={s.src} alt={`The same visitor transformed: ${s.label}`} class="shot" data-shot={s.id} loading="lazy" />)}
+    <div class="count" aria-live="polite" data-count></div>
+    <div class="flash" aria-hidden="true" data-flash></div>
+    <span class="tag" data-tag>Live camera</span>
+    <div class="corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="controls">
+    <div class="themes" role="radiogroup" aria-label="Choose a theme">
+      {styles.map((s, i) => (
+        <button role="radio" aria-checked={i === 0 ? 'true' : 'false'} data-theme={s.id}>{s.label}</button>
+      ))}
+    </div>
+    <button class="shutter" data-shutter aria-label="Take the photo">
+      <span></span>
+    </button>
+    <button class="reset" data-reset>Retake</button>
+  </div>
+</div>
+
+<style>
+  .booth { display: grid; gap: 18px; justify-items: center; width: 100%; }
+  .frame { position: relative; width: min(100%, 380px, calc((100vh - 330px) * 0.75)); aspect-ratio: 3 / 4; border-radius: 22px; overflow: hidden; background: #111; box-shadow: 0 40px 100px rgba(0,0,0,.5), 0 0 0 1px rgba(244,241,236,.12); }
+  .shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.04); transition: opacity .7s ease, transform 1.2s ease; }
+  .shot.is-on { opacity: 1; transform: scale(1); }
+  .count { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--font-display); font-size: 120px; font-weight: 600; color: #fff; text-shadow: 0 10px 40px rgba(0,0,0,.5); pointer-events: none; }
+  .flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+  .tag { position: absolute; left: 14px; top: 14px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; background: rgba(0,0,0,.55); padding: 6px 10px; border-radius: 999px; display: flex; gap: 6px; align-items: center; }
+  .tag::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #ff4d4d; animation: rec 1.2s infinite; }
+  @keyframes rec { 50% { opacity: .2; } }
+  .corners i { position: absolute; width: 22px; height: 22px; border: 2px solid rgba(255,255,255,.75); }
+  .corners i:nth-child(1) { left: 12px; bottom: 12px; border-right: 0; border-top: 0; }
+  .corners i:nth-child(2) { right: 12px; bottom: 12px; border-left: 0; border-top: 0; }
+  .corners i:nth-child(3) { right: 12px; top: 12px; border-left: 0; border-bottom: 0; }
+  .corners i:nth-child(4) { display: none; }
+  .controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px; }
+  .themes { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+  .themes button { border: 1px solid #4a4744; background: transparent; color: var(--text-2); border-radius: 999px; padding: 10px 16px; font-size: 14px; font-weight: 500; transition: all .2s; }
+  .themes button[aria-checked='true'] { background: var(--text); color: #111; border-color: var(--text); }
+  .shutter { width: 64px; height: 64px; border-radius: 50%; border: 3px solid var(--text); background: transparent; display: grid; place-items: center; padding: 0; transition: transform .15s; }
+  .shutter span { width: 48px; height: 48px; border-radius: 50%; background: var(--accent); transition: transform .15s; }
+  .shutter:active span { transform: scale(.85); }
+  .shutter:disabled { opacity: .5; }
+  .reset { background: none; border: 0; color: var(--muted); font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-booth]').forEach((root) => {
+    let theme = 'neon';
+    const shots = root.querySelectorAll<HTMLElement>('[data-shot]');
+    const show = (id: string) => shots.forEach((s) => s.classList.toggle('is-on', s.dataset.shot === id));
+    const count = root.querySelector<HTMLElement>('[data-count]')!;
+    const flash = root.querySelector<HTMLElement>('[data-flash]')!;
+    const tag = root.querySelector<HTMLElement>('[data-tag]')!;
+    const shutter = root.querySelector<HTMLButtonElement>('[data-shutter]')!;
+    root.querySelectorAll<HTMLButtonElement>('[data-theme]').forEach((b) => b.addEventListener('click', () => {
+      theme = b.dataset.theme!;
+      root.querySelectorAll('[data-theme]').forEach((x) => x.setAttribute('aria-checked', String(x === b)));
+      if (!root.querySelector('[data-shot="original"]')!.classList.contains('is-on')) show(theme);
+    }));
+    const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+    shutter.addEventListener('click', async () => {
+      shutter.disabled = true;
+      show('original'); tag.textContent = 'Live camera';
+      for (const n of ['3', '2', '1']) { count.textContent = n; await wait(650); }
+      count.textContent = '';
+      flash.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 700, easing: 'ease-out' });
+      show(theme); tag.textContent = 'AI generated';
+      shutter.disabled = false;
+    });
+    root.querySelector('[data-reset]')!.addEventListener('click', () => { show('original'); tag.textContent = 'Live camera'; });
+  });
+</script>

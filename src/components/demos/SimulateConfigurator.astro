@@ -1,0 +1,54 @@
+---
+// Simulate demo: a product configurator. Pick a fabric and see it in the room.
+const fabrics = [
+  { id: 'sage', label: 'Sage velvet', color: '#7f9478', src: '/images/gen/room-sage.webp' },
+  { id: 'terracotta', label: 'Terracotta velvet', color: '#a8553a', src: '/images/gen/room-terracotta.webp' },
+  { id: 'navy', label: 'Navy velvet', color: '#1f2a4d', src: '/images/gen/room-navy.webp' },
+  { id: 'oat', label: 'Oatmeal bouclé', color: '#d9cdb8', src: '/images/gen/room-oat.webp' },
+];
+---
+<div class="config" data-config>
+  <div class="room">
+    {fabrics.map((f, i) => <img src={f.src} alt={`Living room with the sofa in ${f.label.toLowerCase()}`} class:list={['view', { 'is-on': i === 0 }]} data-view={f.id} loading="lazy" />)}
+    <div class="wipe" aria-hidden="true" data-wipe></div>
+    <span class="badge" data-badge>Sage velvet · visualised in the room</span>
+  </div>
+  <div class="panel">
+    <p class="label">Fabric</p>
+    <div class="swatches" role="radiogroup" aria-label="Sofa fabric">
+      {fabrics.map((f, i) => (
+        <button role="radio" aria-checked={i === 0 ? 'true' : 'false'} aria-label={f.label} data-fabric={f.id} data-name={f.label} style={`--c:${f.color}`}></button>
+      ))}
+    </div>
+    <p class="name" data-name-out>Sage velvet</p>
+  </div>
+</div>
+
+<style>
+  .config { display: grid; gap: 16px; width: min(100%, calc((100vh - 330px) * 1.3333)); }
+  .room { position: relative; aspect-ratio: 4 / 3; border-radius: 22px; overflow: hidden; background: #ddd; box-shadow: 0 40px 100px rgba(0,0,0,.5); }
+  .view { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .6s ease; }
+  .view.is-on { opacity: 1; }
+  .wipe { position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255,255,255,.5), transparent); transform: translateX(-100%); pointer-events: none; }
+  .badge { position: absolute; left: 14px; bottom: 14px; background: rgba(17,17,17,.75); color: #fff; font-size: 13px; padding: 8px 12px; border-radius: 999px; backdrop-filter: blur(6px); }
+  .panel { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .label { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .swatches { display: flex; gap: 10px; }
+  .swatches button { width: 44px; height: 44px; border-radius: 50%; background: var(--c); border: 2px solid transparent; outline: 2px solid transparent; outline-offset: 3px; padding: 0; transition: transform .2s, outline-color .2s; box-shadow: inset 0 -6px 12px rgba(0,0,0,.2); }
+  .swatches button:hover { transform: scale(1.08); }
+  .swatches button[aria-checked='true'] { outline-color: var(--accent); }
+  .name { font-family: var(--font-display); font-size: 20px; }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-config]').forEach((root) => {
+    const wipe = root.querySelector<HTMLElement>('[data-wipe]')!;
+    root.querySelectorAll<HTMLButtonElement>('[data-fabric]').forEach((b) => b.addEventListener('click', () => {
+      root.querySelectorAll('[data-fabric]').forEach((x) => x.setAttribute('aria-checked', String(x === b)));
+      root.querySelectorAll<HTMLElement>('[data-view]').forEach((v) => v.classList.toggle('is-on', v.dataset.view === b.dataset.fabric));
+      root.querySelector('[data-name-out]')!.textContent = b.dataset.name!;
+      root.querySelector('[data-badge]')!.textContent = `${b.dataset.name} · visualised in the room`;
+      wipe.animate([{ transform: 'translateX(-100%)' }, { transform: 'translateX(100%)' }], { duration: 700, easing: 'ease-out' });
+    }));
+  });
+</script>
