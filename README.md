@@ -2,6 +2,9 @@
 
 The Screenix website. Built with [Astro](https://astro.build) as a static site, hosted on Netlify.
 
+- Staging: https://screenix-new-website.netlify.app (team-only until launch)
+- Every push to `main` is built and published automatically by Netlify.
+
 ## Editing content
 
 Text, cases and lists live in `src/content/`, separate from the design:
@@ -36,3 +39,4 @@ The contact and blueprint forms use Netlify Forms. Submissions appear in the Net
 - Case details: challenge and results per case
 - A real photo for Sense
 - Review the privacy policy text
+- Point screenix.io to Netlify
