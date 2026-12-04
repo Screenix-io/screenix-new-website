@@ -12,14 +12,14 @@ const other = industries.find((x) => x.slug !== i.slug);
 ---
 <Base title={i.title} description={i.intro}>
   <section class="wrap top">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/apps">Apps</a><span aria-hidden="true">/</span><span>{i.name}</span></nav>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/apps">Ready-made apps</a><span aria-hidden="true">/</span><span>{i.name}</span></nav>
     <div class="hero">
       <div class="copy">
         <h1 class="sec-title name" data-split>{i.title}</h1>
         <p class="lead">{i.intro}</p>
         <div class="btn-row">
           <a href="/contact?reason=demo" class="btn btn--primary">Book a demo</a>
-          <a href="#apps" class="btn btn--ghost">See the {list.length} apps</a>
+          <a href="/how-it-works" class="btn btn--ghost">How we build</a>
         </div>
       </div>
       <div class="pic"><img src={i.image} alt={i.imageAlt} style={`view-transition-name: ind-${i.slug}; object-position: ${i.imagePos}`} /></div>
@@ -42,7 +42,7 @@ const other = industries.find((x) => x.slug !== i.slug);
 
   <section id="apps" class="wrap sec" aria-labelledby="apps-t">
     <div class="sec-head row">
-      <div style="display:grid;gap:12px"><p class="kicker">Apps for {i.name.toLowerCase()}</p><h2 id="apps-t" class="sec-title">Start from a need</h2></div>
+      <div style="display:grid;gap:12px"><p class="kicker">Ready-made for {i.name.toLowerCase()}</p><h2 id="apps-t" class="sec-title">What we already built</h2></div>
       {other && <a href={`/industries/${other.slug}`} class="link">{other.name} apps</a>}
     </div>
     <Catalogue list={list} />
