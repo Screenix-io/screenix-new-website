@@ -33,7 +33,7 @@
     "title": "Built for chains",
     "text": "Central management, remote updates and rollout across many stores."
   },
-  "image": "/images/lolaliza.jpg",
-  "imageAlt": "Hyperrealistic 3D fashion model on the LolaLiza spatial display",
-  "imagePos": "center 20%"
+  "image": "/images/gen/retail.webp",
+  "imageAlt": "A spatial display in a fashion store, shoppers stop to look",
+  "imagePos": "center"
 }
