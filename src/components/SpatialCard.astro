@@ -1,0 +1,41 @@
+---
+// A layered "glasses-free 3D" card that tilts with the pointer (or the phone).
+---
+<div class="wrap" data-spatial data-cursor="Tilt me">
+  <div class="depth" data-depth>
+    <img class="d bg" src="/images/gen/spatial-bg.webp" alt="" aria-hidden="true" style="--z: -60px" />
+    <img class="d model" src="/images/gen/spatial-model.webp" alt="Fashion model appearing in 3D on a spatial display" style="--z: 70px" />
+    <img class="d fx" src="/images/gen/spatial-fx.webp" alt="" aria-hidden="true" style="--z: 140px" />
+    <div class="glare" aria-hidden="true" data-glare></div>
+    <div class="bezel" aria-hidden="true"></div>
+  </div>
+  <p class="caption">Interactive preview · move your pointer or tilt your phone</p>
+</div>
+
+<style>
+  .wrap { display: grid; gap: 14px; justify-items: center; perspective: 1200px; }
+  .depth { position: relative; width: min(290px, 66vw, calc((100cqh - 170px) * .6667)); aspect-ratio: 2 / 3; transform-style: preserve-3d; border-radius: 16px; will-change: transform; }
+  .d { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: translateZ(var(--z)); border-radius: 16px; }
+  .model { object-fit: contain; object-position: center bottom; inset: 6% 8% 0; width: 84%; height: 94%; filter: drop-shadow(0 30px 40px rgba(0,0,0,.45)); border-radius: 0; }
+  .fx { border-radius: 0; pointer-events: none; }
+  .glare { position: absolute; inset: 0; border-radius: 16px; transform: translateZ(160px); background: radial-gradient(circle at var(--gx, 30%) var(--gy, 20%), rgba(255,255,255,.22), transparent 45%); pointer-events: none; mix-blend-mode: soft-light; }
+  .bezel { position: absolute; inset: -12px; border-radius: 22px; border: 12px solid #0d0d0f; box-shadow: 0 50px 100px rgba(0,0,0,.7), 0 0 0 1px rgba(244,241,236,.1), 0 0 80px rgba(245,165,36,.18); pointer-events: none; }
+  .caption { font-size: 12.5px; color: var(--muted); }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  document.querySelectorAll<HTMLElement>('[data-spatial]').forEach((root) => {
+    const card = root.querySelector<HTMLElement>('[data-depth]')!;
+    const glare = root.querySelector<HTMLElement>('[data-glare]')!;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const area = root.closest<HTMLElement>('.stage') ?? root;
+    const rx = gsap.quickTo(card, 'rotationX', { duration: 0.8, ease: 'power3' });
+    const ry = gsap.quickTo(card, 'rotationY', { duration: 0.8, ease: 'power3' });
+    const tilt = (nx: number, ny: number) => { ry(nx * 22); rx(-ny * 16); glare.style.setProperty('--gx', 50 + nx * 50 + '%'); glare.style.setProperty('--gy', 50 + ny * 50 + '%'); };
+    area.addEventListener('pointermove', (e) => { const r = card.getBoundingClientRect(); tilt(Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / r.width)), Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / r.height))); });
+    area.addEventListener('pointerleave', () => tilt(0, 0));
+    window.addEventListener('deviceorientation', (e) => { if (e.gamma == null || e.beta == null) return; tilt(Math.max(-1, Math.min(1, e.gamma / 30)), Math.max(-1, Math.min(1, (e.beta - 45) / 30))); });
+    gsap.to(card, { rotationY: 9, duration: 2.6, yoyo: true, repeat: 1, ease: 'sine.inOut' });
+  });
+</script>

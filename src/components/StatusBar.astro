@@ -1,0 +1,29 @@
+---
+// Slim status bar at the bottom of every screen (the hub's footer).
+// Below the hub breakpoint it becomes a regular footer.
+import { site } from '../lib/content';
+const year = new Date().getFullYear();
+---
+<footer class="statusbar">
+  <a href="/contact?reason=visit" class="live"><i aria-hidden="true"></i>Demo space in {site.demoSpace} · Plan a visit</a>
+  <nav class="links" aria-label="Footer">
+    <a href={`mailto:${site.email}`}>{site.email}</a>
+    <a href={site.linkedin} rel="noopener" target="_blank">LinkedIn</a>
+    <a href="/blueprint">AI Blueprint</a>
+    <a href="/privacy">Privacy</a>
+    <span>© {year} Screenix</span>
+  </nav>
+</footer>
+
+<style>
+  .statusbar { view-transition-name: statusbar; display: flex; justify-content: space-between; align-items: center; gap: 12px 24px; flex-wrap: wrap; padding: 0 calc(var(--pad) + 6px); min-height: 38px; font-size: 12.5px; color: var(--muted); }
+  .live { display: inline-flex; align-items: center; gap: 8px; }
+  .live:hover, .links a:hover { color: var(--text); }
+  .live i { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 0 0 rgba(74,222,128,.5); animation: ping 2.4s infinite; }
+  @keyframes ping { 70% { box-shadow: 0 0 0 7px rgba(74,222,128,0); } 100% { box-shadow: 0 0 0 0 rgba(74,222,128,0); } }
+  .links { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+  @media (max-width: 1023px), (max-height: 599px) {
+    .statusbar { padding: 28px var(--gutter) 36px; border-top: 1px solid var(--line); margin-top: 24px; font-size: 14px; flex-direction: column; align-items: flex-start; }
+    .links { gap: 10px 18px; }
+  }
+</style>
