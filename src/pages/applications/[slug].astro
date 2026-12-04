@@ -1,138 +1,111 @@
 ---
 import Base from '../../layouts/Base.astro';
-import PageHero from '../../components/PageHero.astro';
-import DeliverySteps from '../../components/DeliverySteps.astro';
-import CtaBand from '../../components/CtaBand.astro';
+import Screen from '../../components/Screen.astro';
 import EngageBooth from '../../components/demos/EngageBooth.astro';
 import SimulateConfigurator from '../../components/demos/SimulateConfigurator.astro';
 import AssistChat from '../../components/demos/AssistChat.astro';
 import SenseHeatmap from '../../components/demos/SenseHeatmap.astro';
-import { domains, domainBySlug, cases, type Domain } from '../../lib/content';
+import { domains, cases, type Domain } from '../../lib/content';
 
 export function getStaticPaths() {
   return domains.map((d) => ({ params: { slug: d.slug }, props: { domain: d } }));
 }
 const { domain: d } = Astro.props as { domain: Domain };
-const related = d.related.map(domainBySlug);
 const work = cases.filter((c) => c.domains.includes(d.slug));
+const steps = [
+  ['Configure', 'Set up for your products, content and goals.'],
+  ['Brand', 'Your identity, tone and languages throughout.'],
+  ['Deploy', 'Installed on site, with your hardware or ours.'],
+  ['Support', 'Monitoring, remote updates, long-term service.'],
+];
+const tabs = [
+  { id: 'overview', label: 'Overview' },
+  { id: 'build', label: 'Examples' },
+  { id: 'outcomes', label: 'Outcomes' },
+  { id: 'delivery', label: 'Delivery' },
+  ...(work.length ? [{ id: 'work', label: 'Cases' }] : []),
+];
+const switcher = domains.map((x) => ({ href: `/applications/${x.slug}`, label: x.name, current: x.slug === d.slug }));
+const bg = d.image ?? '/images/gen/store-top.webp';
 ---
 <Base title={d.seoTitle} description={d.intro}>
-  <PageHero eyebrow={`${d.num} · Applications`} title={`${d.name}. ${d.tagline}`} intro={d.intro} image={d.image} imageAlt={d.imageAlt} imagePos={d.imagePos} sense={!d.image}>
-    <div class="btn-row" style="margin-top:8px">
-      <a href="/contact?reason=demo" class="btn btn--primary">Book a demo</a>
-      <a href="#what-we-build" class="btn btn--ghost">What we build</a>
-    </div>
-  </PageHero>
+  <Screen title={`${d.name}. ${d.tagline}`} lead={d.intro} tabs={tabs} switcher={switcher} stageClass="demo-stage" wide>
+    <section id="p-overview" role="tabpanel" aria-labelledby="t-overview" class="panel">
+      <p class="body">{d.whatItIs}</p>
+      {d.note && <div class="note"><strong>{d.note.title}</strong><span>{d.note.text}</span></div>}
+    </section>
 
-  <section class="container section section--tight-top split">
-    <div class="reveal">
-      <p class="eyebrow">What it is</p>
-      <h2 class="display h2" style="margin-top:14px">{d.name} applications</h2>
-    </div>
-    <p class="lead reveal">{d.whatItIs}</p>
-  </section>
+    <section id="p-build" role="tabpanel" aria-labelledby="t-build" class="panel">
+      <ol class="numbered">{d.examples.map((e, i) => <li><span>{String(i + 1).padStart(2, '0')}</span>{e}</li>)}</ol>
+      {d.buildingBlocks && <ul class="chips" style="margin-top:16px">{d.buildingBlocks.map((b) => <li class="chip">{b}</li>)}</ul>}
+    </section>
 
-  <section class="try">
-    <div class="container try-grid">
-      <div class="reveal">
-        <p class="kicker">Try it</p>
-        <h2 class="display h2" style="margin-top:16px">{d.name}, in your browser.</h2>
-        <p class="body" style="margin-top:16px;max-width:420px">A small taste of what a {d.name} application does on site. The real thing runs on your screens, with your products, brand and data.</p>
+    <section id="p-outcomes" role="tabpanel" aria-labelledby="t-outcomes" class="panel">
+      <div class="cols">
+        <div><p class="label">What it helps you achieve</p><ul class="ticks" style="margin-top:12px">{d.outcomes.map((o) => <li>{o}</li>)}</ul></div>
+        <div><p class="label">Where it runs</p><p class="body" style="margin-top:12px">{d.where}</p></div>
       </div>
-      <div class="try-demo">
+    </section>
+
+    <section id="p-delivery" role="tabpanel" aria-labelledby="t-delivery" class="panel">
+      <p class="body">Configured, not reinvented. Every application is built on our reusable engines.</p>
+      <ol class="steps">{steps.map(([t, x], i) => <li><span>{String(i + 1).padStart(2, '0')}</span><strong>{t}</strong><em>{x}</em></li>)}</ol>
+    </section>
+
+    {work.length > 0 && (
+      <section id="p-work" role="tabpanel" aria-labelledby="t-work" class="panel">
+        <div class="cases">
+          {work.map((c) => (
+            <a href={`/work#${c.slug}`} class="mini">
+              <img src={c.image} alt={c.imageAlt} loading="lazy" />
+              <span><em>{c.sector}</em><strong>{c.title}</strong></span>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <Fragment slot="actions">
+      <a href="/contact?reason=demo" class="btn btn--primary">Book a demo</a>
+      <a href="/contact?reason=visit" class="btn btn--ghost">Try it in Leuven</a>
+    </Fragment>
+
+    <Fragment slot="stage">
+      <img class="bg" src={bg} alt="" style={`view-transition-name: app-${d.slug}`} />
+      <div class="veil"></div>
+      <p class="try kicker">Try it · live demo</p>
+      <div class="demo">
         {d.slug === 'engage' && <EngageBooth />}
         {d.slug === 'simulate' && <SimulateConfigurator />}
         {d.slug === 'assist' && <AssistChat />}
         {d.slug === 'sense' && <SenseHeatmap />}
       </div>
-    </div>
-  </section>
-
-  <section id="what-we-build" class="container section section--tight-top">
-    <div class="section-head reveal">
-      <div>
-        <p class="eyebrow">Example applications</p>
-        <h2 class="display h2" style="margin-top:14px">What we build</h2>
-      </div>
-    </div>
-    <ul class="build reveal">
-      {d.examples.map((e, i) => (
-        <li><span class="n">{String(i + 1).padStart(2, '0')}</span><span>{e}</span></li>
-      ))}
-    </ul>
-    {d.buildingBlocks && (
-      <div class="blocks reveal">
-        <p class="eyebrow">Building blocks</p>
-        <ul>{d.buildingBlocks.map((b) => <li class="chip">{b}</li>)}</ul>
-      </div>
-    )}
-    {d.note && (
-      <div class="note reveal">
-        <h3>{d.note.title}</h3>
-        <p class="body">{d.note.text}</p>
-      </div>
-    )}
-  </section>
-
-  <section class="container section section--tight-top grid-2">
-    <div class="card reveal">
-      <p class="eyebrow">What it helps you achieve</p>
-      <ul class="tick-list" style="margin-top:24px">{d.outcomes.map((o) => <li>{o}</li>)}</ul>
-    </div>
-    <div class="card reveal">
-      <p class="eyebrow">Where it runs</p>
-      <p class="lead" style="margin-top:24px">{d.where}</p>
-    </div>
-  </section>
-
-  {work.length > 0 && (
-    <section class="container section section--tight-top">
-      <div class="section-head reveal"><h2 class="display h2">{d.name} in real spaces</h2><a href="/work" class="link-underline">All work</a></div>
-      <div class="grid-3">
-        {work.map((c) => (
-          <a href={`/work#${c.slug}`} class="case reveal">
-            <div class="media" style="height:280px"><img src={c.image} alt={c.imageAlt} loading="lazy" /></div>
-            <p class="eyebrow" style="color:var(--muted);margin-top:16px">{c.sector}</p>
-            <h3 class="display" style="font-size:24px;margin-top:6px">{c.title}</h3>
-          </a>
-        ))}
-      </div>
-    </section>
-  )}
-
-  <DeliverySteps />
-
-  <section class="container section section--tight-top">
-    <div class="section-head reveal"><div><p class="eyebrow">Related domains</p><h2 class="display h2" style="margin-top:14px">Often combined with</h2></div></div>
-    <div class="grid-2">
-      {related.map((r) => (
-        <a href={`/applications/${r.slug}`} class="card related reveal">
-          <p class="eyebrow">{r.num} {r.name}</p>
-          <h3 class="display h3" style="margin-top:12px">{r.tagline}</h3>
-          <p class="body" style="margin-top:10px">{r.summary}</p>
-          <span class="link-underline" style="display:inline-block;margin-top:20px">Explore {r.name}</span>
-        </a>
-      ))}
-    </div>
-  </section>
-
-  <CtaBand title={`See ${d.name} in action`} text="Book a demo, or visit our demo space in Leuven to try the applications yourself." />
+    </Fragment>
+  </Screen>
 </Base>
 
 <style>
-  .try { padding-block: var(--section); background: radial-gradient(ellipse 60% 60% at 75% 50%, rgba(245,165,36,.1), transparent 70%); }
-  .try-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
-  .try-demo { display: grid; place-items: center; }
-  @media (max-width: 900px) { .try-grid { grid-template-columns: 1fr; } }
-  .build { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); border-top: 1px solid var(--line); }
-  .build li { display: flex; gap: 18px; align-items: baseline; padding: 22px 20px 22px 0; border-bottom: 1px solid var(--line); font-family: var(--font-display); font-size: 22px; font-weight: 500; letter-spacing: -0.01em; }
-  .build .n { font-size: 13px; color: var(--accent); font-family: var(--font-body); letter-spacing: .1em; }
-  .blocks { margin-top: 40px; display: grid; gap: 16px; }
-  .blocks ul { display: flex; flex-wrap: wrap; gap: 8px; }
-  .note { margin-top: 40px; padding: 28px 32px; border-radius: var(--radius); background: linear-gradient(90deg, rgba(245,165,36,.12), rgba(245,165,36,0)); border: 1px solid rgba(245,165,36,.25); max-width: 820px; }
-  .note h3 { font-size: 20px; margin-bottom: 8px; }
-  .related { transition: background-color .2s; }
-  .related:hover { background: #1c1b1e; }
-  .case:hover img { transform: scale(1.04); }
-  .case img { transition: transform .8s ease; }
+  .note { margin-top: 18px; display: grid; gap: 4px; padding: 14px 16px; border-radius: 14px; background: linear-gradient(90deg, rgba(245,165,36,.12), rgba(245,165,36,0)); border: 1px solid rgba(245,165,36,.22); font-size: 14px; color: var(--text-3); }
+  .note strong { color: var(--text); font-weight: 600; }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; }
+  .steps { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+  .steps li { display: grid; gap: 3px; padding: 14px; border: 1px solid var(--line); border-radius: 14px; }
+  .steps span { font-size: 11px; color: var(--accent); letter-spacing: .1em; }
+  .steps strong { font-family: var(--font-display); font-size: 17px; font-weight: 600; }
+  .steps em { font-style: normal; font-size: 13.5px; color: var(--muted); line-height: 1.4; }
+  .cases { display: grid; gap: 10px; }
+  .mini { display: flex; gap: 14px; align-items: center; padding: 8px; border: 1px solid var(--line); border-radius: 14px; transition: border-color .2s; }
+  .mini:hover { border-color: var(--line-2); }
+  .mini img { width: 96px; height: 64px; object-fit: cover; border-radius: 9px; }
+  .mini span { display: grid; gap: 2px; }
+  .mini em { font-style: normal; font-size: 12px; color: var(--muted); }
+  .mini strong { font-family: var(--font-display); font-size: 17px; font-weight: 600; }
+
+  .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(2px) saturate(.8); transform: scale(1.04); }
+  .veil { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 70% at 50% 55%, rgba(11,11,12,.55), rgba(11,11,12,.88)); }
+  .try { position: absolute; left: 18px; top: 16px; z-index: 2; }
+  .demo { position: relative; z-index: 1; display: grid; place-items: center; padding: 56px 16px 24px; }
+  @media (min-width: 1024px) and (min-height: 600px) {
+    .demo { position: absolute; inset: 0; padding: 52px 24px 20px; }
+  }
 </style>
