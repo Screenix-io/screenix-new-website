@@ -1,46 +1,47 @@
 ---
 import Base from '../layouts/Base.astro';
-import PageHero from '../components/PageHero.astro';
-import CtaBand from '../components/CtaBand.astro';
+import Screen from '../components/Screen.astro';
 const who = ['AV integrators', 'Digital signage integrators', 'Corporate IT and workplace technology partners', 'Retail technology integrators', 'Experience and store design agencies', 'Hardware manufacturers'];
 const get = ['A catalogue of ready-to-deploy applications', 'Demos and sales support', 'Technical documentation and training', 'Specialist support on complex projects', 'Recurring revenue on software and services'];
+const tabs = [
+  { id: 'model', label: 'The model' },
+  { id: 'who', label: 'Who we work with' },
+  { id: 'get', label: 'What partners get' },
+];
 ---
-<Base title="Partner with Screenix" description="Screenix works with integrators and technology partners across Europe.">
-  <PageHero eyebrow="Partners" title="Partner with Screenix" intro="Screenix works with integrators and technology partners across Europe. You bring the hardware, the installation and the local client relationship. We bring AI applications, reusable engines and specialist technical support.">
-    <a href="/contact?reason=partnership" class="btn btn--primary" style="margin-top:8px">Become a partner</a>
-  </PageHero>
-
-  <section class="container section section--tight-top">
-    <div class="model reveal">
-      <div class="side">
-        <p class="eyebrow">You bring</p>
-        <ul class="tick-list"><li>Hardware</li><li>Installation</li><li>The local client relationship</li></ul>
+<Base title="Partner with Screenix" description="Screenix works with integrators and technology partners across Europe." fit>
+  <Screen eyebrow="For integrators" title="You bring the hardware. We bring the intelligence." lead="Screenix works with integrators and technology partners across Europe. Our partner programme is being expanded." tabs={tabs}>
+    <section id="p-model" role="tabpanel" aria-labelledby="t-model" class="panel">
+      <div class="model">
+        <div><p class="label">You bring</p><ul class="ticks"><li>Hardware</li><li>Installation</li><li>The local client relationship</li></ul></div>
+        <span class="plus" aria-hidden="true">+</span>
+        <div><p class="label">We bring</p><ul class="ticks"><li>AI applications</li><li>Reusable engines</li><li>Specialist technical support</li></ul></div>
       </div>
-      <div class="plus" aria-hidden="true">+</div>
-      <div class="side">
-        <p class="eyebrow">We bring</p>
-        <ul class="tick-list"><li>AI applications</li><li>Reusable engines</li><li>Specialist technical support</li></ul>
-      </div>
-    </div>
-  </section>
+    </section>
+    <section id="p-who" role="tabpanel" aria-labelledby="t-who" class="panel">
+      <ul class="ticks">{who.map((w) => <li>{w}</li>)}</ul>
+    </section>
+    <section id="p-get" role="tabpanel" aria-labelledby="t-get" class="panel">
+      <ul class="ticks">{get.map((g) => <li>{g}</li>)}</ul>
+    </section>
 
-  <section class="container section section--tight-top grid-2">
-    <div class="card reveal">
-      <h2 class="display h3">Who we work with</h2>
-      <ul class="tick-list" style="margin-top:22px">{who.map((w) => <li>{w}</li>)}</ul>
-    </div>
-    <div class="card reveal">
-      <h2 class="display h3">What partners get</h2>
-      <ul class="tick-list" style="margin-top:22px">{get.map((g) => <li>{g}</li>)}</ul>
-    </div>
-  </section>
+    <Fragment slot="actions">
+      <a href="/contact?reason=partnership" class="btn btn--primary">Become a partner</a>
+      <a href="/how-it-works" class="btn btn--ghost">How it works</a>
+    </Fragment>
 
-  <CtaBand title="Our partner programme is being expanded." text="Get in touch to discuss collaboration." blueprint={false} />
+    <Fragment slot="stage">
+      <img class="pic" src="/images/gen/partners.webp" alt="Technicians installing LED modules on a large LED wall in a store" style="view-transition-name: partners-media" />
+      <div class="badge"><span class="label">On site</span><strong>LED walls, spatial displays, kiosks, sensors</strong></div>
+    </Fragment>
+  </Screen>
 </Base>
 
 <style>
-  .model { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; }
-  .side { flex: 1 1 320px; border: 1px solid var(--line); border-radius: var(--radius); padding: 36px; display: grid; gap: 20px; }
-  .side:last-child { border-color: rgba(245,165,36,.4); background: linear-gradient(135deg, rgba(245,165,36,.12), rgba(245,165,36,0)); }
-  .plus { font-family: var(--font-display); font-size: 56px; color: var(--accent); flex: 0 0 auto; }
+  .model { display: grid; grid-template-columns: 1fr auto 1fr; gap: 18px; align-items: start; }
+  .model .label { margin-bottom: 12px; }
+  .plus { font-family: var(--font-display); font-size: 34px; color: var(--accent); line-height: 1; padding-top: 18px; }
+  .pic { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 35% center; }
+  .badge { position: absolute; left: 16px; bottom: 16px; display: grid; gap: 4px; padding: 12px 16px; border-radius: 14px; background: rgba(11,11,12,.7); border: 1px solid rgba(244,241,236,.14); backdrop-filter: blur(10px); font-size: 14px; }
+  .badge strong { font-weight: 600; }
 </style>

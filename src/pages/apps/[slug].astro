@@ -1,0 +1,200 @@
+---
+import Base from '../../layouts/Base.astro';
+import AppCard from '../../components/AppCard.astro';
+import EngageBooth from '../../components/demos/EngageBooth.astro';
+import SimulateConfigurator from '../../components/demos/SimulateConfigurator.astro';
+import AssistChat from '../../components/demos/AssistChat.astro';
+import SenseHeatmap from '../../components/demos/SenseHeatmap.astro';
+import SpatialCard from '../../components/SpatialCard.astro';
+import AnalyticsMockup from '../../components/AnalyticsMockup.astro';
+import { apps, appBySlug, needBySlug, industries, caseBySlug, type App } from '../../lib/content';
+
+export function getStaticPaths() {
+  return apps.map((a) => ({ params: { slug: a.slug }, props: { app: a } }));
+}
+const { app: a } = Astro.props as { app: App };
+const need = needBySlug(a.need);
+const sectorList = industries.filter((i) => a.sectors.includes(i.slug));
+const work = a.case ? caseBySlug(a.case) : undefined;
+const related = a.related.map(appBySlug);
+const demoHint: Record<string, string> = {
+  booth: 'Pick a theme and press the shutter.',
+  configurator: 'Change the fabric and see the room update.',
+  assist: 'Ask a question, the way a visitor would.',
+  sense: 'Hover the zones to see what visitors do.',
+  spatial: 'Move your pointer, or tilt your phone.',
+  dashboard: 'A mockup of the analytics, with illustrative data.',
+};
+---
+<Base title={`${a.name}: AI app for physical spaces`} description={a.oneLiner}>
+  <section class="wrap top">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/apps">Ready-made apps</a><span aria-hidden="true">/</span><a href={`/apps?need=${a.need}`}>{need.label}</a></nav>
+    <div class="hero">
+      <div class="copy">
+        <h1 class="sec-title name" data-split>{a.name}</h1>
+        <p class="lead">{a.oneLiner}</p>
+        <div class="btn-row">
+          <a href={`/contact?reason=demo&app=${a.slug}`} class="btn btn--primary">Book a demo</a>
+          {a.demo && <a href="#try" class="btn btn--ghost">Try it here</a>}
+        </div>
+        {sectorList.length > 0 && (
+          <p class="fits"><span class="label">Fits</span>{sectorList.map((s) => <a href={`/industries/${s.slug}`} class="chip">{s.name}</a>)}</p>
+        )}
+      </div>
+      <div class="pic"><img src={a.image} alt={a.imageAlt} style={`view-transition-name: app-${a.slug}`} /></div>
+    </div>
+  </section>
+
+  <section class="wrap sec strip-sec" aria-label="Why it matters">
+    <div class="strip">
+      <div><span class="label">The visitor</span><p>{a.visitor}</p></div>
+      <div><span class="label">The challenge</span><p>{a.challenge}</p></div>
+      <div class="hi"><span class="label">Potential value</span><p>{a.potential}</p></div>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="how-t">
+    <div class="sec-head"><p class="kicker">How it works</p><h2 id="how-t" class="sec-title">Three steps for the visitor.</h2></div>
+    <ol class="how">
+      {a.how.map((h, i) => <li><span>{String(i + 1).padStart(2, '0')}</span><strong>{h}</strong></li>)}
+    </ol>
+  </section>
+
+  {a.demo && (
+    <section id="try" class="wrap sec" aria-labelledby="try-t">
+      <div class="sec-head row">
+        <div style="display:grid;gap:12px"><p class="kicker">Try it</p><h2 id="try-t" class="sec-title">{a.demo === 'dashboard' ? 'What you see.' : 'A live preview.'}</h2></div>
+        <p class="hint">{demoHint[a.demo]}</p>
+      </div>
+      <div class:list={['stage', `stage--${a.demo}`]}>
+        {a.demo !== 'dashboard' && <img class="bg" src={a.demo === 'sense' ? '/images/gen/store-top.webp' : a.image} alt="" aria-hidden="true" />}
+        <div class="demo">
+          {a.demo === 'booth' && <EngageBooth />}
+          {a.demo === 'configurator' && <SimulateConfigurator />}
+          {a.demo === 'assist' && <AssistChat />}
+          {a.demo === 'sense' && <SenseHeatmap />}
+          {a.demo === 'spatial' && <SpatialCard />}
+          {a.demo === 'dashboard' && <AnalyticsMockup />}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="wrap sec" aria-label="What you learn and what you need">
+    <div class="pair">
+      <div class="card"><span class="label">What you learn</span><p>{a.learn}</p></div>
+      <div class="card"><span class="label">What you need</span><p>{a.youNeed}</p><p class="small">We work with hardware partners or provide our own solution. Always built with privacy in mind.</p></div>
+    </div>
+    {a.more && <p class="more"><a href={a.more.href} class="link">{a.more.label}</a></p>}
+  </section>
+
+  {work && (
+    <section class="wrap sec" aria-labelledby="case-t">
+      <div class="sec-head"><p class="kicker">In a real space</p><h2 id="case-t" class="sec-title">{work.title}</h2></div>
+      <a href={`/work#${work.slug}`} class="case">
+        <div class="cimg">{work.image ? <img src={work.image} alt={work.imageAlt} loading="lazy" /> : <div class="none" aria-hidden="true">{work.client}</div>}{work.imageNote && <span class="imgnote">{work.imageNote}</span>}</div>
+        <div class="ctxt">
+          <span class="label">{work.client} · {work.sector}</span>
+          <p>{work.summary}</p>
+          {work.quote && <blockquote>“{work.quote.text}”<cite>{work.quote.by}</cite></blockquote>}
+          <span class="link">Read the case</span>
+        </div>
+      </a>
+    </section>
+  )}
+
+  <section class="wrap sec" aria-labelledby="rel-t">
+    <div class="sec-head row"><h2 id="rel-t" class="sec-title">Often combined with</h2><a href="/apps" class="link">All apps</a></div>
+    <div class="rel">
+      {related.map((r, i) => <AppCard app={r} i={i} />)}
+      <a href={`/apps?need=${a.need}`} class="more-need">
+        <span class="label">{need.label}</span>
+        <strong>{apps.filter((x) => x.need === a.need).length} apps that {need.label.toLowerCase()}</strong>
+        <span>{need.text}</span>
+        <span class="link">See them</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="cta">
+      <h2 class="sec-title">Use it as it is, or build on it.</h2>
+      <p class="lead">Every ready-made app can be the starting point for something built for your customer journey.</p>
+      <div class="btn-row">
+        <a href={`/contact?reason=demo&app=${a.slug}`} class="btn btn--primary">Book a demo</a>
+        <a href="/how-it-works" class="btn btn--ghost">How we build</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .top { padding-top: clamp(24px, 4vw, 44px); }
+  .crumbs { display: flex; gap: 10px; font-size: 13.5px; color: var(--muted); margin-bottom: 20px; }
+  .crumbs a:hover { color: var(--text); }
+  .hero { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(28px, 4vw, 64px); align-items: center; }
+  .copy { display: grid; gap: 18px; justify-items: start; }
+  .name { font-size: clamp(36px, 4.4vw, 64px); }
+  .lead { max-width: 40ch; }
+  .fits { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 4px; }
+  .fits .label { margin-right: 4px; }
+  .fits .chip:hover { border-color: #55525a; color: var(--text); }
+  .pic { aspect-ratio: 4 / 3; border-radius: 22px; overflow: hidden; border: 1px solid var(--line); background: #0e0e10; }
+  .pic img { width: 100%; height: 100%; object-fit: cover; }
+
+  .strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  .strip > div { padding: clamp(20px, 2.4vw, 30px); display: grid; gap: 10px; align-content: start; }
+  .strip > div + div { border-left: 1px solid var(--line); }
+  .strip p { font-family: var(--font-display); font-size: clamp(17px, 1.5vw, 21px); line-height: 1.35; letter-spacing: -0.01em; }
+  .strip .hi { background: rgba(245,165,36,.06); }
+  .strip .hi .label { color: var(--accent); }
+
+  .how { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; counter-reset: s; }
+  .how li { display: grid; gap: 10px; padding: 22px; border-radius: var(--radius); border: 1px solid var(--line); position: relative; }
+  .how li:not(:last-child)::after { content: ''; position: absolute; right: -13px; top: 50%; width: 10px; height: 10px; border-top: 1.5px solid var(--line-2); border-right: 1.5px solid var(--line-2); transform: translateY(-50%) rotate(45deg); }
+  .how span { font-size: 12px; letter-spacing: .14em; color: var(--accent); }
+  .how strong { font-family: var(--font-display); font-size: 20px; font-weight: 600; letter-spacing: -0.015em; }
+
+  .hint { color: var(--muted); font-size: 15px; }
+  .stage { position: relative; overflow: hidden; isolation: isolate; border-radius: 22px; border: 1px solid var(--line); background: #0d0d0f; container-type: size; height: clamp(560px, 76vh, 760px); }
+  .stage .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(3px) saturate(.75); transform: scale(1.05); z-index: -2; }
+  .stage::before { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse 70% 70% at 50% 55%, rgba(11,11,12,.55), rgba(11,11,12,.9)); }
+  .stage--dashboard { background: #1a1918; }
+  .stage--dashboard::before { display: none; }
+  .demo { position: absolute; inset: 0; display: grid; place-items: center; padding: 28px; }
+  .stage--dashboard .demo { padding: clamp(16px, 3vw, 40px); }
+
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .pair .card { display: grid; gap: 10px; align-content: start; }
+  .pair p { font-size: 17px; line-height: 1.5; color: var(--text-2); }
+  .pair .small { font-size: 14px; color: var(--muted); }
+  .more { margin-top: 18px; }
+
+  .case { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-radius: var(--radius); border: 1px solid var(--line); overflow: hidden; background: var(--surface); transition: border-color .25s; }
+  .case:hover { border-color: #3d3a36; }
+  .cimg { position: relative; }
+  .case img, .case .none { width: 100%; height: 100%; min-height: 300px; object-fit: cover; display: block; }
+  .none { display: grid; place-items: center; font-family: var(--font-display); font-size: 36px; font-weight: 600; color: var(--text-2); background: radial-gradient(circle at 30% 30%, rgba(245,165,36,.18), transparent 60%), #121113; }
+  .ctxt { padding: clamp(22px, 3vw, 40px); display: grid; gap: 12px; align-content: center; justify-items: start; }
+  .ctxt .label { color: var(--accent); }
+  .ctxt p { color: var(--text-2); font-size: 16px; line-height: 1.55; }
+  blockquote { font-family: var(--font-display); font-size: 20px; line-height: 1.35; }
+  cite { display: block; margin-top: 8px; font-style: normal; font-family: var(--font-body); font-size: 13px; color: var(--muted); }
+
+  .rel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .more-need { display: grid; align-content: center; justify-items: start; gap: 10px; padding: clamp(22px, 2.6vw, 32px); border-radius: var(--radius); border: 1px solid var(--line); background: radial-gradient(ellipse 80% 100% at 100% 0%, rgba(245,165,36,.1), transparent 60%), var(--surface); transition: border-color .25s; }
+  .more-need:hover { border-color: #3d3a36; }
+  .more-need .label { color: var(--accent); }
+  .more-need strong { font-family: var(--font-display); font-size: 21px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.2; }
+  .more-need > span:not(.label):not(.link) { color: var(--text-3); font-size: 14.5px; line-height: 1.5; }
+  .cta { display: grid; gap: 22px; justify-items: start; padding: clamp(32px, 5vw, 64px); border-radius: 22px; border: 1px solid var(--line); background: radial-gradient(ellipse 60% 120% at 100% 0%, rgba(245,165,36,.14), transparent 60%), var(--surface); }
+
+  @media (max-width: 900px) {
+    .hero, .pair, .case { grid-template-columns: 1fr; }
+    .strip, .how, .rel { grid-template-columns: 1fr; }
+    .strip > div + div { border-left: 0; border-top: 1px solid var(--line); }
+    .how li:not(:last-child)::after { display: none; }
+    .stage { height: 640px; }
+    .demo { padding: 16px; }
+  }
+</style>

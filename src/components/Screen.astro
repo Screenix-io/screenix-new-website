@@ -1,0 +1,68 @@
+---
+// One-screen page template for the hub. Left: title, tabs and short panels.
+// Right: a stage (live demo, image or visual). On desktop the whole thing
+// fits the viewport; on small screens it stacks: head, stage, tabs, panels.
+interface Tab { id: string; label: string }
+interface Pill { href: string; label: string; current?: boolean }
+interface Props {
+  eyebrow?: string;
+  title: string;
+  lead?: string;
+  tabs?: Tab[];
+  switcher?: Pill[];
+  stageClass?: string;
+  wide?: boolean; // gives the stage more room
+}
+const { eyebrow, title, lead, tabs = [], switcher, stageClass = '', wide = false } = Astro.props;
+---
+<div class:list={['screen', { 'screen--wide': wide }]}>
+  <div class="info">
+    {switcher && (
+      <nav class="switcher sw enter" style="--i:0" aria-label="Related pages">
+        {switcher.map((p) => <a href={p.href} aria-current={p.current ? 'page' : undefined}>{p.label}</a>)}
+      </nav>
+    )}
+    <header class="head">
+      {eyebrow && <p class="kicker enter" style="--i:1">{eyebrow}</p>}
+      <h1 class="display title" data-split>{title}</h1>
+      {lead && <p class="lead enter" style="--i:2">{lead}</p>}
+    </header>
+    {tabs.length > 0 && (
+      <div class="tabs enter" style="--i:3" role="tablist" aria-label={`${title}: sections`} data-tabs>
+        {tabs.map((t, i) => (
+          <button role="tab" id={`t-${t.id}`} aria-controls={`p-${t.id}`} data-tab={t.id} aria-selected={i === 0 ? 'true' : 'false'}>{t.label}</button>
+        ))}
+      </div>
+    )}
+    <div class="panels enter" style="--i:4">
+      <slot />
+    </div>
+    {Astro.slots.has('actions') && <div class="actions enter" style="--i:5"><slot name="actions" /></div>}
+  </div>
+  <div class:list={['stage', 'enter', stageClass]} style="--i:2">
+    <slot name="stage" />
+  </div>
+</div>
+
+<style>
+  .screen { display: flex; flex-direction: column; gap: var(--gap); }
+  .info { display: contents; }
+  .sw { order: 1; padding-top: 18px; }
+  .head { order: 2; display: grid; gap: 12px; padding-top: 8px; }
+  .head .title { max-width: 16ch; }
+  .head .lead { max-width: 52ch; }
+  .stage { order: 3; position: relative; border-radius: var(--radius); overflow: hidden; background: var(--surface); border: 1px solid var(--line); min-height: min(68vh, 520px); }
+  .tabs { order: 4; }
+  .panels { order: 5; }
+  .actions { order: 6; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding-bottom: 8px; }
+
+  @media (min-width: 1024px) and (min-height: 600px) {
+    .screen { height: 100%; display: grid; grid-template-columns: minmax(380px, .8fr) minmax(0, 1.2fr); }
+    .screen--wide { grid-template-columns: minmax(420px, .72fr) minmax(0, 1.28fr); }
+    .info { display: flex; flex-direction: column; gap: clamp(14px, 2.4vh, 26px); min-height: 0; padding: clamp(14px, 3.2vh, 40px) clamp(16px, 2.4vw, 44px) clamp(6px, 1.4vh, 16px) clamp(6px, 1.2vw, 20px); }
+    .sw, .head { padding-top: 0; }
+    .head .title { font-size: clamp(28px, min(3vw, 5.4vh), 50px); }
+    .panels { flex: 1; min-height: 0; overflow-y: auto; padding-right: 6px; scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; }
+    .stage { min-height: 0; height: 100%; container-type: size; }
+  }
+</style>

@@ -1,88 +1,85 @@
 ---
-import { domains, industries } from '../lib/content';
-interface Props { transparent?: boolean }
-const { transparent = false } = Astro.props;
-const path = Astro.url.pathname;
+import { needs, apps, industries } from '../lib/content';
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isActive = (p: string) => path === p || path.startsWith(p + '/');
 ---
-<header class:list={['site-header', { 'is-transparent': transparent }]} data-header>
-  <div class="container bar">
-    <a href="/" class="brand" aria-label="Screenix home">
-      <img src="/images/logo-white.png" alt="Screenix" width="102" height="22" />
-    </a>
-    <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
-      <span class="sr">Menu</span>
-      <span aria-hidden="true" class="burger"><span></span><span></span></span>
-    </button>
-    <nav id="site-nav" class="nav" aria-label="Main" data-nav>
-      <div class="has-sub">
-        <a href="/applications/engage" class:list={{ active: isActive('/applications') }} aria-haspopup="true">Applications</a>
-        <div class="sub">
-          {domains.map((d) => (
-            <a href={`/applications/${d.slug}`}>
-              <strong>{d.name}</strong>
-              <span>{d.tagline}</span>
-            </a>
+<header class="site-header" data-header>
+  <a href="/" class="brand" aria-label="Screenix home">
+    <img src="/images/logo-white.png" alt="Screenix" width="102" height="22" />
+  </a>
+  <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
+    <span class="sr">Menu</span>
+    <span aria-hidden="true" class="burger"><span></span><span></span></span>
+  </button>
+  <nav id="site-nav" class="nav" aria-label="Main" data-nav>
+    <a href="/how-it-works" class:list={{ active: isActive('/how-it-works') }}>How we build</a>
+    <div class="has-sub">
+      <a href="/apps" class:list={{ active: isActive('/apps') || isActive('/industries') }} aria-haspopup="true">Ready-made apps</a>
+      <div class="sub">
+        <div class="col">
+          <p class="label">By need</p>
+          {needs.map((n) => (
+            <a href={`/apps?need=${n.slug}`}><strong>{n.label}</strong><em>{apps.filter((a) => a.need === n.slug).map((a) => a.name).slice(0, 3).join(' · ')}</em></a>
           ))}
         </div>
-      </div>
-      <div class="has-sub">
-        <a href="/industries/retail" class:list={{ active: isActive('/industries') }} aria-haspopup="true">Industries</a>
-        <div class="sub">
+        <div class="col">
+          <p class="label">By sector</p>
           {industries.map((i) => (
-            <a href={`/industries/${i.slug}`}>
-              <strong>{i.name}</strong>
-              <span>{i.homeTitle}</span>
-            </a>
+            <a href={`/industries/${i.slug}`}><strong>{i.name}</strong><em>{i.homeTitle}</em></a>
           ))}
+          <a href="/apps" class="all">All {apps.length} ready-made apps</a>
+          <a href="/how-it-works" class="custom"><strong>Need something else?</strong><em>We build for your customer journey.</em></a>
         </div>
       </div>
-      <a href="/technology" class:list={{ active: isActive('/technology') }}>Technology</a>
-      <a href="/samsung-spatial-content" class:list={{ active: isActive('/samsung-spatial-content') }}>Spatial</a>
-      <a href="/work" class:list={{ active: isActive('/work') }}>Work</a>
-      <a href="/partners" class:list={{ active: isActive('/partners') }}>Partners</a>
-      <a href="/about" class:list={{ active: isActive('/about') }}>About</a>
-      <a href="/contact?reason=demo" class="btn btn--primary nav-cta">Book a demo</a>
-    </nav>
-  </div>
+    </div>
+    <a href="/work" class:list={{ active: isActive('/work') }}>Work</a>
+    <a href="/about" class:list={{ active: isActive('/about') }}>About</a>
+    <a href="/contact?reason=demo" class="btn btn--primary nav-cta">Book a demo</a>
+  </nav>
 </header>
 
 <style>
-  .site-header { position: sticky; top: 0; z-index: 50; background: rgba(11,11,12,.88); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid transparent; transition: background-color .3s, border-color .3s; }
-  .site-header.is-transparent { position: fixed; left: 0; right: 0; background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
-  .site-header.is-scrolled { background: rgba(11,11,12,.9); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom-color: var(--line); }
-  .bar { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 84px; }
-  .brand img { height: 22px; width: auto; }
-  .nav { display: flex; align-items: center; gap: 26px; font-size: 15px; }
-  .nav > a:not(.btn), .has-sub > a { color: var(--text-2); padding-block: 8px; }
-  .nav a:hover, .nav a.active { color: var(--text); }
-  .nav-cta { padding: 12px 20px; font-size: 15px; }
-  .has-sub { position: relative; }
-  .sub { position: absolute; top: 100%; left: -16px; min-width: 300px; padding: 10px; background: #141315; border: 1px solid var(--line); border-radius: 16px; display: grid; gap: 2px; opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity .2s, transform .2s, visibility .2s; box-shadow: 0 24px 60px rgba(0,0,0,.45); }
+  .site-header { view-transition-name: site-header; position: sticky; top: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 64px; padding: 0 var(--gutter); background: rgba(11,11,12,.86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid rgba(244,241,236,.06); }
+  :global(body.hub) .site-header { position: relative; background: var(--bg); border-bottom: 0; padding: 0 calc(var(--pad) + 6px); }
+  .brand img { height: 18px; width: auto; }
+  .nav { display: flex; align-items: center; gap: 6px; font-size: 14.5px; }
+  .nav > a:not(.btn), .has-sub > a { display: inline-flex; align-items: center; gap: 6px; color: var(--text-3); padding: 8px 13px; border-radius: 999px; transition: color .2s, background-color .2s; }
+  .has-sub > a::after { content: ''; width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); opacity: .7; }
+  .nav > a:not(.btn):hover, .has-sub > a:hover { color: var(--text); }
+  .nav a.active { color: var(--text); background: rgba(244,241,236,.07); }
+  .nav-cta { margin-left: 10px; padding: 10px 18px; }
+  .nav { position: relative; }
+  .has-sub > a { position: relative; }
+  .has-sub > a::before { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 14px; }
+  .sub { position: absolute; top: calc(100% + 4px); right: 0; width: 560px; padding: 14px; background: #151416; border: 1px solid var(--line-2); border-radius: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity .2s, transform .2s, visibility .2s; box-shadow: 0 24px 60px rgba(0,0,0,.5); }
   .has-sub:hover .sub, .has-sub:focus-within .sub { opacity: 1; visibility: visible; transform: none; }
-  .sub a { display: grid; gap: 2px; padding: 12px 14px; border-radius: 10px; }
+  .col { display: grid; gap: 2px; align-content: start; }
+  .col .label { padding: 4px 12px 6px; }
+  .sub a { display: grid; gap: 2px; padding: 10px 12px; border-radius: 10px; }
   .sub a:hover { background: rgba(244,241,236,.06); }
-  .sub strong { font-weight: 600; color: var(--text); }
-  .sub span { font-size: 14px; color: var(--muted); }
-  .menu-toggle { display: none; background: none; border: 1px solid var(--line-2); border-radius: 12px; width: 48px; height: 48px; align-items: center; justify-content: center; }
-  .burger { display: grid; gap: 6px; width: 20px; }
+  .sub strong { font-weight: 600; color: var(--text); font-size: 14px; }
+  .sub em { font-style: normal; font-size: 12.5px; color: var(--muted); line-height: 1.35; }
+  .sub .all { margin-top: 6px; font-weight: 600; color: var(--accent); font-size: 14px; }
+  .sub .custom { margin-top: 4px; border: 1px solid rgba(245,165,36,.3); background: rgba(245,165,36,.06); }
+  .menu-toggle { display: none; background: none; border: 1px solid var(--line-2); border-radius: 12px; width: 44px; height: 44px; align-items: center; justify-content: center; }
+  .burger { display: grid; gap: 6px; width: 18px; }
   .burger span { height: 2px; background: var(--text); border-radius: 2px; transition: transform .2s; }
   .menu-toggle[aria-expanded='true'] .burger span:first-child { transform: translateY(4px) rotate(45deg); }
   .menu-toggle[aria-expanded='true'] .burger span:last-child { transform: translateY(-4px) rotate(-45deg); }
-  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  @media (max-width: 1080px) {
+  @media (max-width: 900px) {
     .menu-toggle { display: inline-flex; }
-    .nav { position: fixed; inset: 84px 0 0 0; background: var(--bg); flex-direction: column; align-items: stretch; gap: 0; padding: 12px var(--gutter) 40px; overflow-y: auto; display: none; }
+    .nav { position: fixed; inset: 64px 0 0 0; background: var(--bg); flex-direction: column; align-items: stretch; gap: 0; padding: 8px var(--gutter) 40px; overflow-y: auto; display: none; }
     .nav.is-open { display: flex; }
-    .nav > a:not(.btn), .has-sub > a { font-size: 22px; font-family: var(--font-display); color: var(--text); padding: 16px 0; border-bottom: 1px solid var(--line); display: block; }
-    .sub { position: static; opacity: 1; visibility: visible; transform: none; background: none; border: 0; box-shadow: none; padding: 0 0 8px; min-width: 0; }
-    .sub a { padding: 10px 0; }
-    .nav-cta { margin-top: 24px; justify-content: center; }
+    .nav > a:not(.btn), .has-sub > a { font-size: 21px; font-family: var(--font-display); color: var(--text); padding: 14px 0; border-bottom: 1px solid var(--line); border-radius: 0; display: flex; background: none !important; }
+    .has-sub > a::after { display: none; }
+    .sub { position: static; width: auto; opacity: 1; visibility: visible; transform: none; background: none; border: 0; box-shadow: none; padding: 6px 0 10px; grid-template-columns: 1fr; }
+    .sub a { padding: 8px 0; }
+    .col .label { padding: 8px 0 2px; }
+    .nav-cta { margin: 24px 0 0; }
   }
 </style>
 
 <script>
-  const header = document.querySelector('[data-header]');
   const toggle = document.querySelector('[data-menu-toggle]');
   const nav = document.querySelector('[data-nav]');
   toggle?.addEventListener('click', () => {
@@ -91,7 +88,4 @@ const isActive = (p: string) => path === p || path.startsWith(p + '/');
     nav?.classList.toggle('is-open', !open);
     document.body.style.overflow = open ? '' : 'hidden';
   });
-  const onScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > 40);
-  onScroll();
-  window.addEventListener('scroll', onScroll, { passive: true });
 </script>

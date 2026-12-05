@@ -1,48 +1,87 @@
 ---
+// Work: every case as a full block with what was installed and which apps it uses.
 import Base from '../layouts/Base.astro';
-import PageHero from '../components/PageHero.astro';
-import CtaBand from '../components/CtaBand.astro';
-import { cases, domainBySlug, site } from '../lib/content';
+import Logos from '../components/Logos.astro';
+import { cases, appBySlug } from '../lib/content';
 ---
-<Base title="Work" description="Screenix applications running in real stores, corporate spaces and events.">
-  <PageHero eyebrow="Work" title="Running in real spaces" intro="Applications running in real stores, corporate spaces and events." />
+<Base title="Work" description="Screenix AI applications running in real stores, corporate spaces and events.">
+  <section class="wrap sec head">
+    <p class="kicker">Work</p>
+    <h1 class="sec-title big" data-split>Running in real spaces.</h1>
+    <p class="lead">Stores, corporate experience spaces and events where Screenix apps are live today.</p>
+    <nav class="jump" aria-label="Cases">{cases.map((c) => <a href={`#${c.slug}`} class="chip">{c.client}</a>)}</nav>
+  </section>
 
-  <section class="container section section--tight-top cases">
+  <div class="wrap list">
     {cases.map((c, i) => (
-      <article id={c.slug} class:list={['case', 'reveal', { flip: i % 2 === 1 }]}>
-        <div class="media pic"><img src={c.image} alt={c.imageAlt} loading={i === 0 ? 'eager' : 'lazy'} /></div>
-        <div class="info">
-          <p class="eyebrow" style="color:var(--muted)">{c.sector}</p>
-          <h2 class="display h2">{c.title}</h2>
-          <ul class="tags">{c.domains.map((s) => <li><a href={`/applications/${s}`} class="chip">{domainBySlug(s).name}</a></li>)}</ul>
+      <article id={c.slug} class:list={['case', { flip: i % 2 === 1 }]} aria-labelledby={`${c.slug}-t`}>
+        <div class="media">
+          {c.image
+            ? <img src={c.image} alt={c.imageAlt} loading={i === 0 ? 'eager' : 'lazy'} style={`view-transition-name: case-${c.slug}`} />
+            : <div class="none" aria-hidden="true"><span>{c.client}</span></div>}
+          {c.imageNote && <span class="imgnote">{c.imageNote}</span>}
+          {c.gallery.length > 0 && <div class="gal">{c.gallery.map((g) => <img src={g} alt="" loading="lazy" />)}</div>}
+        </div>
+        <div class="txt">
+          <span class="label">{c.sector}</span>
+          <h2 id={`${c.slug}-t`} class="title">{c.title}</h2>
+          <p class="sum">{c.summary}</p>
           <dl>
-            <div><dt>Application</dt><dd>{c.application}</dd></div>
-            {c.technology && <div><dt>Technology</dt><dd>{c.technology}</dd></div>}
-            <div><dt>Status</dt><dd>{c.status}</dd></div>
+            <div><dt class="label">What we installed</dt><dd>{c.application}</dd></div>
+            {c.technology && <div><dt class="label">Technology</dt><dd>{c.technology}</dd></div>}
+            {c.apps.length > 0 && <div><dt class="label">Apps</dt><dd class="apps">{c.apps.map((s) => <a href={`/apps/${s}`} class="chip">{appBySlug(s).name}</a>)}</dd></div>}
           </dl>
+          {c.quote && <blockquote>“{c.quote.text}”<cite>{c.quote.by}</cite></blockquote>}
+          {c.link && <a href={c.link.href} class="link" target="_blank" rel="noopener">{c.link.label}</a>}
         </div>
       </article>
     ))}
+  </div>
+
+  <section class="wrap sec">
+    <div class="logos-box"><Logos /></div>
   </section>
 
-  <section class="container section section--tight-top">
-    <p class="eyebrow">Trusted by</p>
-    <div class="clients">{site.clients.map((c) => <span>{c}</span>)}</div>
+  <section class="wrap">
+    <div class="cta">
+      <h2 class="sec-title">Planning something similar?</h2>
+      <div class="btn-row">
+        <a href="/contact?reason=demo" class="btn btn--primary">Talk about your project</a>
+        <a href="/apps" class="btn btn--ghost">See what we already built</a>
+      </div>
+    </div>
   </section>
-
-  <CtaBand />
 </Base>
 
 <style>
-  .cases { display: grid; gap: clamp(64px, 9vw, 120px); }
-  .case { display: flex; flex-wrap: wrap; gap: clamp(28px, 4vw, 56px); align-items: center; scroll-margin-top: 110px; }
-  .case.flip { flex-direction: row-reverse; }
-  .pic { flex: 1.3 1 520px; height: clamp(360px, 42vw, 560px); }
-  .info { flex: 1 1 360px; display: grid; gap: 18px; }
-  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
-  .tags .chip:hover { border-color: var(--accent); color: var(--text); }
-  dl { margin: 8px 0 0; display: grid; gap: 18px; border-top: 1px solid var(--line); padding-top: 22px; }
-  dt { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
-  dd { margin: 6px 0 0; font-size: 17px; line-height: 1.55; color: var(--text-3); }
-  .clients { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; margin-top: 24px; padding-top: 32px; border-top: 1px solid var(--line); font-family: var(--font-display); font-size: 30px; font-weight: 600; letter-spacing: .06em; color: #6e6a64; text-transform: uppercase; }
+  .head { display: grid; gap: 16px; padding-bottom: clamp(40px, 5vw, 64px); }
+  .big { font-size: clamp(36px, 4.4vw, 64px); }
+  .jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+  .jump .chip:hover { color: var(--text); border-color: #55525a; }
+  .list { display: grid; gap: clamp(20px, 3vw, 32px); }
+  .case { scroll-margin-top: 90px; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(22px, 3.4vw, 52px); align-items: center; padding: clamp(14px, 1.6vw, 20px); border-radius: 24px; border: 1px solid var(--line); background: var(--surface); }
+  .case:target { border-color: rgba(245,165,36,.5); }
+  .case.flip .media { order: 2; }
+  .media { position: relative; display: grid; gap: 10px; }
+  .media > img, .none { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px; background: #0e0e10; }
+  .none { display: grid; place-items: center; background: radial-gradient(circle at 30% 30%, rgba(245,165,36,.2), transparent 60%), #121113; }
+  .none span { font-family: var(--font-display); font-size: clamp(36px, 4vw, 56px); font-weight: 600; letter-spacing: -0.03em; color: var(--text-2); }
+  .gal { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+  .gal img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 12px; }
+  .txt { display: grid; gap: 14px; justify-items: start; padding: clamp(6px, 1.4vw, 20px); }
+  .txt > .label { color: var(--accent); }
+  .title { font-family: var(--font-display); font-weight: 600; font-size: clamp(24px, 2.4vw, 34px); letter-spacing: -0.02em; line-height: 1.1; }
+  .sum { color: var(--text-2); font-size: 16.5px; line-height: 1.55; }
+  dl { display: grid; gap: 14px; width: 100%; padding-top: 16px; border-top: 1px solid var(--line); }
+  dd { margin-top: 5px; font-size: 15px; color: var(--text-3); line-height: 1.5; }
+  .apps { display: flex; flex-wrap: wrap; gap: 8px; }
+  .apps .chip:hover { color: var(--text); border-color: #55525a; }
+  blockquote { font-family: var(--font-display); font-size: 21px; line-height: 1.35; padding-left: 16px; border-left: 2px solid var(--accent); }
+  cite { display: block; margin-top: 8px; font-style: normal; font-family: var(--font-body); font-size: 13px; color: var(--muted); }
+  .logos-box { padding: 26px 28px; border-radius: var(--radius); border: 1px solid var(--line); }
+  .cta { display: grid; gap: 22px; justify-items: start; padding: clamp(32px, 5vw, 64px); border-radius: 22px; border: 1px solid var(--line); background: radial-gradient(ellipse 60% 120% at 100% 0%, rgba(245,165,36,.14), transparent 60%), var(--surface); }
+  @media (max-width: 900px) {
+    .case { grid-template-columns: 1fr; }
+    .case.flip .media { order: 0; }
+  }
 </style>

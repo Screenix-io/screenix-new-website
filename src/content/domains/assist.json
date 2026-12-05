@@ -43,9 +43,9 @@
     "x": 24,
     "y": 72
   },
-  "image": "/images/spatial-human.jpg",
-  "imageAlt": "AI-generated digital human on a spatial display",
-  "imagePos": "center 12%",
+  "image": "/images/gen/avatar.webp",
+  "imageAlt": "Digital assistant avatar on a store screen",
+  "imagePos": "center 20%",
   "seoTitle": "Assist: AI assistants for physical spaces",
   "where": "Touchscreens, kiosks, interactive mirrors, spatial and 3D displays, projection, cameras and depth sensors. We work hardware-agnostic, with hardware supplied by partners or by us."
 }

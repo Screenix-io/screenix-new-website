@@ -1,0 +1,30 @@
+{
+  "slug": "ai-storytelling",
+  "order": 10,
+  "need": "attract",
+  "name": "AI storytelling",
+  "oneLiner": "A digital human tells your brand story or heritage on screen.",
+  "visitor": "Meets a presenter who tells the story of the brand, the place or the product in a few minutes.",
+  "challenge": "Archives and brand stories stay on a shelf.",
+  "potential": "A story visitors watch to the end.",
+  "youNeed": "Archive photos or footage, a portrait screen.",
+  "how": [
+    "Gather the archive and the story",
+    "We create the digital human and the film",
+    "It plays on site, in one or more languages"
+  ],
+  "learn": "Plays, completion and peak moments per screen.",
+  "sectors": [
+    "corporate",
+    "retail"
+  ],
+  "image": "/images/gen/app-storytelling.webp",
+  "imageAlt": "Visitors watching a digital human tell a story on a portrait screen",
+  "demo": null,
+  "case": null,
+  "related": [
+    "ai-assistant",
+    "spatial-3d-content"
+  ],
+  "more": null
+}

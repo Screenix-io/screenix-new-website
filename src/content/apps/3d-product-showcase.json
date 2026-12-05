@@ -1,0 +1,29 @@
+{
+  "slug": "3d-product-showcase",
+  "order": 8,
+  "need": "choose",
+  "name": "3D product showcase",
+  "oneLiner": "Tap a product on the touchscreen and watch it appear in 3D on the big screen.",
+  "visitor": "Taps a device or accessory and sees it come alive on the big screen.",
+  "challenge": "Devices and accessories look alike on a shelf.",
+  "potential": "Easier discovery and cross-sell.",
+  "youNeed": "A touchscreen plus a spatial or large display.",
+  "how": [
+    "Tap a product",
+    "Watch it appear in 3D",
+    "Compare and add accessories"
+  ],
+  "learn": "Products viewed, comparisons and interest in accessories.",
+  "sectors": [
+    "retail"
+  ],
+  "image": "/images/gen/app-showcase.webp",
+  "imageAlt": "A shopper tapping a touchscreen while a phone appears in 3D on a tall display",
+  "demo": null,
+  "case": null,
+  "related": [
+    "spatial-3d-content",
+    "shop-the-look"
+  ],
+  "more": null
+}

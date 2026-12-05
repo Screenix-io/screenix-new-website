@@ -1,0 +1,30 @@
+{
+  "slug": "ai-photobooth",
+  "order": 11,
+  "need": "attract",
+  "name": "AI photobooth",
+  "oneLiner": "Visitors step in and leave with a branded AI portrait in seconds.",
+  "visitor": "Steps in, picks a style and takes home a portrait in your campaign look.",
+  "challenge": "Activations are forgotten the moment people walk on.",
+  "potential": "Longer dwell time, sharing and leads.",
+  "youNeed": "A screen or kiosk with camera, a theme per campaign.",
+  "how": [
+    "Step in front of the camera",
+    "Pick a style",
+    "Get the portrait by QR"
+  ],
+  "learn": "Visits, chosen styles, shares and opt-ins per event or location.",
+  "sectors": [
+    "retail",
+    "corporate"
+  ],
+  "image": "/images/photobooth.jpg",
+  "imageAlt": "Visitor taking a selfie at a Screenix AI photobooth",
+  "demo": "booth",
+  "case": "ai-photobooth",
+  "related": [
+    "interactive-mirror",
+    "spatial-3d-content"
+  ],
+  "more": null
+}

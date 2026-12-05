@@ -1,0 +1,32 @@
+{
+  "slug": "spatial-3d-content",
+  "order": 4,
+  "need": "attract",
+  "name": "Spatial 3D content",
+  "oneLiner": "Products and models step out of a glasses-free 3D screen.",
+  "visitor": "Stops, looks twice and sees products float in front of the screen.",
+  "challenge": "Campaigns drown in visual noise.",
+  "potential": "Stopping power and a premium retail media format.",
+  "youNeed": "A Samsung Spatial Display, product assets.",
+  "how": [
+    "Share your campaign and assets",
+    "We generate the 3D content",
+    "It goes live and refreshes in days"
+  ],
+  "learn": "Content plays per screen, and attention per campaign when combined with a sensor.",
+  "sectors": [
+    "retail"
+  ],
+  "image": "/images/lolaliza.jpg",
+  "imageAlt": "Hyperrealistic 3D fashion model on the LolaLiza spatial display",
+  "demo": "spatial",
+  "case": "lolaliza-wijnegem",
+  "related": [
+    "3d-product-showcase",
+    "ai-storytelling"
+  ],
+  "more": {
+    "label": "More about Samsung spatial content",
+    "href": "/samsung-spatial-content"
+  }
+}

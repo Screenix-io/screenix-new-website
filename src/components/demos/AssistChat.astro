@@ -1,0 +1,71 @@
+---
+// Assist demo: a digital product advisor. Scripted answers, clearly a demo.
+const qa = [
+  { q: 'Do you have this jacket in size M?', a: 'Yes. The cobalt blazer is in stock in size M on rail 4, next to the fitting rooms. Shall I ask a colleague to bring it to you?' },
+  { q: 'Which sofa fits a small living room?', a: 'For rooms under 15 m², the two-seat Nora is a good fit: 168 cm wide with slim arms. You can see it in your own colours on the screen next to me.' },
+  { q: 'Can you help me in Dutch?', a: 'Natuurlijk. Ik help je graag verder in het Nederlands, Frans, Engels of Duits. Waar ben je naar op zoek?' },
+];
+---
+<div class="assist" data-assist>
+  <div class="avatar">
+    <img src="/images/gen/avatar.webp" alt="Digital assistant avatar on a store screen" loading="lazy" />
+    <span class="live"><i></i> Listening</span>
+    <div class="wave" aria-hidden="true" data-wave><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="chat">
+    <div class="log" aria-live="polite" data-log>
+      <p class="msg bot">Hi, I'm the store assistant. Ask me anything about products, sizes or where to find them.</p>
+    </div>
+    <div class="qs">
+      {qa.map((x, i) => <button data-q={i}>{x.q}</button>)}
+    </div>
+    <p class="note">Demo with scripted answers. In a real installation, answers come from your own product data.</p>
+  </div>
+  <script type="application/json" data-qa set:html={JSON.stringify(qa)} />
+</div>
+
+<style>
+  .assist { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 14px; width: min(100%, 780px); align-items: stretch; }
+  .avatar { position: relative; border-radius: 22px; overflow: hidden; min-height: min(480px, calc(100cqh - 110px)); background: #111; box-shadow: 0 40px 100px rgba(0,0,0,.5); }
+  .avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+  .live { position: absolute; left: 12px; top: 12px; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; background: rgba(0,0,0,.6); padding: 6px 10px; border-radius: 999px; display: flex; gap: 6px; align-items: center; }
+  .live i { width: 6px; height: 6px; border-radius: 50%; background: #4ade80; }
+  .wave { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); display: flex; gap: 4px; align-items: center; height: 28px; opacity: 0; transition: opacity .3s; }
+  .wave.on { opacity: 1; }
+  .wave i { width: 4px; height: 8px; border-radius: 2px; background: var(--accent); animation: bar .9s ease-in-out infinite; }
+  .wave i:nth-child(2) { animation-delay: .1s } .wave i:nth-child(3) { animation-delay: .2s } .wave i:nth-child(4) { animation-delay: .3s } .wave i:nth-child(5) { animation-delay: .4s }
+  @keyframes bar { 50% { height: 26px; } }
+  .chat { display: flex; flex-direction: column; gap: 12px; background: rgba(244,241,236,.04); border: 1px solid var(--line); border-radius: 22px; padding: 18px; }
+  .log { flex: 1; display: flex; flex-direction: column; gap: 10px; min-height: 140px; max-height: max(150px, calc(100cqh - 330px)); overflow-y: auto; }
+  .msg { max-width: 92%; padding: 10px 13px; border-radius: 14px; font-size: 14px; line-height: 1.45; }
+  .bot { background: rgba(244,241,236,.08); border-bottom-left-radius: 4px; }
+  .user { align-self: flex-end; background: var(--accent); color: #111; border-bottom-right-radius: 4px; }
+  .qs { display: flex; flex-wrap: wrap; gap: 6px; }
+  .qs button { text-align: left; border: 1px solid #4a4744; background: transparent; color: var(--text-2); border-radius: 12px; padding: 10px 12px; font-size: 14px; transition: border-color .2s; }
+  .qs button:hover { border-color: var(--accent); color: var(--text); }
+  .qs button:disabled { opacity: .4; }
+  .note { font-size: 12px; color: var(--muted); }
+  @media (max-width: 720px) { .assist { grid-template-columns: 1fr; } .avatar { min-height: 300px; } }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-assist]').forEach((root) => {
+    const qa = JSON.parse(root.querySelector('[data-qa]')!.textContent!);
+    const log = root.querySelector<HTMLElement>('[data-log]')!;
+    const wave = root.querySelector<HTMLElement>('[data-wave]')!;
+    const btns = root.querySelectorAll<HTMLButtonElement>('[data-q]');
+    const add = (cls: string, text = '') => { const p = document.createElement('p'); p.className = `msg ${cls}`; p.textContent = text; log.append(p); log.scrollTop = log.scrollHeight; return p; };
+    btns.forEach((b) => b.addEventListener('click', async () => {
+      const { q, a } = qa[Number(b.dataset.q)];
+      btns.forEach((x) => (x.disabled = true));
+      add('user', q);
+      const p = add('bot', '…');
+      await new Promise((r) => setTimeout(r, 500));
+      wave.classList.add('on');
+      p.textContent = '';
+      for (const ch of a) { p.textContent += ch; log.scrollTop = log.scrollHeight; await new Promise((r) => setTimeout(r, 16)); }
+      wave.classList.remove('on');
+      btns.forEach((x) => (x.disabled = false));
+    }));
+  });
+</script>

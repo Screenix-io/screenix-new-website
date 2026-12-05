@@ -1,0 +1,37 @@
+---
+// Client and partner logos in one calm colour. Heights balance each mark's visual weight.
+import zeb from '../assets/logos/zeb.svg?raw';
+import jbc from '../assets/logos/jbc.svg?raw';
+import kbc from '../assets/logos/kbc.svg?raw';
+import abb from '../assets/logos/abb.svg?raw';
+import lolaliza from '../assets/logos/lolaliza.svg?raw';
+import hm from '../assets/logos/hm.svg?raw';
+import jnj from '../assets/logos/jnj.svg?raw';
+import samsung from '../assets/logos/samsung.svg?raw';
+interface Props { label?: string }
+const { label = 'Clients and partners' } = Astro.props;
+const logos = [
+  { name: 'ZEB', svg: zeb, h: 22 },
+  { name: 'JBC', svg: jbc, h: 24 },
+  { name: 'KBC', svg: kbc, h: 26 },
+  { name: 'ABB', svg: abb, h: 20 },
+  { name: 'LolaLiza', svg: lolaliza, h: 11 },
+  { name: 'H&M', svg: hm, h: 26 },
+  { name: 'Johnson & Johnson', svg: jnj, h: 15 },
+  { name: 'Samsung', svg: samsung, h: 13 },
+];
+---
+<div class="logos">
+  <p class="label">{label}</p>
+  <ul>
+    {logos.map((l) => <li style={`--h:${l.h}px`} title={l.name}><span class="sr">{l.name}</span><Fragment set:html={l.svg} /></li>)}
+  </ul>
+</div>
+<style>
+  .logos { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 40px; }
+  ul { display: flex; flex-wrap: wrap; align-items: center; gap: 18px clamp(24px, 3.4vw, 52px); }
+  li { color: rgba(244,241,236,.62); display: flex; align-items: center; transition: color .2s; }
+  li:hover { color: var(--text); }
+  li :global(svg) { height: var(--h); width: auto; display: block; }
+  @media (max-width: 640px) { li :global(svg) { height: calc(var(--h) * .82); } }
+</style>

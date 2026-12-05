@@ -1,150 +1,208 @@
 ---
 import Base from '../layouts/Base.astro';
-import SpaceExplorer from '../components/SpaceExplorer.astro';
-import IndustryToggle from '../components/IndustryToggle.astro';
-import CtaBand from '../components/CtaBand.astro';
-import { cases, site } from '../lib/content';
-const featured = cases.filter((c) => c.featured).slice(0, 2);
+import Hero from '../components/home/Hero.astro';
+import Logos from '../components/Logos.astro';
+import AppCard from '../components/AppCard.astro';
+import Journey from '../components/Journey.astro';
+import { cases, apps } from '../lib/content';
+const shelf = apps.slice(0, 8);
+const more = apps.slice(8);
+const proof = ['lolaliza-wijnegem', 'kbc-the-wave', 'zeb-shop-the-look', 'discorp-digital-human'].map((s) => cases.find((c) => c.slug === s)!);
+const why = [
+  { t: 'Help that feels personal, the moment it\'s needed.', i: 'M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z' },
+  { t: 'Advice and answers, even when staff are busy.', i: 'M4 5h16v10H9l-5 4z' },
+  { t: 'Screens that respond to who is in front of them.', i: 'M3 5h18v11H3zM8 20h8M12 16v4' },
+  { t: 'Insight into what visitors actually do and choose.', i: 'M4 20V10M10 20V4M16 20v-7M22 20H2' },
+];
+const steps = [
+  ['Map the journey', 'Together we look at your customers, your space and your goals, and choose the moment worth improving first.'],
+  ['Design and build', 'We design the experience in your brand and build it on our engines, with your products and content. Installed with you or your integrator.'],
+  ['Measure and scale', 'We review the interactions, improve what matters and roll out to more locations.'],
+];
+const takes = [
+  ['Screens', 'Many apps run on screens you already have. Some need a touchscreen, a spatial display or a sensor. We work with hardware partners or provide our own solution.'],
+  ['Content', 'Your product images, brand guidelines and product knowledge. Monthly content updates keep every app fresh.'],
+  ['Privacy', 'Always built with privacy in mind.'],
+];
+const faq = [
+  ['Can you build something specific for us?', 'Yes, that is most of what we do. We design the application around your customer journey and build it on engines that already run in live projects, so you do not start from zero.'],
+  ['Do we need new screens?', 'Not always. Many apps run on existing screens; some need touch, a camera or a spatial display. We advise per app.'],
+  ['How long until it runs?', 'It depends on the app and your space. We start with a small pilot, which can go live quickly, and scale from there.'],
+  ['Can it run in many locations?', 'Yes. Apps are managed centrally, updated remotely and adapted per market and assortment.'],
+  ['Who installs it?', 'We do, or your own integrator, with our support.'],
+  ['What about privacy?', 'Every app is built with privacy in mind, from the first sketch to the roll-out.'],
+];
 ---
-<Base transparentHeader>
-  <!-- Hero: swap the image for a video loop of real installations when available -->
-  <section class="hero">
-    <img class="hero-media" src="/images/kbc-wave.jpg" alt="Interactive AI installation in the KBC experience space The Wave" fetchpriority="high" />
-    <div class="hero-shade" aria-hidden="true"></div>
-    <div class="container hero-inner">
-      <div class="hero-copy">
-        <p class="eyebrow">Bringing intelligence into the physical world</p>
-        <h1 class="display h1">AI applications for commercial physical spaces.</h1>
-        <p class="lead">Screenix builds AI-powered applications that make stores, offices and experience centers more engaging, intelligent and interactive. Built on reusable technology, deployed on site, supported for the long run.</p>
-        <div class="btn-row">
-          <a href="/contact?reason=demo" class="btn btn--primary">Book a demo</a>
-          <a href="#applications" class="btn btn--ghost">Explore applications</a>
-        </div>
-      </div>
-      <a href="/work" class="now">
-        <span class="live" aria-hidden="true"></span>
-        <span>Now running: KBC, The Wave</span>
-      </a>
+<Base>
+  <Hero />
+  <div class="wrap logos-row"><Logos /></div>
+
+  <section class="sec wrap why" aria-labelledby="why-t">
+    <div class="sec-head">
+      <h2 id="why-t" class="sec-title">A better customer experience, in every physical space.</h2>
+      <p class="lead">Visitors expect personal, intuitive help. Most screens only broadcast.</p>
     </div>
+    <ul class="why-grid">
+      {why.map((w) => (
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d={w.i} fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>{w.t}</span></li>
+      ))}
+    </ul>
+    <p class="close">Screenix turns screens into touchpoints that attract, advise and learn. <span>A better experience for your customers, better results for you.</span></p>
   </section>
 
-  <section class="container section statement">
-    <h2 class="display h2 reveal">Websites got smart. <span class="dim">Physical spaces mostly didn't.</span></h2>
-    <p class="body reveal">Online, every visit is personalised, measured and improved. In a store, a bank branch or a reception area, most screens still play the same loop for everyone. Screenix builds applications that respond to the people in the room: they engage visitors, help them decide, answer their questions and sense what is happening around them.</p>
-  </section>
-
-  <SpaceExplorer />
-
-  <section class="light">
-    <div class="container section split spatial">
-      <div class="reveal">
-        <p class="eyebrow">Samsung spatial signage</p>
-        <h2 class="display h2" style="margin-top:16px">Content that steps out of the screen.</h2>
-        <p class="lead" style="margin-top:20px;max-width:460px">Expert in generative 3D content for Samsung spatial signage. Glasses-free 3D that stops shoppers, from fashion campaigns to digital humans.</p>
-        <a href="/samsung-spatial-content" class="link-underline" style="display:inline-block;margin-top:28px">See spatial content</a>
+  <section id="journey" class="wrap sec" aria-labelledby="journey-t">
+    <div class="built">
+      <div class="sec-head">
+        <p class="kicker">Built for you</p>
+        <h2 id="journey-t" class="sec-title big">Built for your customer journey.</h2>
+        <p class="lead">No two spaces work the same way. We start from the moments that matter in your customer journey and build the application that fits them, on AI-driven engines we already use in live projects. Unique to you, without starting from zero.</p>
       </div>
-      <div class="frames reveal">
-        <img src="/images/spatial-dress.jpg" alt="Spatial fashion content with a dress change" loading="lazy" />
-        <img src="/images/spatial-burger.jpg" alt="Spatial food content with floating burger layers" loading="lazy" />
-        <img src="/images/spatial-human.jpg" alt="Digital human on a spatial display" loading="lazy" />
+      <Journey />
+      <ol class="steps">
+        {steps.map(([t, d], i) => <li><span class="n">{String(i + 1).padStart(2, '0')}</span><h3>{t}</h3><p>{d}</p></li>)}
+      </ol>
+      <div class="pilot">
+        <h3>From pilot to scalable solution.</h3>
+        <p>Start with a 90-day pilot: one clear opportunity, one application, agreed success criteria and interaction data where available. What works becomes a scalable solution, rolled out location by location. Scope, timing and terms are agreed together.</p>
+      </div>
+      <div class="btn-row">
+        <a href="/contact?reason=demo" class="btn btn--primary">Talk about your journey</a>
+        <a href="/how-it-works" class="link">How we build</a>
       </div>
     </div>
   </section>
 
-  <section id="build" class="container section">
-    <div class="reveal">
-      <p class="eyebrow">How we build</p>
-      <h2 class="display h2" style="margin-top:16px;max-width:820px">Reusable engines. Applications that fit your space.</h2>
-      <p class="body" style="margin-top:24px;max-width:760px">We don't start from zero for every client. Our engines for avatars, conversational AI, computer vision, generative imagery and 3D visualisation power a growing set of applications. Your application is configured, branded and integrated, not reinvented. That means faster delivery, predictable costs and technology that keeps improving.</p>
+  <section id="apps" class="sec wrap" aria-labelledby="apps-t">
+    <div class="sec-head row">
+      <div style="display:grid;gap:12px;max-width:620px">
+        <p class="kicker">Ready-made</p>
+        <h2 id="apps-t" class="sec-title">Or start from what we already built.</h2>
+        <p class="lead">Applications that already run in real spaces. Deploy one as it is, or use it as the starting point for your own.</p>
+      </div>
+      <a href="/apps" class="link">All ready-made apps</a>
     </div>
-    <ol class="steps reveal" style="margin-top:64px">
-      <li><p class="num">01</p><h3>Engines</h3><p>Avatars, conversational AI, vision, generative imagery, 3D.</p></li>
-      <li><p class="num">02</p><h3>Applications</h3><p>Configured, branded and integrated. Not reinvented.</p></li>
-      <li><p class="num">03</p><h3>Deployment</h3><p>Installed on site, on your hardware or ours.</p></li>
-      <li><p class="num">04</p><h3>Ongoing service</h3><p>Monitoring, remote updates, new campaigns.</p></li>
-    </ol>
-    <a href="/technology" class="link-underline" style="display:inline-block;margin-top:40px">How our technology works</a>
+    <div class="shelf">{shelf.map((a, i) => <AppCard app={a} i={i} />)}</div>
+    <p class="also"><span class="label">Also ready</span>{more.map((a) => <a href={`/apps/${a.slug}`}>{a.name}</a>)}</p>
   </section>
 
-  <section id="work" class="container section section--tight-top">
-    <div class="section-head reveal">
-      <h2 class="display h2">Running in real spaces</h2>
-      <a href="/work" class="link-underline">All work</a>
+  <section class="sec wrap" aria-labelledby="proof-t">
+    <div class="sec-head row">
+      <h2 id="proof-t" class="sec-title">Running in real spaces</h2>
+      <a href="/work" class="link">All work</a>
     </div>
-    <div class="work">
-      {featured.map((c, i) => (
-        <a href={`/work#${c.slug}`} class:list={['work-item', 'reveal', { wide: i === 0 }]}>
-          <div class="media work-media"><img src={c.image} alt={c.imageAlt} loading="lazy" /></div>
-          <p class="eyebrow muted-eyebrow">{c.sector}</p>
-          <h3 class="display">{c.title}</h3>
-          <p class="body">{c.summary}</p>
+    <div class="proof">
+      {proof.map((c, i) => (
+        <a href={`/work#${c.slug}`} class:list={['case', { wide: i === 0 }]}>
+          {c.image ? <div class="cpic"><img src={c.image} alt={c.imageAlt} loading="lazy" style={`view-transition-name: case-${c.slug}`} />{c.imageNote && <span class="imgnote">{c.imageNote}</span>}</div> : <div class="cpic none" aria-hidden="true"><span>{c.client}</span></div>}
+          <div class="ctxt">
+            <span class="label">{c.sector}</span>
+            <h3>{c.title}</h3>
+            <p>{c.summary}</p>
+            {c.quote && <blockquote>“{c.quote.text}”<cite>{c.quote.by}</cite></blockquote>}
+          </div>
         </a>
       ))}
     </div>
-    <div class="clients reveal" aria-label="Clients">
-      {site.clients.map((c) => <span>{c}</span>)}
+  </section>
+
+  <section class="sec wrap" aria-labelledby="takes-t">
+    <div class="sec-head"><h2 id="takes-t" class="sec-title">What it takes</h2></div>
+    <div class="takes">
+      {takes.map(([t, d]) => <div class="card"><h3>{t}</h3><p>{d}</p></div>)}
     </div>
   </section>
 
-  <section class="container section section--tight-top grid-2 duo">
-    <div class="card reveal">
-      <p class="eyebrow">Scale</p>
-      <h3 class="display h3" style="margin-top:14px">Start in one location. Scale to many.</h3>
-      <p class="body" style="margin-top:14px">Applications are built for multi-location rollout. New campaigns, seasonal themes and content updates go live without redevelopment, and every installation is monitored and supported.</p>
-    </div>
-    <div class="card reveal">
-      <p class="eyebrow">Insight</p>
-      <h3 class="display h3" style="margin-top:14px">See how your space is used.</h3>
-      <p class="body" style="margin-top:14px">Where relevant, applications report on interactions, sessions, popular products, frequently asked questions and configuration choices, so you learn what visitors actually do.</p>
+  <section class="sec wrap faq-wrap" aria-labelledby="faq-t">
+    <h2 id="faq-t" class="sec-title">Questions buyers ask</h2>
+    <div class="faq">
+      {faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
     </div>
   </section>
 
-  <IndustryToggle />
-
-  <section id="partners" class="container section section--tight-top">
-    <div class="card card--outline partner reveal">
-      <div>
-        <h3 class="display" style="font-size:30px">Built to work with integrators</h3>
-        <p class="body" style="margin-top:10px">You bring the hardware, installation and client relationship. We bring the AI applications and specialist support.</p>
+  <section class="wrap">
+    <div class="cta">
+      <img src="/images/gen/hero-store.webp" alt="" loading="lazy" />
+      <div class="cta-in">
+        <h2 class="sec-title">Let's find the first app for your space.</h2>
+        <div class="btn-row">
+          <a href="/contact?reason=demo" class="btn btn--primary">Book a demo</a>
+          <a href="/contact?reason=visit" class="btn btn--ghost">Visit our demo space in Leuven</a>
+        </div>
       </div>
-      <a href="/partners" class="btn btn--ghost partner-btn">Partner with Screenix</a>
     </div>
   </section>
-
-  <CtaBand />
 </Base>
 
 <style>
-  .hero { position: relative; min-height: max(720px, 100svh); display: flex; align-items: flex-end; overflow: hidden; }
-  .hero-media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.04); animation: drift 18s ease-in-out infinite alternate; }
-  @keyframes drift { to { transform: scale(1.12) translateY(-1.5%); } }
-  @media (prefers-reduced-motion: reduce) { .hero-media { animation: none; } }
-  .hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11,11,12,.7) 0%, rgba(11,11,12,0) 60%), linear-gradient(180deg, rgba(11,11,12,.6) 0%, rgba(11,11,12,.15) 35%, rgba(11,11,12,.93) 88%); }
-  .hero-inner { position: relative; width: 100%; padding-block: 160px 72px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 40px; }
-  .hero-copy { flex: 1 1 620px; max-width: 880px; display: grid; gap: 24px; }
-  .hero-copy .lead { max-width: 620px; }
-  .hero-copy .btn-row { margin-top: 12px; }
-  .now { flex: 0 1 280px; display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--text-2); border-top: 1px solid rgba(244,241,236,.25); padding-top: 14px; }
-  .now:hover { color: var(--text); }
-  .live { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); animation: blink 2s ease-in-out infinite; }
-  @keyframes blink { 50% { opacity: .35; } }
-  .statement { display: flex; flex-wrap: wrap; gap: 60px; align-items: flex-end; }
-  .statement h2 { flex: 1 1 560px; font-size: clamp(40px, 5vw, 72px); }
-  .statement p { flex: 1 1 380px; }
-  .spatial { align-items: center; }
-  .frames { display: flex; gap: 16px; justify-content: center; }
-  .frames img { width: 31%; aspect-ratio: 400 / 720; object-fit: cover; border-radius: 14px; box-shadow: 0 30px 60px rgba(0,0,0,.18); }
-  .frames img:nth-child(2) { margin-top: 48px; }
-  .work { display: flex; flex-wrap: wrap; gap: 20px; }
-  .work-item { flex: 1 1 340px; display: grid; gap: 8px; align-content: start; }
-  .work-item.wide { flex: 2 1 600px; }
-  .work-media { height: 460px; margin-bottom: 12px; }
-  .work-media img { transition: transform .8s ease; }
-  .work-item:hover .work-media img { transform: scale(1.04); }
-  .work-item h3 { font-size: 28px; }
-  .muted-eyebrow { color: var(--muted); letter-spacing: .12em; }
-  .clients { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; margin-top: 80px; padding-top: 40px; border-top: 1px solid var(--line); font-family: var(--font-display); font-size: 30px; font-weight: 600; letter-spacing: .06em; color: #6e6a64; text-transform: uppercase; }
-  .partner { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; }
-  .partner > div { flex: 1 1 520px; }
-  .partner-btn { border-color: var(--accent); color: var(--accent); }
+  .logos-row { padding-top: 8px; padding-bottom: 8px; }
+  .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+  .why-grid li { display: grid; gap: 14px; align-content: start; padding: 22px; border-radius: var(--radius); border: 1px solid var(--line); background: linear-gradient(180deg, rgba(244,241,236,.03), rgba(244,241,236,0)); font-size: 16px; line-height: 1.45; color: var(--text-2); }
+  .why-grid svg { width: 26px; height: 26px; color: var(--accent); }
+  .close { margin-top: 26px; font-family: var(--font-display); font-size: clamp(18px, 1.6vw, 22px); line-height: 1.35; letter-spacing: -0.01em; max-width: 60ch; }
+  .close span { color: var(--muted); }
+  .built { position: relative; overflow: hidden; isolation: isolate; display: grid; gap: clamp(24px, 3vw, 36px); padding: clamp(28px, 4vw, 56px); border-radius: 26px; border: 1px solid rgba(245,165,36,.28); background: radial-gradient(ellipse 70% 60% at 85% 0%, rgba(245,165,36,.16), transparent 65%), radial-gradient(ellipse 50% 50% at 0% 100%, rgba(245,165,36,.06), transparent 70%), #121113; }
+  .built .sec-head { margin-bottom: 0; max-width: 760px; }
+  .built .big { font-size: clamp(32px, 3.8vw, 56px); }
+  .built .btn-row { align-items: center; gap: 22px; }
+  .shelf { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .also { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-top: 22px; font-size: 14.5px; color: var(--text-3); }
+  .also .label { margin-right: 4px; }
+  .also a { border-bottom: 1px solid var(--line-2); padding-bottom: 1px; transition: color .2s, border-color .2s; }
+  .also a:hover { color: var(--text); border-color: var(--text-3); }
+  @media (max-width: 1100px) { .shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .shelf { grid-template-columns: 1fr; } }
+
+  .proof { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .case { display: flex; flex-direction: column; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); overflow: hidden; transition: border-color .25s; }
+  .case:hover { border-color: #3d3a36; }
+  .case.wide { grid-column: span 3; flex-direction: row; }
+  .cpic { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #0e0e10; }
+  .case.wide .cpic { aspect-ratio: auto; flex: 0 0 50%; position: relative; min-height: 420px; }
+  .case.wide .cpic img { position: absolute; inset: 0; object-position: center 30%; }
+  .cpic img { width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--ease); }
+  .case:hover .cpic img { transform: scale(1.04); }
+  .cpic.none { display: grid; place-items: center; background: radial-gradient(circle at 30% 30%, rgba(245,165,36,.18), transparent 60%), #121113; }
+  .cpic.none span { font-family: var(--font-display); font-size: 34px; font-weight: 600; letter-spacing: -0.03em; color: var(--text-2); }
+  .ctxt { display: grid; gap: 8px; padding: 20px 22px 24px; align-content: start; }
+  .case.wide .ctxt { padding: clamp(24px, 3vw, 40px); align-content: center; gap: 12px; }
+  .ctxt .label { color: var(--accent); }
+  .ctxt h3 { font-family: var(--font-display); font-weight: 600; font-size: 20px; letter-spacing: -0.015em; }
+  .case.wide h3 { font-size: clamp(22px, 2vw, 30px); }
+  .ctxt p { font-size: 14.5px; color: var(--text-3); line-height: 1.55; }
+  blockquote { margin: 8px 0 0; font-family: var(--font-display); font-size: 19px; line-height: 1.35; color: var(--text); }
+  cite { display: block; margin-top: 8px; font-style: normal; font-family: var(--font-body); font-size: 13px; color: var(--muted); }
+
+  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .steps li { padding: 20px 4px 4px; border-top: 1px solid rgba(244,241,236,.14); }
+  .steps .n { font-size: 12px; letter-spacing: .14em; color: var(--accent); }
+  .steps h3 { margin-top: 10px; font-family: var(--font-display); font-size: 20px; font-weight: 600; letter-spacing: -0.015em; }
+  .steps p { margin-top: 8px; font-size: 15px; color: var(--text-3); line-height: 1.55; }
+  .pilot { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); gap: 12px 32px; align-items: center; padding: clamp(22px, 3vw, 34px); border-radius: var(--radius); border: 1px solid rgba(245,165,36,.35); background: rgba(245,165,36,.05); }
+  .pilot h3 { font-family: var(--font-display); font-size: clamp(20px, 2vw, 26px); font-weight: 600; letter-spacing: -0.02em; }
+  .pilot p { color: var(--text-2); font-size: 15.5px; line-height: 1.6; }
+
+  .takes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .takes h3 { font-family: var(--font-display); font-size: 19px; font-weight: 600; }
+  .takes p { margin-top: 8px; color: var(--text-3); font-size: 15px; line-height: 1.55; }
+
+  .faq-wrap { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: 24px 48px; align-items: start; }
+  .faq details { border-bottom: 1px solid var(--line); }
+  .faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 18px 0; font-family: var(--font-display); font-size: 18px; font-weight: 500; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: '+'; font-size: 22px; color: var(--accent); transition: transform .3s; }
+  .faq details[open] summary::after { transform: rotate(45deg); }
+  .faq p { padding: 0 0 18px; color: var(--text-3); font-size: 15.5px; line-height: 1.6; max-width: 60ch; }
+
+  .cta { position: relative; overflow: hidden; border-radius: 22px; border: 1px solid var(--line); isolation: isolate; }
+  .cta img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; opacity: .5; }
+  .cta::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(11,11,12,.95) 0%, rgba(11,11,12,.75) 50%, rgba(11,11,12,.35) 100%); }
+  .cta-in { padding: clamp(36px, 6vw, 80px); display: grid; gap: 24px; justify-items: start; max-width: 720px; }
+
+  @media (max-width: 900px) {
+    .proof, .steps, .takes { grid-template-columns: 1fr; }
+    .case.wide { grid-column: auto; flex-direction: column; }
+    .case.wide .cpic { flex: none; min-height: 0; aspect-ratio: 16 / 10; }
+    .case.wide .cpic img { position: static; }
+    .pilot, .faq-wrap { grid-template-columns: 1fr; }
+  }
 </style>

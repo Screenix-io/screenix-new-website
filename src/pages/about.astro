@@ -1,47 +1,74 @@
 ---
 import Base from '../layouts/Base.astro';
-import PageHero from '../components/PageHero.astro';
-import CtaBand from '../components/CtaBand.astro';
+import Screen from '../components/Screen.astro';
 import { site } from '../lib/content';
 const initials = (n: string) => n.split(' ').map((p) => p[0]).slice(0, 2).join('');
+const tabs = [
+  { id: 'mission', label: 'Mission' },
+  { id: 'team', label: 'Team' },
+  { id: 'how', label: 'How we work' },
+  { id: 'where', label: 'Where' },
+];
+const mosaic = [
+  { src: '/images/lolaliza.jpg', cap: 'LolaLiza · Wijnegem' },
+  { src: '/images/kbc-wave.jpg', cap: 'KBC · The Wave' },
+  { src: '/images/photobooth.jpg', cap: 'AI photobooth' },
+  { src: '/images/zeb.jpg', cap: 'ZEB' },
+];
 ---
-<Base title="About Screenix" description="Screenix is a Belgian AI technology company. We build applications that bring intelligence into the physical world.">
-  <PageHero eyebrow="About" title="Bringing intelligence into the physical world" intro="Screenix is a Belgian AI technology company based in Leuven. We believe the next wave of digital change will extend beyond phones and laptops into the places where people shop, work and meet. We build the applications that make that happen: practical, commercially relevant and built to scale." />
-
-  <section class="container section section--tight-top">
-    <div class="section-head reveal"><div><p class="eyebrow">Founders</p><h2 class="display h2" style="margin-top:14px">The team behind Screenix</h2></div></div>
-    <div class="grid-3">
-      {site.founders.map((f) => (
-        <div class="card person reveal">
-          <div class="avatar" aria-hidden="true">{initials(f.name)}</div>
-          <h3 class="display" style="font-size:24px">{f.name}</h3>
-          <p class="eyebrow">{f.role}</p>
-          {f.bio && <p class="body">{f.bio}</p>}
-        </div>
-      ))}
-    </div>
-  </section>
-
-  <section class="container section section--tight-top grid-2">
-    <div class="card reveal">
-      <h2 class="display h3">How we work</h2>
-      <ul class="tick-list" style="margin-top:22px">
-        <li>Reusable technology instead of one-off projects.</li>
+<Base title="About Screenix" description="Screenix is a Belgian AI technology company. We build applications that bring intelligence into the physical world." fit>
+  <Screen eyebrow="About" title="Bringing intelligence into the physical world" lead="Screenix is a Belgian AI technology company based in Leuven." tabs={tabs}>
+    <section id="p-mission" role="tabpanel" aria-labelledby="t-mission" class="panel">
+      <p class="body">We believe the next wave of digital change will extend beyond phones and laptops into the places where people shop, work and meet. We build the applications that make that happen: practical, commercially relevant and built to scale.</p>
+    </section>
+    <section id="p-team" role="tabpanel" aria-labelledby="t-team" class="panel">
+      <ul class="people">
+        {site.team.map((f) => (
+          <li><span class="av" aria-hidden="true">{initials(f.name)}</span><span><strong>{f.name}</strong><em>{f.role}</em>{f.bio && <small>{f.bio}</small>}</span></li>
+        ))}
+      </ul>
+    </section>
+    <section id="p-how" role="tabpanel" aria-labelledby="t-how" class="panel">
+      <ul class="ticks">
+        <li>Built around your customer journey, on reusable technology.</li>
         <li>Applications tied to clear business goals.</li>
         <li>Long-term support after go-live.</li>
         <li>Hardware-agnostic and model-agnostic.</li>
       </ul>
-    </div>
-    <div class="card reveal">
-      <h2 class="display h3">Where we work</h2>
-      <p class="lead" style="margin-top:22px">Belgium and the Netherlands, and projects across Europe.</p>
-    </div>
-  </section>
+    </section>
+    <section id="p-where" role="tabpanel" aria-labelledby="t-where" class="panel">
+      <p class="body">Belgium and the Netherlands, and projects across Europe. Try our applications in person at our demo space in {site.demoSpace}.</p>
+    </section>
 
-  <CtaBand title="Visit us" text="Try our applications in person at our demo space in Leuven." blueprint={false} />
+    <Fragment slot="actions">
+      <a href="/contact?reason=visit" class="btn btn--primary">Visit our demo space</a>
+      <a href="/work" class="btn btn--ghost">See our work</a>
+    </Fragment>
+
+    <Fragment slot="stage">
+      <div class="mosaic">
+        {mosaic.map((m, i) => (
+          <figure class={`m m${i}`}><img src={m.src} alt={m.cap} loading={i < 2 ? 'eager' : 'lazy'} /><figcaption>{m.cap}</figcaption></figure>
+        ))}
+      </div>
+    </Fragment>
+  </Screen>
 </Base>
 
 <style>
-  .person { display: grid; gap: 10px; justify-items: start; }
-  .avatar { width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; font-family: var(--font-display); font-size: 24px; font-weight: 600; color: var(--accent-ink); background: var(--accent); margin-bottom: 10px; }
+  .people { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+  .people li { display: flex; gap: 14px; align-items: center; padding: 10px; border: 1px solid var(--line); border-radius: 14px; }
+  .av { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: rgba(245,165,36,.14); color: var(--accent); font-family: var(--font-display); font-weight: 600; flex: none; }
+  .people span:last-child { display: grid; gap: 1px; }
+  .people strong { font-family: var(--font-display); font-size: 17px; font-weight: 600; }
+  .people em { font-style: normal; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .people small { font-size: 13.5px; color: var(--text-3); }
+  .mosaic { position: absolute; inset: 0; display: grid; grid-template-columns: 1.1fr 1fr; grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 6px; }
+  .m { position: relative; overflow: hidden; border-radius: 12px; }
+  .m0 { grid-row: 1 / 4; }
+  .m0 img { object-position: center 30%; }
+  .m img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
+  .m:hover img { transform: scale(1.05); }
+  .m figcaption { position: absolute; left: 10px; bottom: 10px; font-size: 12.5px; padding: 6px 10px; border-radius: 999px; background: rgba(11,11,12,.65); backdrop-filter: blur(6px); }
+  @media (max-width: 1023px), (max-height: 599px) { .mosaic { position: relative; height: 100%; min-height: 420px; } }
 </style>

@@ -1,0 +1,38 @@
+---
+import { needBySlug, type App } from '../lib/content';
+interface Props { app: App; i?: number }
+const { app: a, i = 0 } = Astro.props;
+---
+<a href={`/apps/${a.slug}`} class="app" data-need={a.need} data-sectors={a.sectors.join(' ')} style={`--i:${i}`}>
+  <div class="pic"><img src={a.image} alt={a.imageAlt} loading="lazy" style={`view-transition-name: app-${a.slug}`} /></div>
+  <div class="txt">
+    <span class="label">{needBySlug(a.need).label}</span>
+    <h3>{a.name}</h3>
+    <p>{a.oneLiner}</p>
+  </div>
+  <span class="go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+</a>
+<style>
+  .app { position: relative; display: flex; flex-direction: column; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); overflow: hidden; transition: border-color .25s, transform .35s var(--ease); }
+  .app:hover { border-color: #3d3a36; transform: translateY(-3px); }
+  .pic { aspect-ratio: 16 / 10; overflow: hidden; background: #0e0e10; }
+  .pic img { width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--ease); }
+  .app:hover .pic img { transform: scale(1.05); }
+  .txt { display: grid; gap: 6px; padding: 16px 18px 20px; }
+  .label { color: var(--accent); }
+  h3 { font-family: var(--font-display); font-weight: 600; font-size: 19px; letter-spacing: -0.015em; line-height: 1.15; }
+  p { font-size: 14px; line-height: 1.5; color: var(--text-3); }
+  .go { position: absolute; right: 12px; top: 12px; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: rgba(11,11,12,.6); border: 1px solid rgba(244,241,236,.18); backdrop-filter: blur(6px); transition: background-color .25s, color .25s, transform .35s var(--ease); }
+  .go svg { width: 13px; height: 13px; }
+  .app:hover .go { background: var(--accent); color: #111; border-color: var(--accent); transform: rotate(-45deg); }
+  .app[hidden] { display: none; }
+  @media (max-width: 640px) {
+    .app { flex-direction: row; align-items: stretch; }
+    .app:hover { transform: none; }
+    .pic { flex: 0 0 36%; aspect-ratio: auto; min-height: 118px; }
+    .txt { padding: 12px 14px; align-content: center; gap: 4px; }
+    h3 { font-size: 17px; }
+    p { font-size: 13.5px; }
+    .go { display: none; }
+  }
+</style>

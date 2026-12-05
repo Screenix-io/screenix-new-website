@@ -5,7 +5,7 @@
   "title": "AI applications for physical retail",
   "homeTitle": "Help shoppers discover, compare and decide.",
   "homeText": "Support your store teams. Make flagship and everyday stores more engaging.",
-  "intro": "Shoppers expect the intelligence they know from webshops. Screenix brings it into the store, from flagship locations to large chains.",
+  "intro": "Help shoppers discover, compare and decide, and give store teams support on the floor. From flagship locations to large chains.",
   "segments": [
     "Fashion and footwear",
     "Beauty",
@@ -33,7 +33,7 @@
     "title": "Built for chains",
     "text": "Central management, remote updates and rollout across many stores."
   },
-  "image": "/images/lolaliza.jpg",
-  "imageAlt": "Hyperrealistic 3D fashion model on the LolaLiza spatial display",
-  "imagePos": "center 20%"
+  "image": "/images/gen/retail.webp",
+  "imageAlt": "A spatial display in a fashion store, shoppers stop to look",
+  "imagePos": "center"
 }

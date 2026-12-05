@@ -1,0 +1,84 @@
+---
+// App catalogue with filters on need (and optionally sector). ?need= and ?sector= preselect.
+import AppCard from './AppCard.astro';
+import { apps, needs, industries, type App } from '../lib/content';
+interface Props { list?: App[]; sectors?: boolean }
+const { list = apps, sectors = false } = Astro.props;
+---
+<div class="cat" data-cat>
+  <div class="filters" role="group" aria-label="Filter apps">
+    <button aria-pressed="true" data-need="all">All</button>
+    {needs.map((n) => <button aria-pressed="false" data-need={n.slug}>{n.label}</button>)}
+    {sectors && (
+      <span class="sep" aria-hidden="true"></span>
+      <select data-sector aria-label="Sector">
+        <option value="all">All sectors</option>
+        {industries.map((i) => <option value={i.slug}>{i.name}</option>)}
+      </select>
+    )}
+  </div>
+  <p class="need-text" data-need-text aria-live="polite"></p>
+  <div class="grid">
+    {list.map((a, i) => <AppCard app={a} i={i} />)}
+    <a href="/how-it-works" class="fill" data-fill>
+      <span class="label">Need something else?</span>
+      <strong>We design and build for your customer journey.</strong>
+      <span class="btn btn--primary">How we build</span>
+    </a>
+  </div>
+  <script type="application/json" data-needs set:html={JSON.stringify(Object.fromEntries(needs.map((n) => [n.slug, n.text])))} />
+</div>
+<style>
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .filters button { border: 1px solid var(--line-2); background: transparent; color: var(--text-3); border-radius: 999px; padding: 9px 16px; font-size: 14px; font-weight: 500; transition: all .2s; }
+  .filters button:hover { color: var(--text); border-color: #55525a; }
+  .filters button[aria-pressed='true'] { background: var(--text); color: #111; border-color: var(--text); }
+  .sep { width: 1px; height: 24px; background: var(--line-2); margin: 0 6px; }
+  select { background: var(--surface-2); color: var(--text-2); border: 1px solid var(--line-2); border-radius: 999px; padding: 9px 14px; font: inherit; font-size: 14px; }
+  .need-text { min-height: 1.5em; margin: 14px 0 22px; color: var(--muted); font-size: 15px; }
+  .fill { display: grid; align-content: center; justify-items: start; gap: 12px; padding: 24px clamp(20px, 3vw, 40px); border-radius: var(--radius); border: 1px dashed var(--line-2); background: radial-gradient(ellipse 80% 120% at 100% 0%, rgba(245,165,36,.1), transparent 60%); min-height: 180px; }
+  .fill .label { color: var(--accent); }
+  .fill strong { font-family: var(--font-display); font-weight: 600; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.25; letter-spacing: -0.015em; max-width: 30ch; }
+  .fill:hover .btn { background: #ffb53d; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 16px; }
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-cat]').forEach((root) => {
+    const texts: Record<string, string> = JSON.parse(root.querySelector('[data-needs]')!.textContent!);
+    const btns = [...root.querySelectorAll<HTMLButtonElement>('button[data-need]')];
+    const sel = root.querySelector<HTMLSelectElement>('[data-sector]');
+    const cards = [...root.querySelectorAll<HTMLElement>('.app')];
+    const out = root.querySelector<HTMLElement>('[data-need-text]')!;
+    const grid = root.querySelector<HTMLElement>('.grid')!;
+    const fill = root.querySelector<HTMLElement>('[data-fill]')!;
+    // The last tile stretches to close the final row, whatever the filter or width.
+    const span = () => {
+      const cols = getComputedStyle(grid).gridTemplateColumns.split(' ').length;
+      const n = cards.filter((c) => !c.hidden).length % cols;
+      fill.style.gridColumn = `span ${n === 0 ? cols : cols - n}`;
+    };
+    new ResizeObserver(span).observe(grid);
+    let need = 'all', sector = 'all';
+    const apply = (push = false) => {
+      btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.need === need)));
+      cards.forEach((c) => {
+        const ok = (need === 'all' || c.dataset.need === need) && (sector === 'all' || (c.dataset.sectors || '').split(' ').includes(sector));
+        c.hidden = !ok;
+      });
+      span();
+      out.textContent = need === 'all' ? `${cards.length} applications that already run in real spaces. Pick a need to narrow it down.` : texts[need];
+      if (push) {
+        const u = new URL(location.href);
+        need === 'all' ? u.searchParams.delete('need') : u.searchParams.set('need', need);
+        if (sel) sector === 'all' ? u.searchParams.delete('sector') : u.searchParams.set('sector', sector);
+        history.replaceState(null, '', u.pathname + u.search + u.hash);
+      }
+    };
+    btns.forEach((b) => b.addEventListener('click', () => { need = b.dataset.need!; apply(true); }));
+    sel?.addEventListener('change', () => { sector = sel.value; apply(true); });
+    const q = new URLSearchParams(location.search);
+    if (q.get('need') && btns.some((b) => b.dataset.need === q.get('need'))) need = q.get('need')!;
+    if (sel && q.get('sector')) { sector = q.get('sector')!; sel.value = sector; }
+    apply();
+  });
+</script>

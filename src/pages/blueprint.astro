@@ -1,45 +1,52 @@
 ---
 import Base from '../layouts/Base.astro';
+const flow = [
+  ['A thirty-minute conversation', 'Your stores, what works, what frustrates you, where you want to be in two years. No pitch, no slides.'],
+  ['A one-page strategic document', 'Which AI experience applications fit your context, what to start with and why, and what comparable retailers are seeing.'],
+  ['An optional walkthrough', 'If you want, we go through it together on a short follow-up call.'],
+];
 ---
-<Base title="Your AI Experience Blueprint" description="A custom strategy for bringing AI-driven experiences to your physical spaces. Built for your context, not from a template.">
-  <section class="container bp">
+<Base title="Your AI Experience Blueprint" description="A custom strategy for bringing AI-driven experiences to your physical spaces. Built for your context, not from a template." fit>
+  <div class="bp">
     <div class="intro">
-      <p class="eyebrow">AI Experience Blueprint</p>
-      <h1 class="display">Your AI Experience Blueprint.</h1>
-      <p class="lead">A custom strategy for bringing AI-driven customer experiences to your stores. Built for your context, not from a template.</p>
-
-      <ol class="flow">
-        <li><span class="n">01</span><div><h2>A thirty-minute conversation</h2><p class="body">You talk about your stores, what works, what frustrates you, and where you want to be in two years. We listen. No pitch, no slides.</p></div></li>
-        <li><span class="n">02</span><div><h2>A one-page strategic document</h2><p class="body">A few days later you receive a document written for your situation: which AI-driven experience applications fit your context, what to start with and why, and what comparable retailers are seeing in terms of results.</p></div></li>
-        <li><span class="n">03</span><div><h2>An optional walkthrough</h2><p class="body">If you want, we walk through it together on a short follow-up call.</p></div></li>
+      <p class="kicker enter" style="--i:0">AI Experience Blueprint</p>
+      <h1 class="display title" data-split>Your AI Experience Blueprint.</h1>
+      <p class="lead enter" style="--i:1">A custom strategy for bringing AI-driven customer experiences to your stores. Built for your context, not from a template.</p>
+      <ol class="flow enter" style="--i:2">
+        {flow.map(([t, d], i) => <li><span>{String(i + 1).padStart(2, '0')}</span><div><strong>{t}</strong><p>{d}</p></div></li>)}
       </ol>
-      <p class="note">No cost, no obligations, no strings. Whether or not we ever work together, you walk away with a document you can take into your next strategy meeting.</p>
+      <p class="note enter" style="--i:3">No cost, no obligations. You walk away with a document you can take into your next strategy meeting.</p>
     </div>
 
-    <form class="form card" name="blueprint" method="POST" action="/thanks" data-netlify="true" netlify-honeypot="bot-field">
+    <form class="form card enter" style="--i:2" name="blueprint" method="POST" action="/thanks" data-netlify="true" netlify-honeypot="bot-field">
       <input type="hidden" name="form-name" value="blueprint" />
       <p class="hidden"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
-      <h2 class="display full" style="font-size:28px">Request your blueprint</h2>
+      <h2 class="display h2 full">Request your blueprint</h2>
       <div class="field"><label for="bfirst">First name *</label><input id="bfirst" name="firstName" required autocomplete="given-name" /></div>
       <div class="field"><label for="blast">Last name *</label><input id="blast" name="lastName" required autocomplete="family-name" /></div>
       <div class="field"><label for="bcompany">Company *</label><input id="bcompany" name="company" required autocomplete="organization" /></div>
       <div class="field"><label for="bemail">Email *</label><input id="bemail" name="email" type="email" required autocomplete="email" /></div>
       <div class="field full"><label for="brole">Role or title (optional)</label><input id="brole" name="role" autocomplete="organization-title" /></div>
-      <div class="field full"><label for="bchallenge">What is your biggest in-store challenge right now? (optional)</label><textarea id="bchallenge" name="challenge"></textarea></div>
+      <div class="field full"><label for="bchallenge">Your biggest in-store challenge right now? (optional)</label><textarea id="bchallenge" name="challenge" rows="3"></textarea></div>
       <div class="full"><button type="submit" class="btn btn--primary">Request my blueprint</button></div>
     </form>
-  </section>
+  </div>
 </Base>
 
 <style>
-  .bp { padding-block: clamp(56px, 8vw, 110px) var(--section); display: flex; flex-wrap: wrap; gap: clamp(32px, 5vw, 64px); align-items: flex-start; }
-  .intro { flex: 1 1 440px; display: grid; gap: 24px; }
-  .intro h1 { font-size: clamp(40px, 5vw, 68px); line-height: 1; }
-  .flow { display: grid; border-top: 1px solid var(--line); margin-top: 8px; }
-  .flow li { display: flex; gap: 20px; padding: 22px 0; border-bottom: 1px solid var(--line); }
-  .flow .n { font-family: var(--font-display); font-size: 28px; color: var(--accent); font-weight: 600; min-width: 44px; }
-  .flow h2 { font-size: 19px; margin-bottom: 6px; }
-  .note { font-size: 16px; color: var(--text-2); padding: 20px 24px; border-radius: var(--radius-sm); border: 1px solid rgba(245,165,36,.3); background: rgba(245,165,36,.07); }
-  .form { flex: 1 1 460px; position: sticky; top: 120px; }
-  @media (max-width: 900px) { .form { position: static; } }
+  .bp { display: grid; gap: 20px; padding-top: 20px; }
+  .intro { display: grid; gap: 16px; align-content: start; }
+  .intro .lead { max-width: 50ch; }
+  .flow { display: grid; gap: 4px; max-width: 520px; }
+  .flow li { display: flex; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .flow span { font-size: 11px; color: var(--accent); letter-spacing: .1em; padding-top: 4px; }
+  .flow strong { font-family: var(--font-display); font-size: 17px; font-weight: 600; }
+  .flow p { font-size: 14px; color: var(--muted); margin-top: 3px; line-height: 1.45; }
+  .note { font-size: 14px; color: var(--text-3); max-width: 50ch; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(18px, 2.2vw, 30px); }
+  @media (min-width: 1024px) and (min-height: 600px) {
+    .bp { height: 100%; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--gap); padding-top: 0; }
+    .intro { padding: clamp(14px, 3.2vh, 40px) clamp(16px, 2.4vw, 44px) 0 clamp(6px, 1.2vw, 20px); overflow-y: auto; }
+    .form { align-content: center; overflow-y: auto; }
+  }
 </style>

@@ -1,0 +1,30 @@
+{
+  "slug": "interaction-dashboard",
+  "order": 3,
+  "need": "measure",
+  "name": "Interaction dashboard",
+  "oneLiner": "See what people tap, choose and combine, per screen and per store.",
+  "visitor": "Doesn't see it. Your team does: one view of every interaction, across screens and stores.",
+  "challenge": "In-store interactions go unmeasured.",
+  "potential": "Input for content, merchandising and roll-out decisions.",
+  "youNeed": "Comes with every interactive app. Sales figures only with a POS link.",
+  "how": [
+    "Every app logs its interactions",
+    "The dashboard groups them per screen and store",
+    "Your team reviews and decides what comes next"
+  ],
+  "learn": "Taps, selections, dwell time, QR scans and survey answers.",
+  "sectors": [
+    "retail",
+    "corporate"
+  ],
+  "image": "/images/gen/app-dashboard.webp",
+  "imageAlt": "Mockup of the Screenix interaction dashboard",
+  "demo": "dashboard",
+  "case": null,
+  "related": [
+    "visitor-zone-insights",
+    "shop-the-look"
+  ],
+  "more": null
+}

@@ -1,0 +1,29 @@
+{
+  "slug": "modular-product-builder",
+  "order": 2,
+  "need": "choose",
+  "name": "Modular product builder",
+  "oneLiner": "Stack, open and compare modular systems on screen.",
+  "visitor": "Builds a system, opens every box and compares, without waiting for staff.",
+  "challenge": "Compatibility is hard to grasp on a shelf.",
+  "potential": "Confident purchases and accessory upsell.",
+  "youNeed": "A kiosk, product data.",
+  "how": [
+    "Pick a base",
+    "Stack modules and open them",
+    "Save or share the build"
+  ],
+  "learn": "Builds, module combinations and saved lists.",
+  "sectors": [
+    "retail"
+  ],
+  "image": "/images/gen/app-modular.webp",
+  "imageAlt": "A tradesman building a modular storage system on a kiosk in a DIY store",
+  "demo": null,
+  "case": null,
+  "related": [
+    "product-configurator",
+    "product-finder"
+  ],
+  "more": null
+}

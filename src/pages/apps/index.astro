@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import Catalogue from '../../components/Catalogue.astro';
+import { apps } from '../../lib/content';
+---
+<Base title="Ready-made AI apps" description={`${apps.length} ready-made AI applications for stores, offices and experience centers, ready to deploy or to build on.`}>
+  <section class="sec wrap" style="padding-top:clamp(40px,6vw,72px)">
+    <div class="sec-head">
+      <p class="kicker">Ready-made apps</p>
+      <h1 class="sec-title" style="font-size:clamp(34px,4vw,56px)" data-split>What we already built.</h1>
+      <p class="lead">Applications that already run in real spaces. Deploy one as it is, or use it as the starting point for a solution built for your customer journey.</p>
+    </div>
+    <Catalogue sectors />
+  </section>
+  <section class="wrap">
+    <div class="ask">
+      <p>Most projects go further than one app. We build for your customer journey.</p>
+      <a href="/how-it-works" class="btn btn--primary">How we build</a>
+    </div>
+  </section>
+</Base>
+<style>
+  .ask { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 32px; padding: 24px 28px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); }
+  .ask p { font-family: var(--font-display); font-size: 19px; }
+</style>

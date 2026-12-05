@@ -1,0 +1,92 @@
+---
+import Base from '../layouts/Base.astro';
+import EngineMap from '../components/EngineMap.astro';
+import Journey from '../components/Journey.astro';
+const steps = [
+  ['Map the journey', 'Together we look at your customers, your space and your goals, and choose the moment worth improving first.'],
+  ['Design and build', 'We design the experience in your brand and build it on our engines, with your products and content. Installed with you or your integrator.'],
+  ['Measure and scale', 'We review the interactions, improve what matters and roll out to more locations.'],
+];
+const blocks = [
+  { t: 'Edge, cloud or hybrid', d: 'We choose the architecture per app: local processing for real-time interaction and reliability, cloud for powerful AI models and central management, hybrid when you need both. Not tied to a single AI model provider.' },
+  { t: 'Hardware', d: 'Touchscreens, kiosks, mirrors, spatial displays, LED walls and sensors. We work with hardware partners or provide our own solution.', link: { href: '/samsung-spatial-content', label: 'Samsung spatial content' } },
+  { t: 'Service after go-live', d: 'Monitoring, remote updates and monthly content updates keep every app fresh, in one location or many.' },
+  { t: 'Privacy', d: 'Always built with privacy in mind.' },
+];
+---
+<Base title="How we build" description="Screenix designs and builds AI applications around your customer journey, from pilot to scalable solution.">
+  <section class="wrap sec head">
+    <p class="kicker">How we build</p>
+    <h1 class="sec-title big" data-split>Built for your customer journey.</h1>
+    <p class="lead">No two spaces work the same way. We start from the moments that matter to your customers and build the application that fits them, on AI-driven engines we already use in live projects. Unique to you, without starting from zero.</p>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="jr-t">
+    <div class="sec-head"><p class="kicker">The journey</p><h2 id="jr-t" class="sec-title">Every moment is an opportunity.</h2></div>
+    <Journey />
+  </section>
+
+  <section class="wrap sec" aria-labelledby="proc-t">
+    <div class="sec-head"><p class="kicker">The project</p><h2 id="proc-t" class="sec-title">Start with one moment. Scale what works.</h2></div>
+    <ol class="steps">
+      {steps.map(([t, d], i) => <li><span class="n">{String(i + 1).padStart(2, '0')}</span><h3>{t}</h3><p>{d}</p></li>)}
+    </ol>
+    <div class="pilot">
+      <h3>From pilot to scalable solution.</h3>
+      <p>Start with a 90-day pilot: one clear opportunity, one application, agreed success criteria and interaction data where available. What works becomes a scalable solution, rolled out location by location. Scope, timing and terms are agreed together.</p>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="eng-t">
+    <div class="sec-head row">
+      <div style="display:grid;gap:12px"><p class="kicker">The engines</p><h2 id="eng-t" class="sec-title">AI-driven engines underneath everything we build.</h2></div>
+      <p class="hint">Hover a need or an engine to see how they connect.</p>
+    </div>
+    <div class="mapbox"><EngineMap /></div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="run-t">
+    <div class="sec-head"><h2 id="run-t" class="sec-title">Built to run every day.</h2></div>
+    <div class="grid">
+      {blocks.map((b) => (
+        <div class="card">
+          <h3>{b.t}</h3>
+          <p>{b.d}</p>
+          {b.link && <a href={b.link.href} class="link">{b.link.label}</a>}
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="cta">
+      <h2 class="sec-title">Let's map your customer journey.</h2>
+      <div class="btn-row">
+        <a href="/contact?reason=demo" class="btn btn--primary">Book a demo</a>
+        <a href="/apps" class="btn btn--ghost">See what we already built</a>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .head { display: grid; gap: 16px; padding-bottom: clamp(48px, 6vw, 80px); }
+  .big { font-size: clamp(36px, 4.4vw, 64px); max-width: 14ch; }
+  .lead { max-width: 52ch; }
+  .hint { color: var(--muted); font-size: 15px; }
+  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .steps li { padding: 22px 22px 26px; border-top: 2px solid var(--accent); background: linear-gradient(180deg, rgba(245,165,36,.06), rgba(245,165,36,0) 70%); border-radius: 0 0 var(--radius) var(--radius); }
+  .steps .n { font-size: 12px; letter-spacing: .14em; color: var(--accent); }
+  .steps h3 { margin-top: 10px; font-family: var(--font-display); font-size: 20px; font-weight: 600; letter-spacing: -0.015em; }
+  .steps p { margin-top: 8px; font-size: 15px; color: var(--text-3); line-height: 1.55; }
+  .pilot { margin-top: 16px; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); gap: 12px 32px; align-items: center; padding: clamp(22px, 3vw, 34px); border-radius: var(--radius); border: 1px solid rgba(245,165,36,.35); background: rgba(245,165,36,.05); }
+  .pilot h3 { font-family: var(--font-display); font-size: clamp(20px, 2vw, 26px); font-weight: 600; letter-spacing: -0.02em; }
+  .pilot p { color: var(--text-2); font-size: 15.5px; line-height: 1.6; }
+  .mapbox { position: relative; border-radius: 22px; border: 1px solid var(--line); background: var(--surface); overflow: hidden; }
+  @media (min-width: 1024px) and (min-height: 600px) { .mapbox { height: 540px; } }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .grid .card { display: grid; gap: 10px; align-content: start; justify-items: start; }
+  .grid h3 { font-family: var(--font-display); font-size: 19px; font-weight: 600; }
+  .grid p { color: var(--text-3); font-size: 15px; line-height: 1.55; }
+  .cta { display: grid; gap: 22px; justify-items: start; padding: clamp(32px, 5vw, 64px); border-radius: 22px; border: 1px solid var(--line); background: radial-gradient(ellipse 60% 120% at 100% 0%, rgba(245,165,36,.14), transparent 60%), var(--surface); }
+  @media (max-width: 900px) { .steps { grid-template-columns: 1fr; } .pilot { grid-template-columns: 1fr; } }
+</style>
