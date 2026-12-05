@@ -10,10 +10,8 @@
   "technology": null,
   "quote": null,
   "link": null,
-  "image": "/images/kbc-wave.jpg",
-  "imageAlt": "Interactive AI installation in the KBC experience space The Wave",
-  "gallery": [
-    "/images/kbc-entrance.jpg"
-  ],
+  "image": "/images/kbc-entrance.jpg",
+  "imageAlt": "Entrance of KBC The Wave with colourful clouds and the line Curious minds wanted",
+  "gallery": [],
   "featured": true
 }
