@@ -40,6 +40,16 @@
   to = "/how-it-works"
   status = 301
 
+# Prospect demos: one page, preset by path (see PRESETS in the page)
+[[redirects]]
+  from = "/demo/sleeplife"
+  to = "/demo/intelligent-showroom/index.html"
+  status = 200
+[[redirects]]
+  from = "/demo/sleeplife/*"
+  to = "/demo/intelligent-showroom/index.html"
+  status = 200
+
 [[headers]]
   for = "/*"
   [headers.values]
@@ -50,3 +60,7 @@
   for = "/_astro/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+[[headers]]
+  for = "/demo/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
