@@ -2,207 +2,247 @@
 import Base from '../layouts/Base.astro';
 import Hero from '../components/home/Hero.astro';
 import Logos from '../components/Logos.astro';
-import AppCard from '../components/AppCard.astro';
-import Journey from '../components/Journey.astro';
-import { cases, apps } from '../lib/content';
-const shelf = apps.slice(0, 8);
-const more = apps.slice(8);
-const proof = ['lolaliza-wijnegem', 'kbc-the-wave', 'zeb-shop-the-look', 'discorp-digital-human'].map((s) => cases.find((c) => c.slug === s)!);
-const why = [
-  { t: 'Help that feels personal, the moment it\'s needed.', i: 'M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z' },
-  { t: 'Advice and answers, even when staff are busy.', i: 'M4 5h16v10H9l-5 4z' },
-  { t: 'Screens that respond to who is in front of them.', i: 'M3 5h18v11H3zM8 20h8M12 16v4' },
-  { t: 'Insight into what visitors actually do and choose.', i: 'M4 20V10M10 20V4M16 20v-7M22 20H2' },
-];
+import CategoryIndex from '../components/CategoryIndex.astro';
+import { cases, caseCategories } from '../lib/content';
+const featured = cases.find((c) => c.slug === 'lolaliza-wijnegem')!;
+const more = ['kbc-the-wave', 'zeb-shop-the-look', 'discorp-digital-human'].map((s) => cases.find((c) => c.slug === s)!);
 const steps = [
-  ['Map the journey', 'Together we look at your customers, your space and your goals, and choose the moment worth improving first.'],
-  ['Design and build', 'We design the experience in your brand and build it on our engines, with your products and content. Installed with you or your integrator.'],
-  ['Measure and scale', 'We review the interactions, improve what matters and roll out to more locations.'],
+  ['Map the journey', 'We look at your visitors, your space and your goals, and pick the moment worth improving first.'],
+  ['Design and build', 'We design the experience in your brand and build it on proven application categories, with your products and content.'],
+  ['Measure and scale', 'We review the interactions, improve what matters and roll out location by location.'],
 ];
 const takes = [
-  ['Screens', 'Many apps run on screens you already have. Some need a touchscreen, a spatial display or a sensor. We work with hardware partners or provide our own solution.'],
-  ['Content', 'Your product images, brand guidelines and product knowledge. Monthly content updates keep every app fresh.'],
+  ['Screens', 'Many applications run on screens you already have. Some need touch, a spatial display or a sensor. We work with hardware partners or provide our own solution.'],
+  ['Content', 'Your product images, brand guidelines and product knowledge. Monthly content updates keep every application fresh.'],
   ['Privacy', 'Always built with privacy in mind.'],
 ];
 const faq = [
-  ['Can you build something specific for us?', 'Yes, that is most of what we do. We design the application around your customer journey and build it on engines that already run in live projects, so you do not start from zero.'],
-  ['Do we need new screens?', 'Not always. Many apps run on existing screens; some need touch, a camera or a spatial display. We advise per app.'],
-  ['How long until it runs?', 'It depends on the app and your space. We start with a small pilot, which can go live quickly, and scale from there.'],
-  ['Can it run in many locations?', 'Yes. Apps are managed centrally, updated remotely and adapted per market and assortment.'],
+  ['Can you build something specific for us?', 'Yes, that is most of what we do. We design the application around your customer journey and build it on application categories that already run in live projects, so you do not start from zero.'],
+  ['Can screens in our stores generate advertising revenue?', 'Yes. For retail media networks we build interactive formats that brands can buy: games, product finders, configurators and generated visuals, with interaction reporting per campaign. We start with one format in a few stores.'],
+  ['Do we need new screens?', 'Not always. Many applications run on existing screens; some need touch, a camera or a spatial display. We advise per application.'],
+  ['How long until it runs?', 'It depends on the application and your space. We start with a 90-day pilot, which can go live quickly, and scale from there.'],
+  ['Can it run in many locations?', 'Yes. Applications are managed centrally, updated remotely and adapted per market and assortment.'],
   ['Who installs it?', 'We do, or your own integrator, with our support.'],
-  ['What about privacy?', 'Every app is built with privacy in mind, from the first sketch to the roll-out.'],
+  ['What about privacy?', 'Every application is built with privacy in mind, from the first sketch to the roll-out.'],
 ];
 ---
 <Base>
   <Hero />
   <div class="wrap logos-row"><Logos /></div>
 
-  <section class="sec wrap why" aria-labelledby="why-t">
-    <div class="sec-head">
-      <h2 id="why-t" class="sec-title">A better customer experience, in every physical space.</h2>
-      <p class="lead">Visitors expect personal, intuitive help. Most screens only broadcast.</p>
+  <section class="who" aria-labelledby="who-t">
+    <h2 id="who-t" class="sr">Who we build for</h2>
+    <div class="split">
+      <a href="/retail" class="half">
+        <img src="/images/gen/corporate.webp" alt="A visitor talks to a digital human assistant in the lobby of an experience center" loading="lazy" />
+        <div class="half-in">
+          <span class="kicker">Retail &amp; commercial spaces</span>
+          <p class="big">Better experiences and more conversion in stores, showrooms, branches and experience centers.</p>
+          <span class="go">For stores and spaces <i aria-hidden="true">→</i></span>
+        </div>
+      </a>
+      <a href="/retail-media" class="half">
+        <img src="/images/gen/retail-media.webp" alt="A shopper plays a branded mini-game on an interactive screen in a supermarket aisle" loading="lazy" />
+        <div class="half-in">
+          <span class="kicker">Retail media networks</span>
+          <p class="big">Turn in-store screens into interactive formats brands pay more for.</p>
+          <span class="go">For retail media <i aria-hidden="true">→</i></span>
+        </div>
+      </a>
     </div>
-    <ul class="why-grid">
-      {why.map((w) => (
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d={w.i} fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>{w.t}</span></li>
+    <p class="wrap dooh"><a href="/dooh">Own DOOH inventory? See our premium interactive formats.</a></p>
+  </section>
+
+  <section class="cats" aria-labelledby="cats-t">
+    <div class="wrap">
+      <div class="cats-head">
+        <p class="kicker">Application categories</p>
+        <h2 id="cats-t" class="sec-title">Different spaces. Different goals. <span>The same six application categories.</span></h2>
+      </div>
+      <CategoryIndex light />
+      <a href="/apps" class="cats-all">See all applications</a>
+    </div>
+  </section>
+
+  <section id="build" class="wrap sec build" aria-labelledby="build-t">
+    <div class="build-head">
+      <p class="kicker">How we build</p>
+      <h2 id="build-t" class="sec-title">Built for your customer journey. Without starting from zero.</h2>
+    </div>
+    <ol class="line">
+      {steps.map(([t, d], i) => (
+        <li><span class="dot" aria-hidden="true"></span><span class="n">{String(i + 1).padStart(2, '0')}</span><h3>{t}</h3><p>{d}</p></li>
       ))}
-    </ul>
-    <p class="close">Screenix turns screens into touchpoints that attract, advise and learn. <span>A better experience for your customers, better results for you.</span></p>
-  </section>
-
-  <section id="journey" class="wrap sec" aria-labelledby="journey-t">
-    <div class="built">
-      <div class="sec-head">
-        <p class="kicker">Built for you</p>
-        <h2 id="journey-t" class="sec-title big">Built for your customer journey.</h2>
-        <p class="lead">No two spaces work the same way. We start from the moments that matter in your customer journey and build the application that fits them, on AI-driven engines we already use in live projects. Unique to you, without starting from zero.</p>
-      </div>
-      <Journey />
-      <ol class="steps">
-        {steps.map(([t, d], i) => <li><span class="n">{String(i + 1).padStart(2, '0')}</span><h3>{t}</h3><p>{d}</p></li>)}
-      </ol>
-      <div class="pilot">
-        <h3>From pilot to scalable solution.</h3>
-        <p>Start with a 90-day pilot: one clear opportunity, one application, agreed success criteria and interaction data where available. What works becomes a scalable solution, rolled out location by location. Scope, timing and terms are agreed together.</p>
-      </div>
-      <div class="btn-row">
-        <a href="/contact?reason=demo" class="btn btn--primary">Talk about your journey</a>
-        <a href="/how-it-works" class="link">How we build</a>
-      </div>
+      <li class="dest">
+        <span class="dot" aria-hidden="true"></span>
+        <span class="n">Start here</span>
+        <h3>90-day pilot</h3>
+        <p>One opportunity, one application, agreed success criteria. What works scales location by location.</p>
+      </li>
+    </ol>
+    <div class="btn-row">
+      <a href="/contact?reason=demo" class="btn btn--primary">Talk about your journey</a>
+      <a href="/how-it-works" class="btn btn--ghost">How we build</a>
     </div>
   </section>
 
-  <section id="apps" class="sec wrap" aria-labelledby="apps-t">
-    <div class="sec-head row">
-      <div style="display:grid;gap:12px;max-width:620px">
-        <p class="kicker">Ready-made</p>
-        <h2 id="apps-t" class="sec-title">Or start from what we already built.</h2>
-        <p class="lead">Applications that already run in real spaces. Deploy one as it is, or use it as the starting point for your own.</p>
-      </div>
-      <a href="/apps" class="link">All ready-made apps</a>
-    </div>
-    <div class="shelf">{shelf.map((a, i) => <AppCard app={a} i={i} />)}</div>
-    <p class="also"><span class="label">Also ready</span>{more.map((a) => <a href={`/apps/${a.slug}`}>{a.name}</a>)}</p>
-  </section>
-
-  <section class="sec wrap" aria-labelledby="proof-t">
-    <div class="sec-head row">
+  <section class="proof" aria-labelledby="proof-t">
+    <div class="wrap proof-head">
       <h2 id="proof-t" class="sec-title">Running in real spaces</h2>
       <a href="/work" class="link">All work</a>
     </div>
-    <div class="proof">
-      {proof.map((c, i) => (
-        <a href={`/work#${c.slug}`} class:list={['case', { wide: i === 0 }]}>
-          {c.image ? <div class="cpic"><img src={c.image} alt={c.imageAlt} loading="lazy" style={`view-transition-name: case-${c.slug}`} />{c.imageNote && <span class="imgnote">{c.imageNote}</span>}</div> : <div class="cpic none" aria-hidden="true"><span>{c.client}</span></div>}
-          <div class="ctxt">
-            <span class="label">{c.sector}</span>
-            <h3>{c.title}</h3>
-            <p>{c.summary}</p>
-            {c.quote && <blockquote>“{c.quote.text}”<cite>{c.quote.by}</cite></blockquote>}
-          </div>
-        </a>
+    <a href={`/work#${featured.slug}`} class="feat">
+      <div class="feat-pic"><img src={featured.image!} alt={featured.imageAlt} loading="lazy" style={`view-transition-name: case-${featured.slug}`} /></div>
+      <div class="feat-txt">
+        <span class="label">{featured.sector}{caseCategories(featured).map((k) => ` · ${k.label}`).join('')}</span>
+        <h3>{featured.title}</h3>
+        <p>{featured.summary}</p>
+        {featured.quote && <blockquote>“{featured.quote.text}”<cite>{featured.quote.by}</cite></blockquote>}
+        <span class="link">Read the case</span>
+      </div>
+    </a>
+    <ul class="wrap strip">
+      {more.map((c) => (
+        <li>
+          <a href={`/work#${c.slug}`}>
+            <span class="thumb">{c.image && <img src={c.image} alt="" loading="lazy" />}</span>
+            <span class="st">
+              <span class="label">{c.client}{caseCategories(c).map((k) => ` · ${k.label}`).join('')}{c.imageNote ? ` · ${c.imageNote}` : ''}</span>
+              <strong>{c.title}</strong>
+            </span>
+          </a>
+        </li>
       ))}
-    </div>
+    </ul>
   </section>
 
-  <section class="sec wrap" aria-labelledby="takes-t">
-    <div class="sec-head"><h2 id="takes-t" class="sec-title">What it takes</h2></div>
-    <div class="takes">
-      {takes.map(([t, d]) => <div class="card"><h3>{t}</h3><p>{d}</p></div>)}
+  <section class="wrap sec qa" aria-labelledby="qa-t">
+    <div class="qa-left">
+      <h2 id="qa-t" class="sec-title">Questions buyers ask</h2>
+      <dl class="takes">
+        <p class="label">What it takes</p>
+        {takes.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}
+      </dl>
     </div>
-  </section>
-
-  <section class="sec wrap faq-wrap" aria-labelledby="faq-t">
-    <h2 id="faq-t" class="sec-title">Questions buyers ask</h2>
     <div class="faq">
       {faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
     </div>
   </section>
 
-  <section class="wrap">
-    <div class="cta">
-      <img src="/images/gen/hero-store.webp" alt="" loading="lazy" />
-      <div class="cta-in">
-        <h2 class="sec-title">Let's find the first app for your space.</h2>
-        <div class="btn-row">
-          <a href="/contact?reason=demo" class="btn btn--primary">Book a demo</a>
-          <a href="/contact?reason=visit" class="btn btn--ghost">Visit our demo space in Leuven</a>
-        </div>
+  <section class="close">
+    <img src="/images/gen/showroom.webp" alt="" loading="lazy" />
+    <div class="wrap close-in">
+      <h2 class="sec-title">Let's find the first application for your space.</h2>
+      <div class="btn-row">
+        <a href="/contact?reason=demo" class="btn btn--primary">Book a demo</a>
+        <a href="/contact?reason=visit" class="btn btn--ghost">Visit our demo space in Leuven</a>
       </div>
     </div>
   </section>
 </Base>
 
 <style>
-  .logos-row { padding-top: 8px; padding-bottom: 8px; }
-  .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
-  .why-grid li { display: grid; gap: 14px; align-content: start; padding: 22px; border-radius: var(--radius); border: 1px solid var(--line); background: linear-gradient(180deg, rgba(244,241,236,.03), rgba(244,241,236,0)); font-size: 16px; line-height: 1.45; color: var(--text-2); }
-  .why-grid svg { width: 26px; height: 26px; color: var(--accent); }
-  .close { margin-top: 26px; font-family: var(--font-display); font-size: clamp(18px, 1.6vw, 22px); line-height: 1.35; letter-spacing: -0.01em; max-width: 60ch; }
-  .close span { color: var(--muted); }
-  .built { position: relative; overflow: hidden; isolation: isolate; display: grid; gap: clamp(24px, 3vw, 36px); padding: clamp(28px, 4vw, 56px); border-radius: 26px; border: 1px solid rgba(245,165,36,.28); background: radial-gradient(ellipse 70% 60% at 85% 0%, rgba(245,165,36,.16), transparent 65%), radial-gradient(ellipse 50% 50% at 0% 100%, rgba(245,165,36,.06), transparent 70%), #121113; }
-  .built .sec-head { margin-bottom: 0; max-width: 760px; }
-  .built .big { font-size: clamp(32px, 3.8vw, 56px); }
-  .built .btn-row { align-items: center; gap: 22px; }
-  .shelf { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-  .also { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-top: 22px; font-size: 14.5px; color: var(--text-3); }
-  .also .label { margin-right: 4px; }
-  .also a { border-bottom: 1px solid var(--line-2); padding-bottom: 1px; transition: color .2s, border-color .2s; }
-  .also a:hover { color: var(--text); border-color: var(--text-3); }
-  @media (max-width: 1100px) { .shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 640px) { .shelf { grid-template-columns: 1fr; } }
+  .logos-row { padding-top: 22px; padding-bottom: 22px; }
 
-  .proof { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-  .case { display: flex; flex-direction: column; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); overflow: hidden; transition: border-color .25s; }
-  .case:hover { border-color: #3d3a36; }
-  .case.wide { grid-column: span 3; flex-direction: row; }
-  .cpic { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #0e0e10; }
-  .case.wide .cpic { aspect-ratio: auto; flex: 0 0 50%; position: relative; min-height: 420px; }
-  .case.wide .cpic img { position: absolute; inset: 0; object-position: center 30%; }
-  .cpic img { width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--ease); }
-  .case:hover .cpic img { transform: scale(1.04); }
-  .cpic.none { display: grid; place-items: center; background: radial-gradient(circle at 30% 30%, rgba(245,165,36,.18), transparent 60%), #121113; }
-  .cpic.none span { font-family: var(--font-display); font-size: 34px; font-weight: 600; letter-spacing: -0.03em; color: var(--text-2); }
-  .ctxt { display: grid; gap: 8px; padding: 20px 22px 24px; align-content: start; }
-  .case.wide .ctxt { padding: clamp(24px, 3vw, 40px); align-content: center; gap: 12px; }
-  .ctxt .label { color: var(--accent); }
-  .ctxt h3 { font-family: var(--font-display); font-weight: 600; font-size: 20px; letter-spacing: -0.015em; }
-  .case.wide h3 { font-size: clamp(22px, 2vw, 30px); }
-  .ctxt p { font-size: 14.5px; color: var(--text-3); line-height: 1.55; }
-  blockquote { margin: 8px 0 0; font-family: var(--font-display); font-size: 19px; line-height: 1.35; color: var(--text); }
+  /* Who we build for: one full-width split, two images, one sentence each */
+  .who { padding-top: clamp(48px, 6vw, 88px); }
+  .split { display: grid; grid-template-columns: 1fr 1fr; min-height: clamp(460px, 62vh, 680px); }
+  .half { position: relative; overflow: hidden; isolation: isolate; display: flex; align-items: flex-end; }
+  .half img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform 1.4s var(--ease); }
+  .half::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(8,8,9,.1) 0%, rgba(8,8,9,.2) 40%, rgba(8,8,9,.88) 100%); transition: background-color .4s; }
+  .half + .half { border-left: 1px solid rgba(244,241,236,.12); }
+  .half:hover img { transform: scale(1.04); }
+  .half-in { display: grid; gap: 14px; padding: clamp(24px, 4vw, 56px); max-width: 620px; }
+  .big { font-family: var(--font-display); font-weight: 600; font-size: clamp(24px, 2.6vw, 40px); line-height: 1.08; letter-spacing: -0.025em; }
+  .go { font-weight: 600; font-size: 15px; color: var(--accent); }
+  .go i { font-style: normal; display: inline-block; transition: transform .3s var(--ease); }
+  .half:hover .go i { transform: translateX(5px); }
+  .dooh { padding-top: 18px; font-size: 14.5px; color: var(--muted); }
+  .dooh a { border-bottom: 1px solid var(--line-2); padding-bottom: 1px; }
+  .dooh a:hover { color: var(--text); border-color: var(--accent); }
+
+  /* Categories: the one light section */
+  .cats { margin-top: clamp(64px, 8vw, 112px); background: #f4f1ec; color: #111; padding: clamp(64px, 8vw, 120px) 0; }
+  .cats-head { display: grid; gap: 14px; max-width: 900px; margin-bottom: clamp(32px, 5vw, 64px); }
+  .cats .kicker { color: #3b3935; }
+  .cats .sec-title { font-size: clamp(30px, 3.6vw, 54px); }
+  .cats .sec-title span { color: rgba(17,17,17,.42); }
+  .cats-all { display: inline-block; margin-top: 28px; font-weight: 600; border-bottom: 1.5px solid #111; padding-bottom: 2px; }
+  .cats-all:hover { color: #a86a00; border-color: #a86a00; }
+
+  /* How we build: one line, three stops and a destination */
+  .build-head { display: grid; gap: 12px; max-width: 760px; margin-bottom: clamp(36px, 5vw, 60px); }
+  .line { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.15fr); gap: 24px; margin-bottom: clamp(28px, 4vw, 44px); }
+  .line::before { content: ''; position: absolute; left: 0; right: 12%; top: 7px; height: 2px; background: linear-gradient(90deg, rgba(245,165,36,.25), var(--accent)); }
+  .line li { position: relative; display: grid; gap: 8px; align-content: start; padding-top: 34px; }
+  .line .dot { position: absolute; top: 0; left: 0; width: 16px; height: 16px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
+  .line .n { font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+  .line h3 { font-family: var(--font-display); font-size: 21px; font-weight: 600; letter-spacing: -0.015em; }
+  .line p { font-size: 15px; color: var(--text-3); line-height: 1.55; max-width: 32ch; }
+  .line .dest .dot { width: 22px; height: 22px; top: -3px; background: var(--accent); box-shadow: 0 0 0 8px rgba(245,165,36,.14), 0 0 30px rgba(245,165,36,.5); }
+  .line .dest h3 { font-size: clamp(26px, 2.4vw, 34px); }
+  .line .dest p { color: var(--text-2); }
+
+  /* Proof: one big case, the rest as a slim strip */
+  .proof-head .link { white-space: nowrap; }
+  .proof-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: clamp(24px, 3vw, 36px); }
+  .feat { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); min-height: clamp(420px, 56vh, 620px); background: #121113; border-block: 1px solid var(--line); }
+  .feat-pic { position: relative; overflow: hidden; }
+  .feat-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 28%; transition: transform 1.2s var(--ease); }
+  .feat:hover .feat-pic img { transform: scale(1.03); }
+  .feat-txt { display: grid; gap: 14px; align-content: center; padding: clamp(28px, 5vw, 72px); max-width: 620px; }
+  .feat-txt .label { color: var(--accent); }
+  .feat-txt h3 { font-family: var(--font-display); font-weight: 600; font-size: clamp(26px, 2.6vw, 40px); letter-spacing: -0.025em; line-height: 1.05; }
+  .feat-txt p { color: var(--text-3); font-size: 15.5px; line-height: 1.6; }
+  .feat-txt .link { justify-self: start; }
+  blockquote { margin: 6px 0 0; font-family: var(--font-display); font-size: clamp(19px, 1.6vw, 24px); line-height: 1.3; }
   cite { display: block; margin-top: 8px; font-style: normal; font-family: var(--font-body); font-size: 13px; color: var(--muted); }
+  .strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .strip li + li { border-left: 1px solid var(--line); }
+  .strip a { display: flex; gap: 16px; align-items: center; padding: 22px 20px; transition: background-color .25s; }
+  .strip li:first-child a { padding-left: 0; }
+  .strip a:hover { background: rgba(244,241,236,.03); }
+  .thumb { flex: none; width: 76px; height: 76px; border-radius: 12px; overflow: hidden; background: #121113; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .st { display: grid; gap: 4px; }
+  .st strong { font-family: var(--font-display); font-weight: 600; font-size: 17px; line-height: 1.2; letter-spacing: -0.01em; }
 
-  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-  .steps li { padding: 20px 4px 4px; border-top: 1px solid rgba(244,241,236,.14); }
-  .steps .n { font-size: 12px; letter-spacing: .14em; color: var(--accent); }
-  .steps h3 { margin-top: 10px; font-family: var(--font-display); font-size: 20px; font-weight: 600; letter-spacing: -0.015em; }
-  .steps p { margin-top: 8px; font-size: 15px; color: var(--text-3); line-height: 1.55; }
-  .pilot { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); gap: 12px 32px; align-items: center; padding: clamp(22px, 3vw, 34px); border-radius: var(--radius); border: 1px solid rgba(245,165,36,.35); background: rgba(245,165,36,.05); }
-  .pilot h3 { font-family: var(--font-display); font-size: clamp(20px, 2vw, 26px); font-weight: 600; letter-spacing: -0.02em; }
-  .pilot p { color: var(--text-2); font-size: 15.5px; line-height: 1.6; }
-
-  .takes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-  .takes h3 { font-family: var(--font-display); font-size: 19px; font-weight: 600; }
-  .takes p { margin-top: 8px; color: var(--text-3); font-size: 15px; line-height: 1.55; }
-
-  .faq-wrap { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: 24px 48px; align-items: start; }
+  /* Questions and what it takes, one block */
+  .qa { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 32px clamp(32px, 6vw, 96px); align-items: start; }
+  .qa-left { display: grid; gap: clamp(24px, 3vw, 40px); position: sticky; top: 96px; }
+  .takes { display: grid; gap: 16px; }
+  .takes div { display: grid; gap: 4px; }
+  .takes dt { font-family: var(--font-display); font-weight: 600; font-size: 17px; }
+  .takes dd { color: var(--text-3); font-size: 14.5px; line-height: 1.55; max-width: 44ch; }
   .faq details { border-bottom: 1px solid var(--line); }
-  .faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 18px 0; font-family: var(--font-display); font-size: 18px; font-weight: 500; }
+  .faq details:first-child { border-top: 1px solid var(--line); }
+  .faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 20px 0; font-family: var(--font-display); font-size: 19px; font-weight: 500; }
   .faq summary::-webkit-details-marker { display: none; }
   .faq summary::after { content: '+'; font-size: 22px; color: var(--accent); transition: transform .3s; }
   .faq details[open] summary::after { transform: rotate(45deg); }
-  .faq p { padding: 0 0 18px; color: var(--text-3); font-size: 15.5px; line-height: 1.6; max-width: 60ch; }
+  .faq p { padding: 0 0 20px; color: var(--text-3); font-size: 15.5px; line-height: 1.6; max-width: 60ch; }
 
-  .cta { position: relative; overflow: hidden; border-radius: 22px; border: 1px solid var(--line); isolation: isolate; }
-  .cta img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; opacity: .5; }
-  .cta::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(11,11,12,.95) 0%, rgba(11,11,12,.75) 50%, rgba(11,11,12,.35) 100%); }
-  .cta-in { padding: clamp(36px, 6vw, 80px); display: grid; gap: 24px; justify-items: start; max-width: 720px; }
+  /* Closing: one big image */
+  .close { position: relative; overflow: hidden; isolation: isolate; min-height: clamp(420px, 60vh, 640px); display: flex; align-items: center; }
+  .close img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+  .close::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(11,11,12,.94) 0%, rgba(11,11,12,.7) 45%, rgba(11,11,12,.2) 100%); }
+  .close-in { width: 100%; display: grid; gap: 26px; justify-items: start; }
+  .close .sec-title { font-size: clamp(32px, 4vw, 60px); max-width: 16ch; }
+  :global(footer.full) { margin-top: 0; }
 
-  @media (max-width: 900px) {
-    .proof, .steps, .takes { grid-template-columns: 1fr; }
-    .case.wide { grid-column: auto; flex-direction: column; }
-    .case.wide .cpic { flex: none; min-height: 0; aspect-ratio: 16 / 10; }
-    .case.wide .cpic img { position: static; }
-    .pilot, .faq-wrap { grid-template-columns: 1fr; }
+  @media (max-width: 1000px) {
+    .line { grid-template-columns: 1fr 1fr; }
+    .line::before { display: none; }
   }
+  @media (max-width: 900px) {
+    .split, .feat, .qa { grid-template-columns: 1fr; }
+    .half { min-height: 420px; }
+    .half + .half { border-left: 0; border-top: 1px solid rgba(244,241,236,.12); }
+    .feat-pic { min-height: 360px; }
+    .strip { grid-template-columns: 1fr; }
+    .strip li + li { border-left: 0; border-top: 1px solid var(--line); }
+    .strip a { padding-left: 0; }
+    .qa-left { position: static; }
+  }
+  @media (max-width: 560px) { .line { grid-template-columns: 1fr; } }
 </style>

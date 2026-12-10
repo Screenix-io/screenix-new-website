@@ -1,0 +1,50 @@
+---
+// DOOH media owners: a short page, reachable from the Solutions menu and the footer only.
+// No cases, no names, no pilot promise.
+import Base from '../layouts/Base.astro';
+const blocks = [
+  { t: 'Spatial 3D content', d: 'Glasses-free 3D that makes products float in space and stops people in their tracks.', link: { href: '/samsung-spatial-content', label: 'Samsung spatial content' } },
+  { t: 'Play formats', d: 'Campaigns people interact with: games, quizzes and branded moments that turn passers-by into participants.' },
+  { t: 'Generated creative per campaign', d: 'On-brand visuals and variations generated per campaign, location and moment.' },
+];
+---
+<Base title="Premium interactive formats for DOOH" description="Spatial 3D, interactive play formats and generated creative per campaign for digital out-of-home media owners.">
+  <section class="wrap sec head">
+    <p class="kicker">DOOH media owners</p>
+    <h1 class="display h1" data-split>Premium interactive formats for DOOH.</h1>
+    <p class="lead">Formats that give advertisers more than a slot in a loop: depth, interaction and creative made for each campaign.</p>
+  </section>
+
+  <section class="wrap" aria-label="Formats">
+    <ol class="blocks">
+      {blocks.map((b, i) => (
+        <li>
+          <span class="n">{String(i + 1).padStart(2, '0')}</span>
+          <h2>{b.t}</h2>
+          <p>{b.d}</p>
+          {b.link && <a href={b.link.href} class="link">{b.link.label}</a>}
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="wrap sec">
+    <div class="cta">
+      <h2 class="sec-title">Explore a format with us.</h2>
+      <a href="/contact?reason=media" class="btn btn--primary">Get in touch</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .head { display: grid; gap: 18px; padding-bottom: clamp(40px, 5vw, 64px); }
+  .h1 { font-size: clamp(36px, 4.6vw, 72px); max-width: 13ch; }
+  .lead { max-width: 50ch; }
+  .blocks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px clamp(24px, 3vw, 48px); }
+  .blocks li { display: grid; gap: 12px; align-content: start; justify-items: start; padding-top: 18px; border-top: 2px solid var(--accent); }
+  .n { font-size: 12px; letter-spacing: .14em; color: var(--accent); }
+  .blocks h2 { font-family: var(--font-display); font-weight: 600; font-size: clamp(22px, 2vw, 28px); letter-spacing: -0.02em; line-height: 1.1; }
+  .blocks p { color: var(--text-3); font-size: 15.5px; line-height: 1.6; }
+  .cta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px 40px; padding: clamp(28px, 4vw, 48px) 0; border-block: 1px solid var(--line); }
+  @media (max-width: 900px) { .blocks { grid-template-columns: 1fr; } }
+</style>

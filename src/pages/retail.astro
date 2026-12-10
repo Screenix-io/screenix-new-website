@@ -1,0 +1,125 @@
+---
+// Retail & commercial spaces: the core solution page. The customer journey lives here.
+import Base from '../layouts/Base.astro';
+import Journey from '../components/Journey.astro';
+import Catalogue from '../components/Catalogue.astro';
+import Logos from '../components/Logos.astro';
+import { apps, cases, caseCategories } from '../lib/content';
+const why = [
+  ['Help at the right moment', 'Personal help that feels natural, exactly when a visitor needs it.'],
+  ['Advice when staff are busy', 'Answers and advice from your own knowledge, at every hour.'],
+  ['Screens that respond', 'Content that reacts to who is in front of the screen.'],
+  ['Insight into behavior', 'See what visitors actually do, choose and combine.'],
+];
+const spaces = ['Fashion and footwear', 'Beauty', 'DIY and home', 'Furniture and interior', 'Electronics', 'Automotive showrooms', 'Shopping centers', 'Banks and insurers', 'Headquarters and reception areas', 'Experience and innovation centers'];
+const list = ['lolaliza-wijnegem', 'zeb-shop-the-look', 'kbc-the-wave', 'discorp-digital-human'].map((s) => cases.find((c) => c.slug === s)!);
+const forRetail = apps.filter((a) => a.solutions.includes('retail'));
+---
+<Base title="AI applications for retail and commercial spaces" description="Better experiences and more conversion in stores, showrooms, branches and experience centers, with AI applications built for your customer journey.">
+  <section class="hero">
+    <img src="/images/gen/showroom.webp" alt="A showroom with a digital human assistant, a configurator kiosk and a spatial display" />
+    <div class="wrap hero-in">
+      <p class="kicker">Retail &amp; commercial spaces</p>
+      <h1 class="display h1" data-split>Better experiences. More conversion. In every physical space.</h1>
+      <p class="lead">AI applications for stores, showrooms, branches and experience centers. Built around your customer journey, from one flagship to a whole chain.</p>
+      <div class="btn-row">
+        <a href="/contact?reason=demo" class="btn btn--primary">Book a demo</a>
+        <a href="#journey" class="btn btn--ghost">See the journey</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap logos-row"><Logos /></div>
+
+  <section class="wrap sec" aria-labelledby="why-t">
+    <div class="why">
+      <h2 id="why-t" class="sec-title">Visitors expect personal, intuitive help. Most screens only broadcast.</h2>
+      <dl>
+        {why.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  <section id="journey" class="wrap sec" aria-labelledby="journey-t">
+    <div class="sec-head">
+      <p class="kicker">Built for your customer journey</p>
+      <h2 id="journey-t" class="sec-title">Every moment is an opportunity.</h2>
+      <p class="lead">We start from the moments that matter in your space and build the application that fits them.</p>
+    </div>
+    <Journey />
+  </section>
+
+  <section class="wrap sec" aria-labelledby="spaces-t">
+    <div class="spaces">
+      <h2 id="spaces-t" class="sec-title">Where we work</h2>
+      <ul class="chips">{spaces.map((s) => <li class="chip">{s}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="cases-t">
+    <div class="sec-head row"><h2 id="cases-t" class="sec-title">Running in real spaces</h2><a href="/work" class="link">All work</a></div>
+    <ul class="cases">
+      {list.map((c) => (
+        <li>
+          <a href={`/work#${c.slug}`}>
+            <span class="pic">{c.image && <img src={c.image} alt={c.imageAlt} loading="lazy" />}{c.imageNote && <span class="imgnote">{c.imageNote}</span>}</span>
+            <span class="label">{c.sector}{caseCategories(c).map((k) => ` · ${k.label}`).join('')}</span>
+            <strong>{c.title}</strong>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="pilot-t">
+    <div class="pilot">
+      <h2 id="pilot-t" class="sec-title">Start with a 90-day pilot.</h2>
+      <p>One moment in your customer journey, one application and agreed success criteria: interactions, dwell time and leads or quote requests. What works is rolled out location by location, managed centrally and updated remotely.</p>
+    </div>
+  </section>
+
+  <section id="apps" class="wrap sec" aria-labelledby="apps-t">
+    <div class="sec-head"><p class="kicker">Applications</p><h2 id="apps-t" class="sec-title">What we already built</h2></div>
+    <Catalogue list={forRetail} />
+  </section>
+
+  <section class="wrap">
+    <div class="cta">
+      <h2 class="sec-title">Let's find the first application for your space.</h2>
+      <div class="btn-row">
+        <a href="/contact?reason=demo" class="btn btn--primary">Book a demo</a>
+        <a href="/blueprint" class="btn btn--ghost">Get your AI Blueprint</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { position: relative; overflow: hidden; isolation: isolate; min-height: clamp(520px, 78vh, 820px); display: flex; align-items: flex-end; }
+  .hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% center; z-index: -2; }
+  .hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(8,8,9,.92) 0%, rgba(8,8,9,.6) 45%, rgba(8,8,9,.05) 80%), linear-gradient(180deg, rgba(8,8,9,0) 60%, rgba(11,11,12,1) 100%); }
+  .hero-in { width: 100%; display: grid; gap: 18px; justify-items: start; padding-bottom: clamp(40px, 7vh, 80px); }
+  .h1 { font-size: clamp(36px, 4.6vw, 72px); max-width: 15ch; }
+  .lead { max-width: 48ch; }
+  .logos-row { padding-top: 22px; }
+  .why { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 32px clamp(32px, 6vw, 96px); align-items: start; }
+  .why .sec-title { font-size: clamp(28px, 3vw, 44px); }
+  .why dl { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 32px; }
+  .why dt { font-family: var(--font-display); font-weight: 600; font-size: 19px; padding-top: 14px; border-top: 2px solid var(--accent); }
+  .why dd { margin-top: 8px; color: var(--text-3); font-size: 15px; line-height: 1.55; }
+  .spaces { display: grid; grid-template-columns: minmax(0, .5fr) minmax(0, 1.5fr); gap: 20px 48px; align-items: start; }
+  .spaces .chip { font-size: 15px; padding: 9px 16px; }
+  .cases { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+  .cases a { display: grid; gap: 10px; }
+  .cases .pic { position: relative; display: block; aspect-ratio: 4 / 5; border-radius: var(--radius); overflow: hidden; background: #121113; }
+  .cases img { width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--ease); }
+  .cases a:hover img { transform: scale(1.04); }
+  .cases .label { color: var(--accent); }
+  .cases strong { font-family: var(--font-display); font-weight: 600; font-size: 18px; line-height: 1.2; letter-spacing: -0.01em; }
+  .pilot { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 16px 48px; align-items: center; padding: clamp(28px, 4vw, 56px) 0; border-block: 1px solid var(--line); }
+  .pilot p { color: var(--text-2); font-size: 17px; line-height: 1.6; }
+  .cta { display: grid; gap: 22px; justify-items: start; padding: clamp(32px, 5vw, 64px); border-radius: 22px; border: 1px solid var(--line); background: radial-gradient(ellipse 60% 120% at 100% 0%, rgba(245,165,36,.14), transparent 60%), var(--surface); }
+  @media (max-width: 1000px) { .cases { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 900px) { .why, .spaces, .pilot { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .why dl, .cases { grid-template-columns: 1fr; } }
+</style>
