@@ -1,7 +1,7 @@
 {
   "slug": "interaction-dashboard",
   "order": 3,
-  "need": "measure",
+  "category": "measure",
   "name": "Interaction dashboard",
   "oneLiner": "See what people tap, choose and combine, per screen and per store.",
   "visitor": "Doesn't see it. Your team does: one view of every interaction, across screens and stores.",
@@ -14,9 +14,9 @@
     "Your team reviews and decides what comes next"
   ],
   "learn": "Taps, selections, dwell time, QR scans and survey answers.",
-  "sectors": [
+  "solutions": [
     "retail",
-    "corporate"
+    "retail-media"
   ],
   "image": "/images/gen/app-dashboard.webp",
   "imageAlt": "Mockup of the Screenix interaction dashboard",

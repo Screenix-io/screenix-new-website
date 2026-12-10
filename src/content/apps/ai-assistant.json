@@ -1,7 +1,7 @@
 {
   "slug": "ai-assistant",
   "order": 1,
-  "need": "advise",
+  "category": "assist",
   "name": "AI assistant",
   "oneLiner": "A digital human that answers with your own product and brand knowledge.",
   "visitor": "Asks a question and gets an answer in seconds, in their own language where supported.",
@@ -14,9 +14,9 @@
     "Hand over to staff when needed"
   ],
   "learn": "Top questions, unanswered questions and peak hours.",
-  "sectors": [
+  "solutions": [
     "retail",
-    "corporate"
+    "retail-media"
   ],
   "image": "/images/gen/avatar.webp",
   "imageAlt": "A digital store assistant on screen",

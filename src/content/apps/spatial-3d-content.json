@@ -1,7 +1,7 @@
 {
   "slug": "spatial-3d-content",
   "order": 4,
-  "need": "attract",
+  "category": "create",
   "name": "Spatial 3D content",
   "oneLiner": "Products and models step out of a glasses-free 3D screen.",
   "visitor": "Stops, looks twice and sees products float in front of the screen.",
@@ -14,8 +14,9 @@
     "It goes live and refreshes in days"
   ],
   "learn": "Content plays per screen, and attention per campaign when combined with a sensor.",
-  "sectors": [
-    "retail"
+  "solutions": [
+    "retail",
+    "retail-media"
   ],
   "image": "/images/lolaliza.jpg",
   "imageAlt": "Hyperrealistic 3D fashion model on the LolaLiza spatial display",

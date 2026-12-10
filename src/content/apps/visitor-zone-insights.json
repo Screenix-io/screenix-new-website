@@ -1,7 +1,7 @@
 {
   "slug": "visitor-zone-insights",
   "order": 9,
-  "need": "measure",
+  "category": "measure",
   "name": "Visitor and zone insights",
   "oneLiner": "Content that adapts to presence and movement, plus insight into how people move.",
   "visitor": "Sees content that fits the moment: a welcome at the entrance, details at the shelf.",
@@ -14,9 +14,8 @@
     "You see how each zone performs over time"
   ],
   "learn": "Footfall per zone, dwell time and the content shown.",
-  "sectors": [
-    "retail",
-    "corporate"
+  "solutions": [
+    "retail"
   ],
   "image": "/images/gen/app-zones.webp",
   "imageAlt": "Mockup of zone insights on a store floor plan",
