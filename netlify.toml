@@ -17,24 +17,33 @@
 
 [[redirects]]
   from = "/applications/engage"
-  to = "/apps?need=attract"
+  to = "/apps?category=play"
   status = 301
 [[redirects]]
   from = "/applications/simulate"
-  to = "/apps?need=choose"
+  to = "/apps?category=configure"
   status = 301
 [[redirects]]
   from = "/applications/assist"
-  to = "/apps?need=advise"
+  to = "/apps?category=assist"
   status = 301
 [[redirects]]
   from = "/applications/sense"
-  to = "/apps?need=measure"
+  to = "/apps?category=measure"
   status = 301
 [[redirects]]
   from = "/applications/*"
   to = "/apps"
   status = 301
+[[redirects]]
+  from = "/industries/*"
+  to = "/retail"
+  status = 301
+[[redirects]]
+  from = "/corporate"
+  to = "/retail"
+  status = 301
+
 [[redirects]]
   from = "/technology"
   to = "/how-it-works"
