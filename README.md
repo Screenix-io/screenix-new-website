@@ -15,7 +15,7 @@ Text, cases and lists live in `src/content/`, separate from the design:
 | The six application categories, the three goals and the solutions | `src/lib/content.ts` |
 | Cases on the Work page | `src/content/cases/*.json` |
 | Email, LinkedIn, client names, founders | `src/content/site.json` |
-| Images | `public/images/` (three homepage images are fetched at build time by `scripts/fetch-images.mjs` until they are committed) |
+| Images | `public/images/` |
 
 Page layouts and one-off page copy are in `src/pages/`. Shared parts (header, footer, the interactive space explorer) are in `src/components/`.
 
