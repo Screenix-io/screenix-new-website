@@ -6,13 +6,13 @@ import { goals } from '../../lib/content';
 <section class="hero" data-hero data-cursor="Look around" aria-labelledby="hero-title">
   <div class="stage" data-stage>
     <div class="drift" data-drift>
-    <img class="layer" src="/images/gen/hero-space.webp" alt="A bright showroom with a digital human assistant, a configurator kiosk, a spatial 3D display and an in-store media screen" fetchpriority="high" width="2560" height="1434" />
+    <img class="layer" src="/images/gen/hero-space.webp" alt="A bright showroom with a digital human assistant, a configurator kiosk, a spatial 3D display and an in-store media screen" fetchpriority="high" width="2560" height="1440" />
     <div class="ai" data-ai aria-hidden="true">
-      <img class="layer" src="/images/gen/hero-space.webp" alt="" width="2560" height="1434" />
+      <img class="layer" src="/images/gen/hero-space.webp" alt="" width="2560" height="1440" />
       <div class="det" style="left:50.8%;top:23.3%;width:11.4%;height:51%"><span>2 visitors · 41s with assistant</span></div>
-      <div class="det obj" style="left:61.5%;top:16.6%;width:8.5%;height:53%"><span>Assist · AI assistant</span></div>
-      <div class="det" style="left:72.7%;top:26.5%;width:5.5%;height:42%"><span>Staff · free for advice</span></div>
-      <div class="det obj" style="left:77%;top:37.5%;width:11%;height:11.5%"><span>Configure · sofa builder</span></div>
+      <div class="det obj" style="left:61.7%;top:16.9%;width:8.3%;height:53.4%"><span>Assist · AI assistant</span></div>
+      <div class="det" style="left:71.8%;top:26.7%;width:6.7%;height:41.8%"><span>Staff · free for advice</span></div>
+      <div class="det obj" style="left:76.5%;top:37.7%;width:11.5%;height:11.2%"><span>Configure · sofa builder</span></div>
       <div class="det obj in" style="left:74.5%;top:1.5%;width:25%;height:30%"><span>Retail media · brand format live</span></div>
       <div class="det obj" style="left:85%;top:42%;width:14.5%;height:44%"><span>Create · spatial 3D</span></div>
     </div>
@@ -39,7 +39,7 @@ import { goals } from '../../lib/content';
 
 <style>
   .hero { position: relative; overflow: hidden; isolation: isolate; background: #050505; height: clamp(640px, calc(100svh - 64px), 920px); }
-  .stage { position: absolute; right: -3%; top: 50%; width: 106%; aspect-ratio: 2560 / 1434; translate: 0 -50%; }
+  .stage { position: absolute; right: -3%; top: 50%; width: 106%; aspect-ratio: 2560 / 1440; translate: 0 -50%; }
   .drift { position: absolute; inset: 0; will-change: transform; }
   .layer { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .ai { position: absolute; inset: 0; --x: 70%; --y: 45%; --r: 0px;
@@ -86,7 +86,7 @@ import { goals } from '../../lib/content';
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const sizeStage = () => {
       const hr = hero.getBoundingClientRect();
-      stage.style.width = Math.max(hr.width, hr.height * (2560 / 1434)) * 1.06 + 'px';
+      stage.style.width = Math.max(hr.width, hr.height * (2560 / 1440)) * 1.06 + 'px';
     };
     sizeStage(); new ResizeObserver(sizeStage).observe(hero);
     const state = { x: 0.8, y: 0.55, r: 0 };
