@@ -14,12 +14,12 @@ interface Props {
 }
 const {
   title,
-  description = 'Screenix builds AI-powered applications that make stores, offices and experience centers more engaging, intelligent and interactive.',
+  description = 'Screenix builds AI-driven applications that make physical commercial spaces intelligent, interactive and measurable: engaging customer experiences, measurable sales touchpoints and new media revenue.',
   image = '/og-image.jpg',
   scroll = false,
   fit = false,
 } = Astro.props;
-const fullTitle = title ? `${title} | Screenix` : 'Screenix | AI applications for commercial physical spaces';
+const fullTitle = title ? `${title} | Screenix` : 'Screenix | AI-powered applications for commercial physical spaces';
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image, Astro.site);
 ---

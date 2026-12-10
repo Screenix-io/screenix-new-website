@@ -11,11 +11,11 @@ Text, cases and lists live in `src/content/`, separate from the design:
 
 | What | Where |
 |---|---|
-| The four application domains (Engage, Simulate, Assist, Sense) | `src/content/domains/*.json` |
-| Industries (Retail, Corporate) | `src/content/industries/*.json` |
+| Applications (each has a `category` and `solutions`) | `src/content/apps/*.json` |
+| The six application categories, the three goals and the solutions | `src/lib/content.ts` |
 | Cases on the Work page | `src/content/cases/*.json` |
 | Email, LinkedIn, client names, founders | `src/content/site.json` |
-| Images | `public/images/` |
+| Images | `public/images/` (three homepage images are fetched at build time by `scripts/fetch-images.mjs` until they are committed) |
 
 Page layouts and one-off page copy are in `src/pages/`. Shared parts (header, footer, the interactive space explorer) are in `src/components/`.
 
