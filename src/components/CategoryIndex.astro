@@ -1,0 +1,98 @@
+---
+// Editorial index of the six application categories: big words on one side,
+// one image on the other that changes with the word you point at (or scroll to).
+import { categories, appsIn } from '../lib/content';
+interface Props { light?: boolean }
+const { light = false } = Astro.props;
+---
+<div class:list={['cx', { light }]} data-cx>
+  <ol class="words">
+    {categories.map((c, i) => (
+      <li class:list={{ on: i === 0 }} data-cx-item={c.slug}>
+        <a href={`/apps?category=${c.slug}`} class="word" data-cx-trigger={c.slug}>
+          <span class="n">{String(i + 1).padStart(2, '0')}</span>
+          <span class="w">{c.label}</span>
+        </a>
+        <div class="more"><div>
+          <p>{c.text}</p>
+          <span class="ex">{appsIn(c.slug).slice(0, 2).map((a) => <a href={`/apps/${a.slug}`}>{a.name}</a>)}</span>
+        </div></div>
+      </li>
+    ))}
+  </ol>
+  <div class="pics" aria-hidden="true">
+    {categories.map((c, i) => (
+      <img src={c.image} alt="" loading="lazy" class:list={{ on: i === 0 }} data-cx-pic={c.slug} />
+    ))}
+    <span class="tag" data-cx-tag>{categories[0].label}</span>
+  </div>
+</div>
+
+<style>
+  .cx { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(24px, 5vw, 80px); align-items: start; }
+  .words { display: grid; }
+  .words li { border-top: 1px solid var(--line); }
+  .words li:last-child { border-bottom: 1px solid var(--line); }
+  .word { display: flex; align-items: baseline; gap: clamp(14px, 2vw, 28px); padding: clamp(10px, 1.4vw, 18px) 0; }
+  .n { font-size: 12px; letter-spacing: .14em; color: var(--muted); transition: color .3s; min-width: 2ch; }
+  .w { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.04em; line-height: .95; font-size: clamp(44px, 6.4vw, 104px); color: rgba(244,241,236,.22); transition: color .35s var(--ease), transform .5s var(--ease); }
+  .more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s var(--ease); }
+  .more > * { overflow: hidden; }
+  .more p { padding-top: 2px; font-family: var(--font-display); font-size: clamp(17px, 1.4vw, 21px); line-height: 1.35; color: var(--text-2); padding-left: calc(2ch + clamp(14px, 2vw, 28px)); }
+  .ex { display: flex; flex-wrap: wrap; gap: 6px 16px; padding: 8px 0 18px calc(2ch + clamp(14px, 2vw, 28px)); }
+  .ex a { font-size: 14px; color: var(--text-3); border-bottom: 1px solid var(--line-2); padding-bottom: 1px; }
+  .ex a:hover { color: var(--text); border-color: var(--accent); }
+  li.on .w { color: var(--text); transform: translateX(6px); }
+  li.on .n { color: var(--accent); }
+  li.on .more { grid-template-rows: 1fr; }
+  .word:hover .w { color: var(--text); }
+
+  .pics { position: sticky; top: 96px; aspect-ratio: 4 / 5; border-radius: 22px; overflow: hidden; background: #0e0e10; }
+  .pics img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.06); transition: opacity .6s var(--ease), transform 1.2s var(--ease); }
+  .pics img.on { opacity: 1; transform: none; }
+  .tag { position: absolute; left: 16px; bottom: 16px; font-family: var(--font-display); font-weight: 600; font-size: 15px; padding: 8px 14px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); }
+
+  .light .words li { border-color: rgba(17,17,17,.14); }
+  .light .w { color: rgba(17,17,17,.18); }
+  .light li.on .w, .light .word:hover .w { color: #111; }
+  .light .n { color: rgba(17,17,17,.45); }
+  .light .more p { color: #2b2a28; }
+  .light .ex a { color: #4a4743; border-color: rgba(17,17,17,.2); }
+  .light .ex a:hover { color: #111; }
+
+  @media (max-width: 860px) {
+    .cx { grid-template-columns: 1fr; }
+    .pics { display: none; }
+    .more { grid-template-rows: 1fr; }
+    .w { color: var(--text); font-size: clamp(40px, 12vw, 64px); }
+    .light .w { color: #111; }
+    li.on .w { transform: none; }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-cx]').forEach((root) => {
+    const items = [...root.querySelectorAll<HTMLElement>('[data-cx-item]')];
+    const pics = [...root.querySelectorAll<HTMLElement>('[data-cx-pic]')];
+    const tag = root.querySelector<HTMLElement>('[data-cx-tag]')!;
+    let current = items[0]?.dataset.cxItem;
+    const show = (slug: string) => {
+      if (slug === current) return;
+      current = slug;
+      items.forEach((i) => i.classList.toggle('on', i.dataset.cxItem === slug));
+      pics.forEach((p) => p.classList.toggle('on', p.dataset.cxPic === slug));
+      tag.textContent = root.querySelector(`[data-cx-trigger="${slug}"] .w`)!.textContent;
+    };
+    root.querySelectorAll<HTMLElement>('[data-cx-trigger]').forEach((t) => {
+      t.addEventListener('pointerenter', () => show(t.dataset.cxTrigger!));
+      t.addEventListener('focus', () => show(t.dataset.cxTrigger!));
+    });
+    // On wide screens the word nearest the middle of the viewport lights up while scrolling.
+    if (matchMedia('(min-width: 861px)').matches) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) show((e.target as HTMLElement).dataset.cxItem!); });
+      }, { rootMargin: '-45% 0px -45% 0px' });
+      items.forEach((i) => io.observe(i));
+    }
+  });
+</script>

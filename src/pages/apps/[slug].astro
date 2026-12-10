@@ -7,14 +7,15 @@ import AssistChat from '../../components/demos/AssistChat.astro';
 import SenseHeatmap from '../../components/demos/SenseHeatmap.astro';
 import SpatialCard from '../../components/SpatialCard.astro';
 import AnalyticsMockup from '../../components/AnalyticsMockup.astro';
-import { apps, appBySlug, needBySlug, industries, caseBySlug, type App } from '../../lib/content';
+import { apps, appBySlug, categoryBySlug, solutions, caseBySlug, appsIn, type App } from '../../lib/content';
 
 export function getStaticPaths() {
   return apps.map((a) => ({ params: { slug: a.slug }, props: { app: a } }));
 }
 const { app: a } = Astro.props as { app: App };
-const need = needBySlug(a.need);
-const sectorList = industries.filter((i) => a.sectors.includes(i.slug));
+const cat = categoryBySlug(a.category);
+const fits = solutions.filter((x) => a.solutions.includes(x.slug));
+const siblings = appsIn(a.category);
 const work = a.case ? caseBySlug(a.case) : undefined;
 const related = a.related.map(appBySlug);
 const demoHint: Record<string, string> = {
@@ -28,7 +29,7 @@ const demoHint: Record<string, string> = {
 ---
 <Base title={`${a.name}: AI app for physical spaces`} description={a.oneLiner}>
   <section class="wrap top">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/apps">Ready-made apps</a><span aria-hidden="true">/</span><a href={`/apps?need=${a.need}`}>{need.label}</a></nav>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/apps">Applications</a><span aria-hidden="true">/</span><a href={`/apps?category=${a.category}`}>{cat.label}</a></nav>
     <div class="hero">
       <div class="copy">
         <h1 class="sec-title name" data-split>{a.name}</h1>
@@ -37,8 +38,8 @@ const demoHint: Record<string, string> = {
           <a href={`/contact?reason=demo&app=${a.slug}`} class="btn btn--primary">Book a demo</a>
           {a.demo && <a href="#try" class="btn btn--ghost">Try it here</a>}
         </div>
-        {sectorList.length > 0 && (
-          <p class="fits"><span class="label">Fits</span>{sectorList.map((s) => <a href={`/industries/${s.slug}`} class="chip">{s.name}</a>)}</p>
+        {fits.length > 0 && (
+          <p class="fits"><span class="label">Fits</span>{fits.map((s) => <a href={s.href} class="chip">{s.name}</a>)}</p>
         )}
       </div>
       <div class="pic"><img src={a.image} alt={a.imageAlt} style={`view-transition-name: app-${a.slug}`} /></div>
@@ -104,13 +105,13 @@ const demoHint: Record<string, string> = {
   )}
 
   <section class="wrap sec" aria-labelledby="rel-t">
-    <div class="sec-head row"><h2 id="rel-t" class="sec-title">Often combined with</h2><a href="/apps" class="link">All apps</a></div>
+    <div class="sec-head row"><h2 id="rel-t" class="sec-title">Often combined with</h2><a href="/apps" class="link">All applications</a></div>
     <div class="rel">
       {related.map((r, i) => <AppCard app={r} i={i} />)}
-      <a href={`/apps?need=${a.need}`} class="more-need">
-        <span class="label">{need.label}</span>
-        <strong>{apps.filter((x) => x.need === a.need).length} apps that {need.label.toLowerCase()}</strong>
-        <span>{need.text}</span>
+      <a href={`/apps?category=${a.category}`} class="more-need">
+        <span class="label">{cat.label}</span>
+        <strong>{siblings.length === 1 ? 'One application' : `${siblings.length} applications`} in {cat.label}</strong>
+        <span>{cat.text}</span>
         <span class="link">See them</span>
       </a>
     </div>
@@ -119,7 +120,7 @@ const demoHint: Record<string, string> = {
   <section class="wrap">
     <div class="cta">
       <h2 class="sec-title">Use it as it is, or build on it.</h2>
-      <p class="lead">Every ready-made app can be the starting point for something built for your customer journey.</p>
+      <p class="lead">Every application can be the starting point for something built for your customer journey.</p>
       <div class="btn-row">
         <a href={`/contact?reason=demo&app=${a.slug}`} class="btn btn--primary">Book a demo</a>
         <a href="/how-it-works" class="btn btn--ghost">How we build</a>

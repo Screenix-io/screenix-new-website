@@ -1,10 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
-import EngineMap from '../components/EngineMap.astro';
+import CategoryIndex from '../components/CategoryIndex.astro';
 import Journey from '../components/Journey.astro';
 const steps = [
   ['Map the journey', 'Together we look at your customers, your space and your goals, and choose the moment worth improving first.'],
-  ['Design and build', 'We design the experience in your brand and build it on our engines, with your products and content. Installed with you or your integrator.'],
+  ['Design and build', 'We design the experience in your brand and build it on proven application categories, with your products and content. Installed with you or your integrator.'],
   ['Measure and scale', 'We review the interactions, improve what matters and roll out to more locations.'],
 ];
 const blocks = [
@@ -18,7 +18,7 @@ const blocks = [
   <section class="wrap sec head">
     <p class="kicker">How we build</p>
     <h1 class="sec-title big" data-split>Built for your customer journey.</h1>
-    <p class="lead">No two spaces work the same way. We start from the moments that matter to your customers and build the application that fits them, on AI-driven engines we already use in live projects. Unique to you, without starting from zero.</p>
+    <p class="lead">No two spaces work the same way. We start from the moments that matter to your customers and build the application that fits them, in application categories that already run in live projects. Unique to you, without starting from zero.</p>
   </section>
 
   <section class="wrap sec" aria-labelledby="jr-t">
@@ -33,16 +33,13 @@ const blocks = [
     </ol>
     <div class="pilot">
       <h3>From pilot to scalable solution.</h3>
-      <p>Start with a 90-day pilot: one clear opportunity, one application, agreed success criteria and interaction data where available. What works becomes a scalable solution, rolled out location by location. Scope, timing and terms are agreed together.</p>
+      <p>Start with a 90-day pilot: one clear opportunity, one application, agreed success criteria and interaction data where available. For stores and spaces we measure interactions, dwell time and leads or quote requests. For retail media networks we measure engagement against a static campaign. What works scales location by location. Scope, timing and terms are agreed together.</p>
     </div>
   </section>
 
-  <section class="wrap sec" aria-labelledby="eng-t">
-    <div class="sec-head row">
-      <div style="display:grid;gap:12px"><p class="kicker">The engines</p><h2 id="eng-t" class="sec-title">AI-driven engines underneath everything we build.</h2></div>
-      <p class="hint">Hover a need or an engine to see how they connect.</p>
-    </div>
-    <div class="mapbox"><EngineMap /></div>
+  <section class="wrap sec" aria-labelledby="cat-t">
+    <div class="sec-head"><p class="kicker">Application categories</p><h2 id="cat-t" class="sec-title">Six application categories underneath everything we build.</h2><p class="lead">Every application serves the same three goals: engage visitors, convert them and, for media networks, monetize the screen. New projects reuse what already works.</p></div>
+    <CategoryIndex />
   </section>
 
   <section class="wrap sec" aria-labelledby="run-t">
@@ -63,7 +60,7 @@ const blocks = [
       <h2 class="sec-title">Let's map your customer journey.</h2>
       <div class="btn-row">
         <a href="/contact?reason=demo" class="btn btn--primary">Book a demo</a>
-        <a href="/apps" class="btn btn--ghost">See what we already built</a>
+        <a href="/apps" class="btn btn--ghost">See all applications</a>
       </div>
     </div>
   </section>
@@ -81,8 +78,6 @@ const blocks = [
   .pilot { margin-top: 16px; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); gap: 12px 32px; align-items: center; padding: clamp(22px, 3vw, 34px); border-radius: var(--radius); border: 1px solid rgba(245,165,36,.35); background: rgba(245,165,36,.05); }
   .pilot h3 { font-family: var(--font-display); font-size: clamp(20px, 2vw, 26px); font-weight: 600; letter-spacing: -0.02em; }
   .pilot p { color: var(--text-2); font-size: 15.5px; line-height: 1.6; }
-  .mapbox { position: relative; border-radius: 22px; border: 1px solid var(--line); background: var(--surface); overflow: hidden; }
-  @media (min-width: 1024px) and (min-height: 600px) { .mapbox { height: 540px; } }
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
   .grid .card { display: grid; gap: 10px; align-content: start; justify-items: start; }
   .grid h3 { font-family: var(--font-display); font-size: 19px; font-weight: 600; }

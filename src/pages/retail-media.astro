@@ -1,0 +1,214 @@
+---
+// Retail media networks. These formats are available but not yet live at a network,
+// so the page shows them as possible formats, never as running cases.
+import Base from '../layouts/Base.astro';
+import { categories } from '../lib/content';
+const formats: Record<string, string> = {
+  play: 'Gamified brand activations, such as a quiz or a branded photobooth.',
+  discover: 'A sponsored product finder or Shop the Look with brand placement.',
+  configure: 'A configurator or builder sponsored by a brand.',
+  assist: 'A digital human that advises with a brand’s own product knowledge.',
+  create: 'Generated visuals per advertiser, inside the retailer’s templates.',
+  measure: 'Interaction reporting per campaign, to show advertisers what worked.',
+};
+const measures: Record<string, string> = {
+  play: 'Measures plays, completions, opt-ins and coupons redeemed.',
+  discover: 'Measures chosen products, matches shown and coupons redeemed.',
+  configure: 'Measures chosen combinations and saved configurations.',
+  assist: 'Measures questions asked and products recommended.',
+  create: 'Measures plays per screen, and passages and stops with a sensor.',
+  measure: 'Brings every number together in one report per campaign.',
+};
+const order = ['play', 'discover', 'configure', 'assist', 'create', 'measure'];
+const list = order.map((s) => ({ ...categories.find((c) => c.slug === s)!, format: formats[s], measures: measures[s] }));
+const data = [
+  ['Passages', 'How many shoppers pass and stop in front of the screen, per hour and per store, with a sensor.'],
+  ['Uses', 'How often the format is started and played to the end.'],
+  ['Chosen products', 'Which products shoppers pick, compare or ask about.'],
+  ['Chosen combinations', 'Which products are combined, configured or built together.'],
+  ['Coupon codes', 'A unique code per interaction, so every redemption at the till traces back to the screen, the store and the campaign.'],
+  ['Dwell time', 'How long shoppers engage, from the first tap to the last.'],
+  ['QR scans and opt-ins', 'Who continues on their phone or joins a brand list.'],
+  ['Per store and moment', 'Every number split by store, screen, day and hour.'],
+];
+const funnel = ['Passages', 'Uses', 'Choices', 'Coupons redeemed'];
+const roles = [
+  ['Screenix', 'Builds the interactive formats and runs them on your screens.'],
+  ['Your sales team', 'Sells the formats to brands, as part of your retail media offer.'],
+  ['Brands', 'Supply products, assets and coupon offers. They get attention, and data on what shoppers chose and bought.'],
+];
+---
+<Base title="Interactive formats for retail media networks" description="Interactive, AI-generated formats for retail media networks that turn every interaction into data: passages, uses, chosen products and combinations, and redeemed coupon codes.">
+  <section class="hero">
+    <img src="/images/gen/retail-media.webp" alt="A shopper plays a branded mini-game on an interactive screen in a supermarket aisle" />
+    <div class="wrap hero-in">
+      <p class="kicker">Retail media networks</p>
+      <h1 class="display h1" data-split>Turn in-store screens into media brands pay more for.</h1>
+      <p class="lead">Interactive, AI-generated formats for retail media networks. Every interaction becomes data: passages, uses, chosen products and combinations, and redeemed coupon codes. Proof advertisers want to buy more of.</p>
+      <div class="btn-row">
+        <a href="/contact?reason=media" class="btn btn--primary">Talk about a pilot format</a>
+        <a href="#formats" class="btn btn--ghost">See the formats</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="vs-t">
+    <h2 id="vs-t" class="sec-title vs-title">A loop is seen. A format is used.</h2>
+    <div class="vs">
+      <div class="side">
+        <span class="label">Static loop</span>
+        <ul>
+          <li>Plays whether anyone looks or not</li>
+          <li>Competes with every other screen in the store</li>
+          <li>Reports impressions at best, and nothing about the sale</li>
+        </ul>
+      </div>
+      <div class="side on">
+        <span class="label">Interactive format</span>
+        <ul>
+          <li>Shoppers play, search or configure with the brand</li>
+          <li>Brings the product into the decision moment</li>
+          <li>Reports passages, choices and redeemed coupons per campaign</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="data" class="data" aria-labelledby="data-t">
+    <div class="wrap">
+      <div class="data-head">
+        <p class="kicker">The data</p>
+        <h2 id="data-t" class="sec-title">Every format is a data source.</h2>
+        <p class="lead">A static screen can only say it played. An interactive format knows who stopped, what they chose and whether it ended in a sale. That is what you sell to advertisers, and what they renew on.</p>
+      </div>
+      <ol class="funnel" aria-label="Measured at every step">
+        {funnel.map((f, i) => <li><span class="n">{String(i + 1).padStart(2, '0')}</span><strong>{f}</strong></li>)}
+      </ol>
+      <p class="funnel-note">From passing the screen to buying the product, measured at every step.</p>
+      <div class="data-body">
+        <dl class="metrics">
+          {data.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}
+        </dl>
+        <figure class="dash">
+          <img src="/images/gen/app-dashboard.webp" alt="Mockup of the Screenix interaction dashboard" loading="lazy" />
+          <figcaption>One report per campaign, per store and per screen. Coupon redemptions where your till or coupon system can report back.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="formats" class="formats" aria-labelledby="formats-t">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Formats</p>
+        <h2 id="formats-t" class="sec-title">One format in every application category.</h2>
+        <p class="lead">All of these can be built for your network today. We start with the one that fits your stores and advertisers best.</p>
+      </div>
+      <ol class="flist">
+        {list.map((c, i) => (
+          <li>
+            <span class="n">{String(i + 1).padStart(2, '0')}</span>
+            <span class="w">{c.label}</span>
+            <p>{c.format}<small>{c.measures}</small></p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="how-t">
+    <div class="sec-head"><p class="kicker">How it works</p><h2 id="how-t" class="sec-title">You sell the formats. We make them work.</h2></div>
+    <ol class="roles">
+      {roles.map(([t, d]) => <li><strong>{t}</strong><p>{d}</p></li>)}
+    </ol>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="proof-t">
+    <div class="proof">
+      <div class="ptxt">
+        <p class="kicker">Proof of what a premium format does</p>
+        <h2 id="proof-t" class="sec-title">LolaLiza × Samsung Spatial Display</h2>
+        <p>Glasses-free 3D on a Samsung Spatial Display in LolaLiza Wijnegem, with content by Screenix. A store experience, and a preview of the kind of high-impact format brands want. Our interaction dashboard already shows what people tap, choose and combine, per screen and per store.</p>
+        <div class="btn-row">
+          <a href="/work#lolaliza-wijnegem" class="link">Read the case</a>
+          <a href="/samsung-spatial-content" class="link">Samsung spatial content</a>
+          <a href="/apps/interaction-dashboard" class="link">Interaction dashboard</a>
+        </div>
+      </div>
+      <div class="ppic"><img src="/images/lolaliza.jpg" alt="Hyper-realistic 3D fashion model on the LolaLiza spatial display" loading="lazy" /></div>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="pilot-t">
+    <div class="pilot">
+      <h2 id="pilot-t" class="sec-title">A 90-day pilot format.</h2>
+      <p>One format, a few stores and one or two advertisers. We measure passages, uses, chosen products and coupon redemptions against a static campaign, so you have the numbers to sell the next one.</p>
+      <a href="/contact?reason=media" class="btn btn--primary">Talk about a pilot format</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { position: relative; overflow: hidden; isolation: isolate; min-height: clamp(520px, 78vh, 820px); display: flex; align-items: flex-end; }
+  .hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% center; z-index: -2; }
+  .hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(8,8,9,.94) 0%, rgba(8,8,9,.7) 40%, rgba(8,8,9,.05) 78%), linear-gradient(180deg, rgba(8,8,9,0) 60%, rgba(11,11,12,1) 100%); }
+  .hero-in { width: 100%; display: grid; gap: 18px; justify-items: start; padding-bottom: clamp(40px, 7vh, 80px); }
+  .h1 { font-size: clamp(36px, 4.6vw, 72px); max-width: 14ch; }
+  .lead { max-width: 48ch; }
+  .vs-title { max-width: 18ch; margin-bottom: clamp(28px, 4vw, 48px); font-size: clamp(30px, 3.6vw, 54px); }
+  .vs { display: grid; grid-template-columns: 1fr 1fr; }
+  .side { display: grid; gap: 18px; align-content: start; padding: clamp(24px, 3vw, 40px); }
+  .side + .side { border-left: 1px solid var(--line); }
+  .side ul { display: grid; gap: 14px; }
+  .side li { font-family: var(--font-display); font-size: clamp(18px, 1.6vw, 23px); line-height: 1.25; letter-spacing: -0.01em; color: var(--muted); }
+  .side.on .label { color: var(--accent); }
+  .side.on li { color: var(--text); }
+  .data { padding: clamp(64px, 8vw, 112px) 0; background: radial-gradient(ellipse 60% 50% at 90% 0%, rgba(245,165,36,.12), transparent 65%), #0e0e10; border-block: 1px solid var(--line); }
+  .data-head { display: grid; gap: 14px; max-width: 760px; margin-bottom: clamp(32px, 4vw, 52px); }
+  .data-head .sec-title { font-size: clamp(32px, 4vw, 60px); }
+  .funnel { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .funnel li { position: relative; display: grid; gap: 6px; padding: 18px 28px 18px 0; border-top: 2px solid var(--accent); }
+  .funnel li:not(:last-child)::after { content: '→'; position: absolute; right: 12px; top: 18px; color: var(--accent); font-size: 20px; }
+  .funnel .n { font-size: 11.5px; letter-spacing: .14em; color: var(--accent); }
+  .funnel strong { font-family: var(--font-display); font-weight: 600; font-size: clamp(20px, 2vw, 30px); letter-spacing: -0.02em; line-height: 1.1; }
+  .funnel-note { margin-top: 12px; color: var(--muted); font-size: 14.5px; }
+  .data-body { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 32px clamp(32px, 5vw, 72px); align-items: start; margin-top: clamp(36px, 5vw, 64px); }
+  .metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 32px; }
+  .metrics dt { font-family: var(--font-display); font-weight: 600; font-size: 19px; }
+  .metrics dd { margin-top: 6px; color: var(--text-3); font-size: 15px; line-height: 1.55; }
+  .dash { position: sticky; top: 96px; display: grid; gap: 12px; }
+  .dash img { width: 100%; border-radius: 18px; border: 1px solid var(--line); }
+  .dash figcaption { color: var(--muted); font-size: 13.5px; line-height: 1.5; }
+  .flist small { display: block; margin-top: 6px; font-family: var(--font-body); font-size: 14px; color: #6b6762; }
+  .formats { background: #f4f1ec; color: #111; padding: clamp(64px, 8vw, 112px) 0; }
+  .formats .kicker { color: #3b3935; }
+  .formats .lead { color: #3b3935; }
+  .flist li { display: grid; grid-template-columns: 3ch minmax(0, .8fr) minmax(0, 1.2fr); gap: 12px clamp(16px, 3vw, 40px); align-items: baseline; padding: clamp(14px, 1.6vw, 22px) 0; border-top: 1px solid rgba(17,17,17,.14); }
+  .flist li:last-child { border-bottom: 1px solid rgba(17,17,17,.14); }
+  .flist .n { font-size: 12px; letter-spacing: .14em; color: rgba(17,17,17,.45); }
+  .flist .w { font-family: var(--font-display); font-weight: 600; font-size: clamp(36px, 4.4vw, 68px); letter-spacing: -0.04em; line-height: .95; }
+  .flist p { font-family: var(--font-display); font-size: clamp(17px, 1.4vw, 21px); line-height: 1.35; color: #2b2a28; }
+  .roles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .roles li { display: grid; gap: 8px; padding-top: 18px; border-top: 2px solid var(--accent); }
+  .roles strong { font-family: var(--font-display); font-size: 21px; font-weight: 600; }
+  .roles p { color: var(--text-3); font-size: 15.5px; line-height: 1.55; }
+  .proof { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 32px clamp(32px, 6vw, 80px); align-items: center; }
+  .ptxt { display: grid; gap: 16px; }
+  .ptxt p:not(.kicker) { color: var(--text-3); font-size: 16px; line-height: 1.6; }
+  .ptxt .btn-row { gap: 22px; }
+  .ppic { aspect-ratio: 4 / 5; border-radius: 22px; overflow: hidden; }
+  .ppic img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+  .pilot { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 20px 48px; align-items: center; padding: clamp(28px, 4vw, 56px) 0; border-block: 1px solid var(--line); }
+  .pilot p { color: var(--text-2); font-size: 17px; line-height: 1.6; }
+  .pilot .btn { grid-column: 2; justify-self: start; }
+  @media (max-width: 900px) {
+    .vs, .proof, .pilot, .roles, .data-body, .metrics { grid-template-columns: 1fr; }
+    .funnel { grid-template-columns: 1fr 1fr; gap: 0 20px; }
+    .funnel li::after { display: none; }
+    .dash { position: static; }
+    .side + .side { border-left: 0; border-top: 1px solid var(--line); }
+    .flist li { grid-template-columns: 3ch 1fr; }
+    .flist p { grid-column: 2; }
+    .pilot .btn { grid-column: auto; }
+  }
+</style>

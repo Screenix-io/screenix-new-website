@@ -2,13 +2,13 @@
 // Work: every case as a full block with what was installed and which apps it uses.
 import Base from '../layouts/Base.astro';
 import Logos from '../components/Logos.astro';
-import { cases, appBySlug } from '../lib/content';
+import { cases, appBySlug, caseCategories } from '../lib/content';
 ---
 <Base title="Work" description="Screenix AI applications running in real stores, corporate spaces and events.">
   <section class="wrap sec head">
     <p class="kicker">Work</p>
     <h1 class="sec-title big" data-split>Running in real spaces.</h1>
-    <p class="lead">Stores, corporate experience spaces and events where Screenix apps are live today.</p>
+    <p class="lead">Stores, corporate experience spaces and events where Screenix applications are live today. Every case serves the same three goals: engage, convert and monetize.</p>
     <nav class="jump" aria-label="Cases">{cases.map((c) => <a href={`#${c.slug}`} class="chip">{c.client}</a>)}</nav>
   </section>
 
@@ -23,7 +23,7 @@ import { cases, appBySlug } from '../lib/content';
           {c.gallery.length > 0 && <div class="gal">{c.gallery.map((g) => <img src={g} alt="" loading="lazy" />)}</div>}
         </div>
         <div class="txt">
-          <span class="label">{c.sector}</span>
+          <span class="label">{c.sector}{caseCategories(c).map((k) => ` · ${k.label}`).join('')}</span>
           <h2 id={`${c.slug}-t`} class="title">{c.title}</h2>
           <p class="sum">{c.summary}</p>
           <dl>

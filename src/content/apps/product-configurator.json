@@ -1,7 +1,7 @@
 {
   "slug": "product-configurator",
   "order": 6,
-  "need": "choose",
+  "category": "configure",
   "name": "Product configurator",
   "oneLiner": "Explore a product from every angle, configure it and request a quote.",
   "visitor": "Picks options and colours and sees the product change live.",
@@ -14,9 +14,9 @@
     "Request a quote by QR"
   ],
   "learn": "Configurations, popular options and quote requests.",
-  "sectors": [
+  "solutions": [
     "retail",
-    "corporate"
+    "retail-media"
   ],
   "image": "/images/gen/room-sage.webp",
   "imageAlt": "A sofa shown in a chosen fabric in a living room",

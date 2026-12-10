@@ -1,12 +1,12 @@
 ---
-import { needBySlug, type App } from '../lib/content';
+import { categoryBySlug, type App } from '../lib/content';
 interface Props { app: App; i?: number }
 const { app: a, i = 0 } = Astro.props;
 ---
-<a href={`/apps/${a.slug}`} class="app" data-need={a.need} data-sectors={a.sectors.join(' ')} style={`--i:${i}`}>
+<a href={`/apps/${a.slug}`} class="app" data-category={a.category} data-solutions={a.solutions.join(' ')} style={`--i:${i}`}>
   <div class="pic"><img src={a.image} alt={a.imageAlt} loading="lazy" style={`view-transition-name: app-${a.slug}`} /></div>
   <div class="txt">
-    <span class="label">{needBySlug(a.need).label}</span>
+    <span class="label">{categoryBySlug(a.category).label}</span>
     <h3>{a.name}</h3>
     <p>{a.oneLiner}</p>
   </div>

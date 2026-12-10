@@ -1,7 +1,7 @@
 {
   "slug": "shop-the-look",
   "order": 5,
-  "need": "choose",
+  "category": "discover",
   "name": "Shop the Look",
   "oneLiner": "Pick a top, trousers and shoes. See the full look on a model.",
   "visitor": "Builds a complete outfit in seconds and sees it worn.",
@@ -14,8 +14,9 @@
     "See the look on a model"
   ],
   "learn": "Selections and popular combinations, and looks linked to a sale where a POS link exists.",
-  "sectors": [
-    "retail"
+  "solutions": [
+    "retail",
+    "retail-media"
   ],
   "image": "/images/zeb.jpg",
   "imageAlt": "Shop the Look: a complete outfit on a model next to its separate items",

@@ -4,6 +4,7 @@ import { site } from '../lib/content';
 const reasons = [
   { v: 'demo', t: 'Book a demo', d: 'Online or on site, 30 minutes.' },
   { v: 'visit', t: 'Visit our demo space', d: `Try the applications in ${site.demoSpace}.` },
+  { v: 'media', t: 'Media formats', d: 'For retail media networks and media owners.' },
   { v: 'partnership', t: 'Partnership', d: 'For integrators and agencies.' },
 ];
 ---
@@ -30,12 +31,13 @@ const reasons = [
       <div class="field"><label for="role">Role</label><input id="role" name="role" autocomplete="organization-title" /></div>
       <div class="field"><label for="country">Country</label><input id="country" name="country" autocomplete="country-name" /></div>
       <div class="field"><label for="space">Type of space</label>
-        <select id="space" name="space"><option>Retail</option><option>Corporate</option><option>Other</option></select>
+        <select id="space" name="space"><option>Store or showroom</option><option>Branch, HQ or experience center</option><option>Retail media network</option><option>DOOH network</option><option>Other</option></select>
       </div>
       <div class="field"><label for="reason">Reason</label>
         <select id="reason" name="reason" data-reason>
           <option value="demo">Book a demo</option>
           <option value="visit">Visit demo space in Leuven</option>
+          <option value="media">Media formats</option>
           <option value="partnership">Partnership</option>
           <option value="other">Other</option>
         </select>

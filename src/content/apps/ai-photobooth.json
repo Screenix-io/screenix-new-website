@@ -1,7 +1,7 @@
 {
   "slug": "ai-photobooth",
   "order": 11,
-  "need": "attract",
+  "category": "play",
   "name": "AI photobooth",
   "oneLiner": "Visitors step in and leave with a branded AI portrait in seconds.",
   "visitor": "Steps in, picks a style and takes home a portrait in your campaign look.",
@@ -14,9 +14,9 @@
     "Get the portrait by QR"
   ],
   "learn": "Visits, chosen styles, shares and opt-ins per event or location.",
-  "sectors": [
+  "solutions": [
     "retail",
-    "corporate"
+    "retail-media"
   ],
   "image": "/images/photobooth.jpg",
   "imageAlt": "Visitor taking a selfie at a Screenix AI photobooth",

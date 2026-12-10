@@ -1,39 +1,46 @@
 ---
-// Hero tile of the hub: a real-looking store. Wherever the visitor points, an
-// "AI perception layer" is revealed through a soft spotlight.
+// Homepage hero: a commercial space with several touchpoints. Wherever the
+// visitor points, an "AI perception layer" is revealed through a soft spotlight.
+import { goals } from '../../lib/content';
 ---
 <section class="hero" data-hero data-cursor="Look around" aria-labelledby="hero-title">
   <div class="stage" data-stage>
-    <img class="layer" src="/images/gen/hero-store.webp" alt="A bright fashion store with a campaign screen and a woman at an interactive mirror" fetchpriority="high" width="2560" height="1429" />
+    <div class="drift" data-drift>
+    <img class="layer" src="/images/gen/hero-space.webp" alt="A bright showroom with a digital human assistant, a configurator kiosk, a spatial 3D display and an in-store media screen" fetchpriority="high" width="2560" height="1434" />
     <div class="ai" data-ai aria-hidden="true">
-      <img class="layer" src="/images/gen/hero-store.webp" alt="" width="2560" height="1429" />
-      <div class="det" style="left:74.3%;top:38.4%;width:11.4%;height:57%"><span>Visitor · at smart mirror · 14s</span></div>
-      <div class="det" style="left:66.6%;top:45%;width:9%;height:32.5%"><span>2 visitors · browsing</span></div>
-      <div class="det obj" style="left:39.6%;top:20.9%;width:7%;height:40.8%"><span>Campaign screen · adapts</span></div>
-      <div class="det obj" style="left:81.8%;top:26.9%;width:13.1%;height:67.2%"><span>Shop the Look · 4 items</span></div>
-      <div class="det obj" style="left:48%;top:44%;width:14.1%;height:35%"><span>Rail · new collection</span></div>
-      <div class="det obj" style="left:13%;top:38%;width:14%;height:56%"><span>Entrance · footfall</span></div>
+      <img class="layer" src="/images/gen/hero-space.webp" alt="" width="2560" height="1434" />
+      <div class="det" style="left:50.8%;top:23.3%;width:11.4%;height:51%"><span>2 visitors · 41s with assistant</span></div>
+      <div class="det obj" style="left:61.5%;top:16.6%;width:8.5%;height:53%"><span>Assist · AI assistant</span></div>
+      <div class="det" style="left:72.7%;top:26.5%;width:5.5%;height:42%"><span>Staff · free for advice</span></div>
+      <div class="det obj" style="left:77%;top:37.5%;width:11%;height:11.5%"><span>Configure · sofa builder</span></div>
+      <div class="det obj in" style="left:74.5%;top:1.5%;width:25%;height:30%"><span>Retail media · brand format live</span></div>
+      <div class="det obj" style="left:85%;top:42%;width:14.5%;height:44%"><span>Create · spatial 3D</span></div>
     </div>
     <div class="scan" aria-hidden="true" data-scan></div>
+    </div>
   </div>
   <div class="shade" aria-hidden="true"></div>
 
   <div class="content wrap">
-    <p class="kicker enter" style="--i:0">AI applications</p>
-    <h1 id="hero-title" class="display headline" data-split>AI-powered applications for commercial physical spaces.</h1>
-    <p class="lead enter" style="--i:2">We design and build AI applications around your customer journey, for the screens, mirrors and kiosks in stores, offices and experience centers. On technology that already runs in real spaces.</p>
+    <p class="kicker enter" style="--i:0">AI applications for physical spaces</p>
+    <h1 id="hero-title" class="display headline" data-split>Making physical spaces intelligent, interactive and measurable.</h1>
+    <p class="lead enter" style="--i:2">Screenix builds AI-driven applications that transform physical commercial spaces into engaging customer experiences, measurable sales touchpoints and new media revenue opportunities.</p>
     <div class="btn-row enter" style="--i:3">
       <a href="/contact?reason=demo" class="btn btn--primary">Book a demo</a>
-      <a href="#journey" class="btn btn--ghost">How we build</a>
+      <a href="/how-it-works" class="btn btn--ghost">How we build</a>
     </div>
+    <ul class="goals enter" style="--i:4" aria-label="What every application does">
+      {goals.map((g) => <li><strong>{g.name}</strong><span>{g.text}</span></li>)}
+    </ul>
   </div>
 
   <div class="hint" aria-hidden="true" data-hint><span class="pulse"></span>Move to switch on the AI layer</div>
 </section>
 
 <style>
-  .hero { position: relative; overflow: hidden; isolation: isolate; background: #050505; height: clamp(560px, calc(100svh - 64px - 96px), 860px); }
-  .stage { position: absolute; right: -3%; top: 50%; width: 106%; aspect-ratio: 2560 / 1429; translate: 0 -50%; }
+  .hero { position: relative; overflow: hidden; isolation: isolate; background: #050505; height: clamp(640px, calc(100svh - 64px), 920px); }
+  .stage { position: absolute; right: -3%; top: 50%; width: 106%; aspect-ratio: 2560 / 1434; translate: 0 -50%; }
+  .drift { position: absolute; inset: 0; will-change: transform; }
   .layer { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .ai { position: absolute; inset: 0; --x: 70%; --y: 45%; --r: 0px;
     -webkit-mask-image: radial-gradient(circle var(--r) at var(--x) var(--y), #000 0%, #000 68%, transparent 100%);
@@ -52,12 +59,18 @@
   .shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(8,8,9,.9) 0%, rgba(8,8,9,.66) 36%, rgba(8,8,9,.08) 68%, rgba(8,8,9,0) 100%), linear-gradient(180deg, rgba(8,8,9,.3) 0%, rgba(8,8,9,0) 25%, rgba(8,8,9,0) 62%, rgba(11,11,12,1) 100%); }
   .content { position: absolute; left: 0; right: 0; bottom: clamp(36px, 7vh, 80px); display: grid; gap: clamp(12px, 2vh, 20px); justify-items: start; pointer-events: none; }
   .content a { pointer-events: auto; }
-  .headline { font-size: clamp(34px, min(4.4vw, 7vh), 72px); line-height: .98; letter-spacing: -0.035em; max-width: 14ch; }
+  .headline { font-size: clamp(34px, min(4.2vw, 6.6vh), 70px); line-height: .98; letter-spacing: -0.035em; max-width: 17ch; }
   .lead { max-width: 46ch; font-size: clamp(16px, 1.2vw, 18px); }
+  .goals { display: flex; flex-wrap: wrap; gap: 10px 0; margin-top: clamp(6px, 2vh, 18px); padding-top: clamp(14px, 2vh, 20px); border-top: 1px solid rgba(244,241,236,.16); pointer-events: auto; }
+  .goals li { display: flex; align-items: baseline; gap: 10px; padding-right: clamp(18px, 2.4vw, 36px); margin-right: clamp(18px, 2.4vw, 36px); border-right: 1px solid rgba(244,241,236,.16); }
+  .goals li:last-child { border-right: 0; margin-right: 0; padding-right: 0; }
+  .goals strong { font-family: var(--font-display); font-weight: 600; font-size: clamp(17px, 1.4vw, 21px); letter-spacing: -0.015em; color: var(--accent); }
+  .goals span { font-size: 14px; color: var(--text-2); }
+  .det.in span { bottom: auto; top: 8px; left: 8px; }
   .hint { position: absolute; right: var(--gutter); top: 20px; display: flex; align-items: center; gap: 9px; font-size: 12.5px; color: var(--text-2); background: rgba(11,11,12,.55); border: 1px solid rgba(244,241,236,.18); padding: 8px 13px; border-radius: 999px; backdrop-filter: blur(8px); transition: opacity .6s; }
   .pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 0 rgba(245,165,36,.6); animation: pulse 1.8s infinite; }
   @keyframes pulse { 70% { box-shadow: 0 0 0 10px rgba(245,165,36,0); } 100% { box-shadow: 0 0 0 0 rgba(245,165,36,0); } }
-  @media (max-width: 720px) { .hint { display: none; } .det span { font-size: 9px; } }
+  @media (max-width: 720px) { .shade { background: linear-gradient(180deg, rgba(8,8,9,.15) 0%, rgba(8,8,9,.55) 28%, rgba(8,8,9,.88) 52%, rgba(11,11,12,1) 100%); } .hint { display: none; } .det span { font-size: 9px; } .goals li { border-right: 0; margin-right: 0; padding-right: 0; width: 100%; } .goals span { font-size: 13px; } }
 </style>
 
 <script>
@@ -67,11 +80,13 @@
     const ai = hero.querySelector<HTMLElement>('[data-ai]')!;
     const scan = hero.querySelector<HTMLElement>('[data-scan]')!;
     const stage = hero.querySelector<HTMLElement>('[data-stage]')!;
+    // GSAP moves only the inner layer, so the CSS centring of the stage is never touched.
+    const drift = hero.querySelector<HTMLElement>('[data-drift]')!;
     const hint = hero.querySelector<HTMLElement>('[data-hint]')!;
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const sizeStage = () => {
       const hr = hero.getBoundingClientRect();
-      stage.style.width = Math.max(hr.width, hr.height * (2560 / 1429)) * 1.06 + 'px';
+      stage.style.width = Math.max(hr.width, hr.height * (2560 / 1434)) * 1.06 + 'px';
     };
     sizeStage(); new ResizeObserver(sizeStage).observe(hero);
     const state = { x: 0.8, y: 0.55, r: 0 };
@@ -80,7 +95,7 @@
     const baseR = () => Math.max(160, Math.min(hero.getBoundingClientRect().width, 1800) * 0.2);
 
     const render = () => {
-      const rect = stage.getBoundingClientRect();
+      const rect = drift.getBoundingClientRect();
       const hx = hero.getBoundingClientRect();
       const px = (hx.left + state.x * hx.width - rect.left) / rect.width * 100;
       const py = (hx.top + state.y * hx.height - rect.top) / rect.height * 100;
@@ -103,12 +118,12 @@
       target.y = (e.clientY - r.top) / r.height;
       target.r = baseR();
       if (!touched) { touched = true; hint.style.opacity = '0'; }
-      if (!reduce) gsap.to(stage, { x: (target.x - 0.5) * -14, y: (target.y - 0.5) * -12, duration: 1.2, ease: 'power3.out' });
+      if (!reduce) gsap.to(drift, { x: (target.x - 0.5) * -14, y: (target.y - 0.5) * -12, duration: 1.2, ease: 'power3.out' });
     });
     hero.addEventListener('pointerleave', () => { target.r = 0; });
 
     // Without a pointer the spotlight wanders on its own.
-    const path = [[0.78, 0.5], [0.66, 0.55], [0.86, 0.42], [0.72, 0.62], [0.82, 0.6]];
+    const path = [[0.66, 0.42], [0.82, 0.45], [0.9, 0.62], [0.72, 0.5], [0.86, 0.22]];
     let i = 0;
     const wander = () => {
       if (touched && matchMedia('(hover: hover)').matches) return;
@@ -117,6 +132,6 @@
     };
     setTimeout(wander, 900);
     setInterval(wander, 2600);
-    if (!reduce) gsap.fromTo(stage, { scale: 1.1 }, { scale: 1, duration: 2.2, ease: 'expo.out' });
+    if (!reduce) gsap.fromTo(drift, { scale: 1.1 }, { scale: 1, duration: 2.2, ease: 'expo.out' });
   }
 </script>
