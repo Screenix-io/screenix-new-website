@@ -1,5 +1,5 @@
 ---
-import { needs, apps, industries } from '../lib/content';
+import { categories, apps, appsIn, solutions } from '../lib/content';
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isActive = (p: string) => path === p || path.startsWith(p + '/');
 ---
@@ -12,24 +12,34 @@ const isActive = (p: string) => path === p || path.startsWith(p + '/');
     <span aria-hidden="true" class="burger"><span></span><span></span></span>
   </button>
   <nav id="site-nav" class="nav" aria-label="Main" data-nav>
+    <div class="has-sub">
+      <a href="/retail" class:list={{ active: solutions.some((x) => isActive(x.href)) }} aria-haspopup="true">Solutions</a>
+      <div class="sub sub--one">
+        <div class="col">
+          {solutions.map((x) => (
+            <a href={x.href} class:list={{ quiet: x.slug === 'dooh' }}><strong>{x.name}</strong><em>{x.text}</em></a>
+          ))}
+        </div>
+      </div>
+    </div>
     <a href="/how-it-works" class:list={{ active: isActive('/how-it-works') }}>How we build</a>
     <div class="has-sub">
-      <a href="/apps" class:list={{ active: isActive('/apps') || isActive('/industries') }} aria-haspopup="true">Ready-made apps</a>
+      <a href="/apps" class:list={{ active: isActive('/apps') }} aria-haspopup="true">Applications</a>
       <div class="sub">
         <div class="col">
-          <p class="label">By need</p>
-          {needs.map((n) => (
-            <a href={`/apps?need=${n.slug}`}><strong>{n.label}</strong><em>{apps.filter((a) => a.need === n.slug).map((a) => a.name).slice(0, 3).join(' · ')}</em></a>
+          <p class="label">Application categories</p>
+          {categories.slice(0, 3).map((c) => (
+            <a href={`/apps?category=${c.slug}`}><strong>{c.label}</strong><em>{appsIn(c.slug).map((a) => a.name).join(' · ')}</em></a>
           ))}
         </div>
         <div class="col">
-          <p class="label">By sector</p>
-          {industries.map((i) => (
-            <a href={`/industries/${i.slug}`}><strong>{i.name}</strong><em>{i.homeTitle}</em></a>
+          <p class="label" aria-hidden="true">&nbsp;</p>
+          {categories.slice(3).map((c) => (
+            <a href={`/apps?category=${c.slug}`}><strong>{c.label}</strong><em>{appsIn(c.slug).map((a) => a.name).join(' · ')}</em></a>
           ))}
-          <a href="/apps" class="all">All {apps.length} ready-made apps</a>
-          <a href="/how-it-works" class="custom"><strong>Need something else?</strong><em>We build for your customer journey.</em></a>
         </div>
+        <a href="/apps" class="all">All {apps.length} applications</a>
+        <a href="/how-it-works" class="custom"><strong>Need something else?</strong><em>We build for your customer journey.</em></a>
       </div>
     </div>
     <a href="/work" class:list={{ active: isActive('/work') }}>Work</a>
@@ -59,6 +69,9 @@ const isActive = (p: string) => path === p || path.startsWith(p + '/');
   .sub a:hover { background: rgba(244,241,236,.06); }
   .sub strong { font-weight: 600; color: var(--text); font-size: 14px; }
   .sub em { font-style: normal; font-size: 12.5px; color: var(--muted); line-height: 1.35; }
+  .sub--one { width: 340px; grid-template-columns: 1fr; left: 0; right: auto; }
+  .sub .quiet strong { color: var(--text-2); font-weight: 500; }
+  .sub .all, .sub .custom { grid-column: span 1; }
   .sub .all { margin-top: 6px; font-weight: 600; color: var(--accent); font-size: 14px; }
   .sub .custom { margin-top: 4px; border: 1px solid rgba(245,165,36,.3); background: rgba(245,165,36,.06); }
   .menu-toggle { display: none; background: none; border: 1px solid var(--line-2); border-radius: 12px; width: 44px; height: 44px; align-items: center; justify-content: center; }

@@ -1,6 +1,6 @@
 ---
 // Full footer on scrolling pages; a slim bar on one-screen pages.
-import { needs, industries, site } from '../lib/content';
+import { categories, solutions, site } from '../lib/content';
 interface Props { compact?: boolean }
 const { compact = false } = Astro.props;
 const year = new Date().getFullYear();
@@ -20,19 +20,19 @@ const year = new Date().getFullYear();
     <div class="top">
       <div class="intro">
         <img src="/images/logo-white.png" alt="Screenix" width="102" height="22" />
-        <p>AI-powered applications for commercial physical spaces.</p>
+        <p>Making physical spaces intelligent, interactive and measurable.</p>
         <a href="/contact?reason=demo" class="btn btn--primary">Book a demo</a>
       </div>
       <nav class="cols" aria-label="Footer">
         <div>
-          <h2>Ready-made apps</h2>
-          {needs.map((n) => <a href={`/apps?need=${n.slug}`}>{n.label}</a>)}
-          <a href="/apps">All apps</a>
+          <h2>Solutions</h2>
+          {solutions.map((x) => <a href={x.href}>{x.name}</a>)}
+          <a href="/samsung-spatial-content">Samsung spatial content</a>
         </div>
         <div>
-          <h2>Sectors</h2>
-          {industries.map((i) => <a href={`/industries/${i.slug}`}>{i.name}</a>)}
-          <a href="/samsung-spatial-content">Samsung spatial content</a>
+          <h2>Applications</h2>
+          {categories.map((c) => <a href={`/apps?category=${c.slug}`}>{c.label}</a>)}
+          <a href="/apps">All applications</a>
         </div>
         <div>
           <h2>Company</h2>

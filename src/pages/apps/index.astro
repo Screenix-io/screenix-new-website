@@ -3,14 +3,14 @@ import Base from '../../layouts/Base.astro';
 import Catalogue from '../../components/Catalogue.astro';
 import { apps } from '../../lib/content';
 ---
-<Base title="Ready-made AI apps" description={`${apps.length} ready-made AI applications for stores, offices and experience centers, ready to deploy or to build on.`}>
+<Base title="AI applications" description={`${apps.length} AI applications in six categories for stores, showrooms, experience centers and retail media networks, ready to deploy or to build on.`}>
   <section class="sec wrap" style="padding-top:clamp(40px,6vw,72px)">
     <div class="sec-head">
-      <p class="kicker">Ready-made apps</p>
+      <p class="kicker">Applications</p>
       <h1 class="sec-title" style="font-size:clamp(34px,4vw,56px)" data-split>What we already built.</h1>
-      <p class="lead">Applications that already run in real spaces. Deploy one as it is, or use it as the starting point for a solution built for your customer journey.</p>
+      <p class="lead">Applications that already run in real spaces, in six categories: Assist, Configure, Measure, Discover, Create and Play. Deploy one as it is, or use it as the starting point for a solution built for your customer journey.</p>
     </div>
-    <Catalogue sectors />
+    <Catalogue filterSolutions />
   </section>
   <section class="wrap">
     <div class="ask">

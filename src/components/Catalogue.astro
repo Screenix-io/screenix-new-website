@@ -1,23 +1,24 @@
 ---
-// App catalogue with filters on need (and optionally sector). ?need= and ?sector= preselect.
+// App catalogue with filters on application category (and optionally solution). ?category= and ?solution= preselect.
 import AppCard from './AppCard.astro';
-import { apps, needs, industries, type App } from '../lib/content';
-interface Props { list?: App[]; sectors?: boolean }
-const { list = apps, sectors = false } = Astro.props;
+import { apps, categories, solutions, type App } from '../lib/content';
+interface Props { list?: App[]; filterSolutions?: boolean }
+const { list = apps, filterSolutions = false } = Astro.props;
+const used = categories.filter((c) => list.some((a) => a.category === c.slug));
 ---
 <div class="cat" data-cat>
   <div class="filters" role="group" aria-label="Filter apps">
-    <button aria-pressed="true" data-need="all">All</button>
-    {needs.map((n) => <button aria-pressed="false" data-need={n.slug}>{n.label}</button>)}
-    {sectors && (
+    <button aria-pressed="true" data-cat-btn="all">All</button>
+    {used.map((c) => <button aria-pressed="false" data-cat-btn={c.slug}>{c.label}</button>)}
+    {filterSolutions && (
       <span class="sep" aria-hidden="true"></span>
-      <select data-sector aria-label="Sector">
-        <option value="all">All sectors</option>
-        {industries.map((i) => <option value={i.slug}>{i.name}</option>)}
+      <select data-solution aria-label="Solution">
+        <option value="all">All solutions</option>
+        {solutions.filter((x) => x.slug !== 'dooh').map((x) => <option value={x.slug}>{x.name}</option>)}
       </select>
     )}
   </div>
-  <p class="need-text" data-need-text aria-live="polite"></p>
+  <p class="need-text" data-cat-text aria-live="polite"></p>
   <div class="grid">
     {list.map((a, i) => <AppCard app={a} i={i} />)}
     <a href="/how-it-works" class="fill" data-fill>
@@ -26,7 +27,7 @@ const { list = apps, sectors = false } = Astro.props;
       <span class="btn btn--primary">How we build</span>
     </a>
   </div>
-  <script type="application/json" data-needs set:html={JSON.stringify(Object.fromEntries(needs.map((n) => [n.slug, n.text])))} />
+  <script type="application/json" data-cat-texts set:html={JSON.stringify(Object.fromEntries(categories.map((c) => [c.slug, c.text])))} />
 </div>
 <style>
   .filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
@@ -44,11 +45,11 @@ const { list = apps, sectors = false } = Astro.props;
 </style>
 <script>
   document.querySelectorAll<HTMLElement>('[data-cat]').forEach((root) => {
-    const texts: Record<string, string> = JSON.parse(root.querySelector('[data-needs]')!.textContent!);
-    const btns = [...root.querySelectorAll<HTMLButtonElement>('button[data-need]')];
-    const sel = root.querySelector<HTMLSelectElement>('[data-sector]');
+    const texts: Record<string, string> = JSON.parse(root.querySelector('[data-cat-texts]')!.textContent!);
+    const btns = [...root.querySelectorAll<HTMLButtonElement>('button[data-cat-btn]')];
+    const sel = root.querySelector<HTMLSelectElement>('[data-solution]');
     const cards = [...root.querySelectorAll<HTMLElement>('.app')];
-    const out = root.querySelector<HTMLElement>('[data-need-text]')!;
+    const out = root.querySelector<HTMLElement>('[data-cat-text]')!;
     const grid = root.querySelector<HTMLElement>('.grid')!;
     const fill = root.querySelector<HTMLElement>('[data-fill]')!;
     // The last tile stretches to close the final row, whatever the filter or width.
@@ -58,27 +59,29 @@ const { list = apps, sectors = false } = Astro.props;
       fill.style.gridColumn = `span ${n === 0 ? cols : cols - n}`;
     };
     new ResizeObserver(span).observe(grid);
-    let need = 'all', sector = 'all';
+    let cat = 'all', solution = 'all';
     const apply = (push = false) => {
-      btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.need === need)));
+      btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.catBtn === cat)));
       cards.forEach((c) => {
-        const ok = (need === 'all' || c.dataset.need === need) && (sector === 'all' || (c.dataset.sectors || '').split(' ').includes(sector));
+        const ok = (cat === 'all' || c.dataset.category === cat) && (solution === 'all' || (c.dataset.solutions || '').split(' ').includes(solution));
         c.hidden = !ok;
       });
       span();
-      out.textContent = need === 'all' ? `${cards.length} applications that already run in real spaces. Pick a need to narrow it down.` : texts[need];
+      out.textContent = cat === 'all' ? `${cards.length} applications that already run in real spaces, in six application categories.` : texts[cat];
       if (push) {
         const u = new URL(location.href);
-        need === 'all' ? u.searchParams.delete('need') : u.searchParams.set('need', need);
-        if (sel) sector === 'all' ? u.searchParams.delete('sector') : u.searchParams.set('sector', sector);
+        cat === 'all' ? u.searchParams.delete('category') : u.searchParams.set('category', cat);
+        if (sel) solution === 'all' ? u.searchParams.delete('solution') : u.searchParams.set('solution', solution);
         history.replaceState(null, '', u.pathname + u.search + u.hash);
       }
     };
-    btns.forEach((b) => b.addEventListener('click', () => { need = b.dataset.need!; apply(true); }));
-    sel?.addEventListener('change', () => { sector = sel.value; apply(true); });
+    btns.forEach((b) => b.addEventListener('click', () => { cat = b.dataset.catBtn!; apply(true); }));
+    sel?.addEventListener('change', () => { solution = sel.value; apply(true); });
     const q = new URLSearchParams(location.search);
-    if (q.get('need') && btns.some((b) => b.dataset.need === q.get('need'))) need = q.get('need')!;
-    if (sel && q.get('sector')) { sector = q.get('sector')!; sel.value = sector; }
+    const oldNeed: Record<string, string> = { attract: 'play', choose: 'configure', advise: 'assist', measure: 'measure' };
+    if (!q.get('category') && q.get('need') && oldNeed[q.get('need')!]) q.set('category', oldNeed[q.get('need')!]);
+    if (q.get('category') && btns.some((b) => b.dataset.catBtn === q.get('category'))) cat = q.get('category')!;
+    if (sel && q.get('solution')) { solution = q.get('solution')!; sel.value = solution; }
     apply();
   });
 </script>
