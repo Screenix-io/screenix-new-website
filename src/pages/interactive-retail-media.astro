@@ -1,0 +1,192 @@
+---
+// Outreach landing page for retail media decision makers: the film first, then why it
+// matters for a network, the pilot and a short form. Not in the menu or the sitemap.
+// The formats are not yet live at a network, so nothing here is presented as a running case.
+import Base from '../layouts/Base.astro';
+import Logos from '../components/Logos.astro';
+
+const beats = [
+  { t: 'Make your media playable.', d: 'Games, quizzes, product finders and configurators, sponsored by a brand and running on in-store screens. Shoppers stop, play and choose instead of walking past another loop.' },
+  { t: 'Connect media with commerce.', d: 'An interaction can end in a reward: a unique coupon code the shopper saves on their phone. When it is redeemed at the till, the sale traces back to the screen, the store and the campaign.' },
+  { t: 'Unlock customer intelligence.', d: 'Passages, uses, chosen products and combinations, reported per campaign, store and screen. The proof advertisers renew on.' },
+];
+const funnel = ['Passages', 'Uses', 'Choices', 'Coupons redeemed'];
+const gains = [
+  ['New premium inventory', 'Interactive formats your sales team can offer next to static slots, with a story brands understand.'],
+  ['Data advertisers ask for', 'From the shopper who stops to the coupon redeemed at the till, measured at every step.'],
+  ['On screens you already have', 'Many formats run on existing screens. Some need touch, or a sensor to count passages. We advise per store.'],
+  ['One partner for the formats', 'We build, run and update them. Your team sells them. Brands supply products, assets and offers.'],
+];
+---
+<Base
+  title="Interactive retail media"
+  description="Don't just show ads. Make them playable. Interactive retail media formats that shoppers play, explore and act on, with data on every interaction."
+  image="/images/landing/og-interactive-retail-media.jpg"
+  noindex
+  landing={{ cta: 'Book a call', href: '#talk' }}
+>
+  <section class="top wrap" aria-labelledby="lp-t">
+    <div class="intro">
+      <div class="i-l">
+        <p class="kicker">Interactive retail media</p>
+        <h1 id="lp-t" class="display h1" data-split>Don't just show ads. Make them playable.</h1>
+      </div>
+      <div class="i-r">
+      <p class="lead">Retail media has changed. The ads on in-store screens haven't. Screenix turns them into interactive formats that shoppers play, explore and act on, and that report what happened.</p>
+      <div class="btn-row">
+        <a href="#talk" class="btn btn--primary">Book a 20-minute call</a>
+        <a href="#film" class="btn btn--ghost" data-sound>Watch with sound</a>
+      </div>
+      </div>
+    </div>
+    <figure id="film" class="film">
+      <video data-film autoplay muted loop playsinline preload="auto" poster="/images/landing/interactive-retail-media-poster.webp" aria-label="Screenix interactive retail media film, 40 seconds, with subtitles">
+        <source src="/videos/interactive-retail-media-720.mp4" type="video/mp4" media="(max-width: 900px)" />
+        <source src="/videos/interactive-retail-media-1080.mp4" type="video/mp4" />
+      </video>
+      <button type="button" class="sound" data-sound aria-label="Play the film from the start with sound">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span>Sound on</span>
+      </button>
+    </figure>
+    <div class="logos-row"><Logos /></div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="beats-t">
+    <h2 id="beats-t" class="sr">What interactive retail media does</h2>
+    <ol class="beats">
+      {beats.map((b, i) => <li><span class="n">{String(i + 1).padStart(2, '0')}</span><h3>{b.t}</h3><p>{b.d}</p></li>)}
+    </ol>
+  </section>
+
+  <section class="data" aria-labelledby="data-t">
+    <div class="wrap">
+      <div class="head">
+        <p class="kicker">For your network</p>
+        <h2 id="data-t" class="sec-title">A loop is seen. A format is used.</h2>
+        <p class="lead">A static screen can only say it played. An interactive format knows who stopped, what they chose and whether it ended in a sale.</p>
+      </div>
+      <ol class="funnel" aria-label="Measured at every step">
+        {funnel.map((f, i) => <li><span class="n">{String(i + 1).padStart(2, '0')}</span><strong>{f}</strong></li>)}
+      </ol>
+      <dl class="gains">
+        {gains.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="pilot-t">
+    <div class="pilot">
+      <h2 id="pilot-t" class="sec-title">Start with a 90-day pilot format.</h2>
+      <p>One format, a few stores and one or two advertisers. We measure passages, uses, chosen products and coupon redemptions against a static campaign, so you have the numbers to sell the next one.</p>
+    </div>
+  </section>
+
+  <section id="talk" class="wrap talk-sec" aria-labelledby="talk-t">
+    <div class="talk">
+      <div class="talk-intro">
+        <p class="kicker">Let's talk</p>
+        <h2 id="talk-t" class="sec-title">See what it could do for your network.</h2>
+        <p>A 20-minute call to look at your screens, stores and advertisers, and which format would make the strongest first pilot.</p>
+        <ul class="alt">
+          <li>Prefer email? <a href="mailto:info@screenix.io?subject=Interactive%20retail%20media" class="link">info@screenix.io</a></li>
+          <li>Or try the formats live in our demo space in Leuven.</li>
+          <li><a href="/retail-media" class="link">More on our retail media formats</a></li>
+        </ul>
+      </div>
+      <form class="form card" name="retail-media" method="POST" action="/thanks" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="retail-media" />
+        <input type="hidden" name="reason" value="media" />
+        <input type="hidden" name="source" value="interactive-retail-media" data-source />
+        <p class="hidden"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+        <div class="field"><label for="firstName">First name *</label><input id="firstName" name="firstName" required autocomplete="given-name" /></div>
+        <div class="field"><label for="lastName">Last name *</label><input id="lastName" name="lastName" required autocomplete="family-name" /></div>
+        <div class="field"><label for="email">Work email *</label><input id="email" name="email" type="email" required autocomplete="email" /></div>
+        <div class="field"><label for="company">Company *</label><input id="company" name="company" required autocomplete="organization" /></div>
+        <div class="field full"><label for="role">Role</label><input id="role" name="role" autocomplete="organization-title" /></div>
+        <div class="field full"><label for="message">Anything we should know?</label><textarea id="message" name="message" rows="3" placeholder="Number of stores, screens, a brand you have in mind..."></textarea></div>
+        <div class="full submit">
+          <button type="submit" class="btn btn--primary">Book a call</button>
+          <p class="muted small">By submitting, you agree to our <a href="/privacy" class="link">privacy policy</a>.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const video = document.querySelector<HTMLVideoElement>('[data-film]');
+  document.querySelectorAll<HTMLElement>('[data-sound]').forEach((el) => el.addEventListener('click', (e) => {
+    if (!video) return;
+    e.preventDefault();
+    video.closest('figure')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    video.currentTime = 0;
+    video.muted = false;
+    video.loop = false;
+    video.controls = true;
+    video.play();
+    document.querySelector('.sound')?.classList.add('gone');
+  }));
+  // Keep campaign tags (utm_*, ref) with the form, so each lead shows where it came from.
+  const src = document.querySelector<HTMLInputElement>('[data-source]');
+  const q = new URLSearchParams(location.search);
+  const tags = [...q.entries()].filter(([k]) => k.startsWith('utm_') || k === 'ref').map(([k, v]) => `${k}=${v}`);
+  if (src && tags.length) src.value += ' | ' + tags.join(' ');
+</script>
+
+<style>
+  .top { display: grid; gap: clamp(24px, 3vw, 40px); padding-top: clamp(28px, 4vw, 52px); }
+  .intro { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 20px clamp(32px, 5vw, 72px); align-items: end; }
+  .i-l, .i-r { display: grid; gap: 18px; justify-items: start; }
+  .h1 { font-size: clamp(38px, 4.8vw, 72px); line-height: .98; letter-spacing: -0.035em; max-width: 15ch; }
+  .lead { max-width: 46ch; }
+  .film { position: relative; margin: 0; border-radius: 22px; overflow: hidden; border: 1px solid var(--line); background: #000; aspect-ratio: 16 / 9; box-shadow: 0 40px 120px rgba(0,0,0,.5); }
+  @media (min-width: 901px) { .film { justify-self: center; width: min(100%, max(720px, calc((100svh - 350px) * 16 / 9))); } }
+  .film video { width: 100%; height: 100%; display: block; object-fit: cover; }
+  .sound { position: absolute; right: 16px; bottom: 16px; display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; border: 1px solid rgba(244,241,236,.25); background: rgba(11,11,12,.6); backdrop-filter: blur(8px); color: var(--text); font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; transition: background-color .2s, color .2s; }
+  .sound:hover { background: var(--accent); color: var(--accent-ink, #111); border-color: var(--accent); }
+  .sound svg { width: 18px; height: 18px; }
+  .sound.gone { display: none; }
+  .logos-row { padding-top: 4px; }
+
+  .beats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .beats li { display: grid; gap: 10px; align-content: start; padding-top: 18px; border-top: 2px solid var(--accent); }
+  .beats .n { font-size: 11.5px; letter-spacing: .14em; color: var(--accent); }
+  .beats h3 { font-family: var(--font-display); font-weight: 600; font-size: clamp(22px, 2vw, 28px); letter-spacing: -0.02em; line-height: 1.1; }
+  .beats p { color: var(--text-3); font-size: 15.5px; line-height: 1.6; }
+
+  .data { padding: clamp(64px, 8vw, 112px) 0; background: radial-gradient(ellipse 60% 50% at 90% 0%, rgba(245,165,36,.12), transparent 65%), #0e0e10; border-block: 1px solid var(--line); }
+  .head { display: grid; gap: 14px; max-width: 760px; margin-bottom: clamp(32px, 4vw, 52px); }
+  .head .sec-title { font-size: clamp(32px, 4vw, 60px); }
+  .funnel { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .funnel li { position: relative; display: grid; gap: 6px; padding: 18px 28px 18px 0; border-top: 2px solid var(--accent); }
+  .funnel li:not(:last-child)::after { content: '→'; position: absolute; right: 12px; top: 18px; color: var(--accent); font-size: 20px; }
+  .funnel .n { font-size: 11.5px; letter-spacing: .14em; color: var(--accent); }
+  .funnel strong { font-family: var(--font-display); font-weight: 600; font-size: clamp(20px, 2vw, 30px); letter-spacing: -0.02em; line-height: 1.1; }
+  .gains { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px 32px; margin-top: clamp(36px, 5vw, 64px); }
+  .gains dt { font-family: var(--font-display); font-weight: 600; font-size: 19px; }
+  .gains dd { margin-top: 6px; color: var(--text-3); font-size: 15px; line-height: 1.55; }
+
+  .pilot { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 20px 48px; align-items: center; padding: clamp(28px, 4vw, 48px) 0; border-block: 1px solid var(--line); }
+  .pilot p { color: var(--text-2); font-size: 17px; line-height: 1.6; }
+
+  .talk-sec { scroll-margin-top: 80px; padding-bottom: clamp(48px, 6vw, 80px); }
+  .talk { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 32px clamp(32px, 5vw, 72px); align-items: start; }
+  .talk-intro { display: grid; gap: 16px; }
+  .talk-intro > p:not(.kicker) { color: var(--text-2); font-size: 17px; line-height: 1.6; }
+  .alt { display: grid; gap: 8px; margin-top: 6px; color: var(--text-3); font-size: 15px; }
+  .submit { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 4px; }
+  .hidden { position: absolute; left: -9999px; }
+  .small { font-size: 13px; }
+  .muted { color: var(--muted); }
+
+  @media (max-width: 900px) {
+    .intro, .beats, .pilot, .talk { grid-template-columns: 1fr; }
+    .funnel { grid-template-columns: 1fr 1fr; gap: 0 20px; }
+    .funnel li::after { display: none; }
+    .gains { grid-template-columns: 1fr 1fr; }
+    .film { border-radius: 16px; }
+    .sound { right: 10px; top: 10px; bottom: auto; padding: 7px 11px; font-size: 13px; }
+  }
+  @media (max-width: 560px) { .gains { grid-template-columns: 1fr; } }
+</style>
