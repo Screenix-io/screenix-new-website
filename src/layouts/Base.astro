@@ -11,6 +11,10 @@ interface Props {
   scroll?: boolean;
   /** One-screen layout on desktop (pages built with the Screen template). */
   fit?: boolean;
+  /** Keep the page out of search engines (outreach landing pages). */
+  noindex?: boolean;
+  /** Landing page: a slim header with only the logo and one call to action. */
+  landing?: { cta: string; href: string };
 }
 const {
   title,
@@ -18,6 +22,8 @@ const {
   image = '/og-image.jpg',
   scroll = false,
   fit = false,
+  noindex = false,
+  landing,
 } = Astro.props;
 const fullTitle = title ? `${title} | Screenix` : 'Screenix | AI-powered applications for commercial physical spaces';
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -31,6 +37,7 @@ const ogImage = new URL(image, Astro.site);
   <title>{fullTitle}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
+  {noindex && <meta name="robots" content="noindex" />}
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <meta name="theme-color" content="#0b0b0c" />
@@ -63,13 +70,24 @@ const ogImage = new URL(image, Astro.site);
 </head>
 <body class:list={{ hub: fit }}>
   <a class="skip-link" href="#main">Skip to content</a>
-  <Header />
+  {landing ? (
+    <header class="lp-head">
+      <a href="/" class="lp-brand" aria-label="Screenix home"><img src="/images/logo-white.png" alt="Screenix" width="102" height="22" /></a>
+      <a href={landing.href} class="btn btn--primary lp-cta">{landing.cta}</a>
+    </header>
+  ) : <Header />}
   <main id="main" class:list={['app-main', { scrolls: scroll }]}>
     <slot />
   </main>
-  <Footer compact={fit} />
+  <Footer compact={fit || !!landing} />
   <script>
     import '../scripts/motion.ts';
   </script>
 </body>
 </html>
+
+<style>
+  .lp-head { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; padding: 0 var(--gutter); background: rgba(11,11,12,.86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid rgba(244,241,236,.06); }
+  .lp-brand img { height: 18px; width: auto; }
+  .lp-cta { padding: 10px 18px; }
+</style>
